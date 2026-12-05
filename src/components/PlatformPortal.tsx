@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
-import type { User } from 'firebase/auth';
+import type { AuthUser } from '../types/auth';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -61,12 +61,13 @@ interface PlatformPortalProps {
   initialRole: RoleId;
   initialScreen: string;
   initialProgrammeSlug?: string;
-  user: User | null;
+  user: AuthUser | null;
   workspaceToken: string | null;
   themeController: ThemeDensityController;
   onContextChange?: (role: RoleId, screenId: string) => void;
   onSignIn: () => Promise<void>;
   onSignOut: () => Promise<void>;
+  onOpenWorkspaceHub?: () => void;
   onExitToPublic: () => void;
   onOpenCommandPalette: () => void;
 }
@@ -102,6 +103,7 @@ export function PlatformPortal({
   onContextChange,
   onSignIn,
   onSignOut,
+  onOpenWorkspaceHub,
   onExitToPublic,
   onOpenCommandPalette,
 }: PlatformPortalProps) {
@@ -527,7 +529,13 @@ export function PlatformPortal({
 
             <button
               type="button"
-              onClick={() => setShowWorkspaceHub((v) => !v)}
+              onClick={() => {
+                setShowWorkspaceHub((prev) => {
+                  const next = !prev;
+                  if (next) onOpenWorkspaceHub?.();
+                  return next;
+                });
+              }}
               className={`ds-control inline-flex items-center gap-1.5 border px-2.5 text-xs font-medium sm:px-3 ${
                 showWorkspaceHub
                   ? 'border-[var(--accent-solid)] bg-[var(--accent-solid)] text-[var(--accent-contrast)]'

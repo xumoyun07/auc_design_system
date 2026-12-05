@@ -1,5 +1,5 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
-import type { User } from 'firebase/auth';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import type { AuthUser } from './types/auth';
 import { Menu, Search, X } from 'lucide-react';
 import {
   COPY,
@@ -173,8 +173,10 @@ export default function App() {
 
   const [cmdOpen, setCmdOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<AuthUser | null>(null);
   const [workspaceToken, setWorkspaceToken] = useState<string | null>(null);
+  const firebaseListenerStartedRef = useRef(false);
+  const firebaseUnsubRef = useRef<(() => void) | undefined>(undefined);
 
   const t = COPY[lang];
 
@@ -197,42 +199,36 @@ export default function App() {
     window.history.replaceState({}, '', qs ? `/?${qs}` : '/');
   }, []);
 
-  // Deferred Firebase Auth & Firestore initialization (excluded from initial critical JS chunk)
+  // On-demand Firebase Auth listener — NEVER loaded on public pages or initial render.
+  // Invoked only when the user opens Workspace & AI Hub or triggers Google Sign-In.
+  const ensureFirebaseSession = useCallback(async () => {
+    if (firebaseListenerStartedRef.current) return;
+    firebaseListenerStartedRef.current = true;
+    try {
+      const fb = await import('./lib/firebase');
+      void fb.testFirestoreConnection();
+      firebaseUnsubRef.current = fb.initAuthListener((authUser, token) => {
+        setUser(authUser);
+        setWorkspaceToken(token);
+        if (authUser) {
+          fb.loadShortlist(authUser.uid)
+            .then((saved) => {
+              if (saved.length > 0) setShortlist(saved);
+            })
+            .catch(() => {
+              // fallback to local shortlist cleanly
+            });
+        }
+      });
+    } catch {
+      firebaseListenerStartedRef.current = false;
+    }
+  }, []);
+
   useEffect(() => {
-    let active = true;
-    let unsub: (() => void) | undefined;
-
-    const bootFirebase = async () => {
-      try {
-        const fb = await import('./lib/firebase');
-        if (!active) return;
-        void fb.testFirestoreConnection();
-        unsub = fb.initAuthListener((authUser, token) => {
-          setUser(authUser);
-          setWorkspaceToken(token);
-          if (authUser) {
-            fb.loadShortlist(authUser.uid)
-              .then((saved) => {
-                if (saved.length > 0) setShortlist(saved);
-              })
-              .catch(() => {
-                // fallback to local shortlist cleanly
-              });
-          }
-        });
-      } catch {
-        // non-blocking offline/guest fallback
-      }
-    };
-
-    const timer = window.setTimeout(() => {
-      void bootFirebase();
-    }, 600);
-
     return () => {
-      active = false;
-      window.clearTimeout(timer);
-      unsub?.();
+      firebaseUnsubRef.current?.();
+      firebaseUnsubRef.current = undefined;
     };
   }, []);
 
@@ -317,10 +313,25 @@ export default function App() {
   };
 
   const handleSignIn = async () => {
-    const { signInWithGoogleWorkspace } = await import('./lib/firebase');
-    const { user: signedUser, accessToken } = await signInWithGoogleWorkspace();
+    const fb = await import('./lib/firebase');
+    if (!firebaseListenerStartedRef.current) {
+      firebaseListenerStartedRef.current = true;
+      void fb.testFirestoreConnection();
+      firebaseUnsubRef.current = fb.initAuthListener((authUser, token) => {
+        setUser(authUser);
+        setWorkspaceToken(token);
+      });
+    }
+    const { user: signedUser, accessToken } = await fb.signInWithGoogleWorkspace();
     setUser(signedUser);
     setWorkspaceToken(accessToken);
+    if (signedUser) {
+      fb.loadShortlist(signedUser.uid)
+        .then((saved) => {
+          if (saved.length > 0) setShortlist(saved);
+        })
+        .catch(() => {});
+    }
   };
 
   const handleSignOut = async () => {
@@ -367,6 +378,9 @@ export default function App() {
                 onContextChange={handlePortalContextChange}
                 onSignIn={handleSignIn}
                 onSignOut={handleSignOut}
+                onOpenWorkspaceHub={() => {
+                  void ensureFirebaseSession();
+                }}
                 onExitToPublic={() => navigatePublic('home')}
                 onOpenCommandPalette={() => setCmdOpen(true)}
               />

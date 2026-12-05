@@ -13,7 +13,6 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
-import { REGISTRAR_200_STUDENTS } from '../data/platformData';
 import {
   DENSITY_TOKENS,
   THEME_TOKENS,
@@ -21,6 +20,75 @@ import {
   type DensityMode,
   type ResolvedTheme,
 } from '../utils/theme';
+
+interface SpecimenStudentRow {
+  studentNo: string;
+  passportName: string;
+  nationality: string;
+  programme: string;
+  attendancePct: number;
+  gpa: string;
+  status: 'Active' | 'Probation' | 'Deferred' | 'Graduating';
+}
+
+const SPECIMEN_NAMES = [
+  'Nurul Ain binti Zulkifli',
+  'Tan Wei Liang',
+  'Amina Bello Yusuf',
+  'Kavitha a/p Subramaniam',
+  'Ahmad Danial bin Hakim',
+  'Li Mei Xin',
+  'Siti Hajar binti Roslan',
+  'Chong Jun Kai',
+  'Rizky Pratama Putra',
+  'Priya a/p Rajendran',
+];
+const SPECIMEN_NATIONALITIES = [
+  'Malaysian',
+  'Malaysian',
+  'Nigerian',
+  'Malaysian',
+  'Malaysian',
+  'Chinese',
+  'Malaysian',
+  'Malaysian',
+  'Indonesian',
+  'Malaysian',
+];
+const SPECIMEN_PROGRAMMES = [
+  'Diploma in Pharmacy',
+  'BSc (Hons) Software Engineering',
+  'Diploma in Graphic Design',
+  'Diploma in Interior Architecture',
+  'Master of Business Administration',
+  'Diploma in Early Childhood Education',
+  'Diploma in Culinary Arts',
+  'Diploma in Occupational Safety & Health',
+];
+const SPECIMEN_STATUSES: SpecimenStudentRow['status'][] = [
+  'Active',
+  'Active',
+  'Active',
+  'Active',
+  'Active',
+  'Graduating',
+  'Probation',
+  'Deferred',
+];
+
+const DESIGN_SYSTEM_200_STUDENTS: SpecimenStudentRow[] = Array.from({ length: 200 }, (_, i) => {
+  const attendancePct = i % 11 === 0 ? 74 + (i % 5) : 82 + ((i * 7) % 18);
+  const gpaNum = i % 11 === 0 ? 2.15 + (i % 4) * 0.12 : 2.95 + ((i * 13) % 105) / 100;
+  return {
+    studentNo: `AUC-2026-${String(i + 1).padStart(5, '0')}`,
+    passportName: `${SPECIMEN_NAMES[i % SPECIMEN_NAMES.length]}${i >= 10 ? ` · Cohort ${Math.floor(i / 10) + 1}` : ''}`,
+    nationality: SPECIMEN_NATIONALITIES[i % SPECIMEN_NATIONALITIES.length],
+    programme: SPECIMEN_PROGRAMMES[i % SPECIMEN_PROGRAMMES.length],
+    attendancePct,
+    gpa: Math.min(4.0, gpaNum).toFixed(2),
+    status: i % 11 === 0 ? 'Probation' : SPECIMEN_STATUSES[i % SPECIMEN_STATUSES.length],
+  };
+});
 
 interface DesignSystemViewProps {
   activeTheme: ResolvedTheme;
@@ -123,7 +191,7 @@ export function DesignSystemView({
 
   const filteredStudents = useMemo(() => {
     const q = tableSearch.trim().toLowerCase();
-    return REGISTRAR_200_STUDENTS.filter((s) => {
+    return DESIGN_SYSTEM_200_STUDENTS.filter((s) => {
       if (tableStatus !== 'All' && s.status !== tableStatus) return false;
       if (!q) return true;
       return (
@@ -949,7 +1017,7 @@ export function DesignSystemView({
           <div className="flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-4 md:flex-row md:items-end md:justify-between">
             <div>
               <h3 className="font-serif text-lg text-[var(--text-primary)]">
-                Pattern 3 &amp; 4 · Filter Bar + 200-Row Registrar Table ({REGISTRAR_200_STUDENTS.length} Records)
+                Pattern 3 &amp; 4 · Filter Bar + 200-Row Registrar Table ({DESIGN_SYSTEM_200_STUDENTS.length} Records)
               </h3>
               <p className="mt-1 text-xs text-[var(--text-secondary)]">
                 Real high-density student register demonstrating <code className="font-mono">.ds-row</code> (<code className="font-mono">--row-h</code>) and <code className="font-mono">.ds-cell</code> (<code className="font-mono">--cell-py / --cell-px</code>) without line wrap drift.
@@ -1131,7 +1199,7 @@ export function DesignSystemView({
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[var(--border-subtle)]">
-                      {REGISTRAR_200_STUDENTS.slice(0, 3).map((st) => (
+                      {DESIGN_SYSTEM_200_STUDENTS.slice(0, 3).map((st) => (
                         <tr key={`${cell.theme}-${cell.density}-${st.studentNo}`} className="ds-row">
                           <td className="ds-cell whitespace-nowrap font-mono">{st.studentNo}</td>
                           <td className="ds-cell whitespace-nowrap font-medium">{st.passportName}</td>

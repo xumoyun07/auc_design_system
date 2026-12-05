@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { User } from 'firebase/auth';
+import type { AuthUser } from '../types/auth';
 import {
   AlertTriangle,
   Calendar,
@@ -40,7 +40,7 @@ import type { Language } from '../data/i18n';
 
 interface WorkspaceAiHubProps {
   lang: Language;
-  user: User | null;
+  user: AuthUser | null;
   workspaceToken: string | null;
   roleLabel: string;
   onSignIn: () => Promise<void>;

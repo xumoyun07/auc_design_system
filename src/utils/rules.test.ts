@@ -452,6 +452,30 @@ test('browser chrome theme-color, design-system route, and split home news previ
     assert.equal(HOME_NEWS_PREVIEW[i].title, NEWS_ARTICLES[i].title);
     assert.equal(HOME_NEWS_PREVIEW[i].date, NEWS_ARTICLES[i].date);
   }
+
+  // Guard: zero static imports of firebase SDK/module in UI shells & zero platformData in DesignSystemView
+  const rootDir = process.cwd();
+  const staticFirebaseImport = /^\s*import\s+.*['"](?:firebase\/|\.\.?\/lib\/firebase)/m;
+  for (const rel of [
+    'src/App.tsx',
+    'src/components/PlatformPortal.tsx',
+    'src/components/WorkspaceAiHub.tsx',
+    'src/components/PublicSubpages.tsx',
+  ]) {
+    const src = fs.readFileSync(path.join(rootDir, rel), 'utf8');
+    assert.ok(
+      !staticFirebaseImport.test(src),
+      `Static Firebase import found in ${rel}; Firebase must load dynamically on demand only`
+    );
+  }
+  const appSrc = fs.readFileSync(path.join(rootDir, 'src/App.tsx'), 'utf8');
+  assert.ok(!appSrc.includes('bootFirebase'), 'App.tsx must not boot Firebase unconditionally on mount');
+
+  const dsSrc = fs.readFileSync(path.join(rootDir, 'src/components/DesignSystemView.tsx'), 'utf8');
+  assert.ok(
+    !dsSrc.includes('platformData'),
+    'DesignSystemView.tsx must not import platformData'
+  );
 });
 
 
