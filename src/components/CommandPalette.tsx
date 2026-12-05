@@ -112,9 +112,9 @@ export function CommandPalette({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-2xl overflow-hidden border border-[#E5E2DC] bg-white shadow-xl">
-        <div className="flex items-center gap-3 border-b border-[#E5E2DC] px-4 py-3">
-          <Search className="h-4 w-4 text-[#5C5852] shrink-0" aria-hidden="true" />
+      <div className="w-full max-w-2xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-xl">
+        <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] px-4 py-3">
+          <Search className="h-4 w-4 text-[var(--text-secondary)] shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
@@ -130,18 +130,18 @@ export function CommandPalette({
                 ? 'Cari 62 program, 8 sekolah, 134 skrin portal atau tanya minat kerjaya...'
                 : 'Search 62 programmes, 8 schools, 134 portal screens, or describe a career interest...'
             }
-            className="w-full bg-transparent text-sm text-[#141312] placeholder-[#7A746C] focus:outline-none min-h-[44px]"
+            className="ds-control w-full bg-transparent text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)] focus:outline-none"
           />
           <button
             type="button"
             onClick={runSemanticMatch}
             disabled={semanticLoading || query.trim().length < 3}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 border border-[#E5E2DC] px-3 py-2 text-xs font-medium text-[#141312] hover:border-[#9E1B32] hover:text-[#9E1B32] disabled:opacity-40 min-h-[40px]"
+            className="ds-control inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 border border-[var(--border-strong)] px-3 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-40"
           >
             {semanticLoading ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
             ) : (
-              <Sparkles className="h-3.5 w-3.5 text-[#9E1B32]" aria-hidden="true" />
+              <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
             )}
             <span>{lang === 'ms' ? 'Padanan Semantik' : 'Semantic Match'}</span>
           </button>
@@ -149,34 +149,34 @@ export function CommandPalette({
             type="button"
             onClick={onClose}
             aria-label="Close command palette"
-            className="inline-flex h-11 w-11 items-center justify-center text-[#5C5852] hover:text-[#141312] shrink-0"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] shrink-0"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="max-h-[70vh] overflow-y-auto divide-y divide-[#EFECE6]">
+        <div className="max-h-[70vh] overflow-y-auto divide-y divide-[var(--border-subtle)]">
           {semanticError && (
-            <div className="bg-[#FDF2F4] px-4 py-3 text-xs text-[#9E1B32]">
+            <div className="bg-[var(--danger-bg)] px-4 py-3 text-xs text-[var(--danger-fg)]">
               {semanticError}
             </div>
           )}
 
           {semanticMatches.length > 0 && (
-            <div className="p-4 bg-[#FAF9F7]">
+            <div className="p-4 bg-[var(--bg-page)]">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-medium text-[#9E1B32]">
+                <span className="text-xs font-medium text-[var(--accent)]">
                   {lang === 'ms' ? 'Padanan Semantik Teratas' : 'Top Semantic Programme Matches'}
                 </span>
                 <button
                   type="button"
                   onClick={() => setSemanticMatches([])}
-                  className="text-xs text-[#5C5852] underline"
+                  className="text-xs text-[var(--text-secondary)] underline"
                 >
                   Clear
                 </button>
               </div>
-              <div className="divide-y divide-[#E5E2DC]">
+              <div className="divide-y divide-[var(--border-subtle)]">
                 {semanticMatches.slice(0, 5).map((m) => {
                   const prog = PROGRAMMES.find((p) => p.slug === m.slug);
                   if (!prog) return null;
@@ -188,15 +188,15 @@ export function CommandPalette({
                         onSelectProgramme(prog.slug);
                         onClose();
                       }}
-                      className="flex w-full items-center justify-between gap-4 py-2.5 text-left hover:bg-white px-2 transition-colors min-h-[44px]"
+                      className="ds-row ds-cell flex w-full items-center justify-between gap-4 text-left hover:bg-[var(--bg-surface)] transition-colors"
                     >
                       <div>
-                        <p className="text-sm font-medium text-[#141312]">{prog.title}</p>
-                        <p className="text-xs text-[#5C5852]">
+                        <p className="text-sm font-medium text-[var(--text-primary)]">{prog.title}</p>
+                        <p className="text-xs text-[var(--text-secondary)]">
                           {prog.level} · {prog.duration}
                         </p>
                       </div>
-                      <span className="font-mono text-xs tabular-nums text-[#9E1B32] shrink-0">
+                      <span className="font-mono text-xs tabular-nums text-[var(--accent)] shrink-0">
                         {Math.round(m.score * 100)}% match
                       </span>
                     </button>
@@ -208,7 +208,7 @@ export function CommandPalette({
 
           {filtered.programmes.length > 0 && (
             <div className="p-4">
-              <p className="mb-2 text-xs font-medium text-[#5C5852]">
+              <p className="mb-2 text-xs font-medium text-[var(--text-secondary)]">
                 {lang === 'ms' ? 'Program (62 jumlah)' : 'Programmes (62 total)'}
               </p>
               <div className="space-y-1">
@@ -220,10 +220,10 @@ export function CommandPalette({
                       onSelectProgramme(p.slug);
                       onClose();
                     }}
-                    className="flex w-full items-center justify-between gap-3 px-2.5 py-2 text-left hover:bg-[#FAF9F7] min-h-[44px]"
+                    className="ds-row ds-cell flex w-full items-center justify-between gap-3 text-left hover:bg-[var(--bg-surface-alt)]"
                   >
-                    <span className="text-sm font-medium text-[#141312]">{p.title}</span>
-                    <span className="text-xs text-[#5C5852] whitespace-nowrap shrink-0">
+                    <span className="text-sm font-medium text-[var(--text-primary)]">{p.title}</span>
+                    <span className="text-xs text-[var(--text-secondary)] whitespace-nowrap shrink-0">
                       {p.level} · {p.duration.split(' ')[0]} {p.duration.split(' ')[1]}
                     </span>
                   </button>
@@ -234,7 +234,7 @@ export function CommandPalette({
 
           {filtered.screens.length > 0 && (
             <div className="p-4">
-              <p className="mb-2 text-xs font-medium text-[#5C5852]">
+              <p className="mb-2 text-xs font-medium text-[var(--text-secondary)]">
                 {lang === 'ms' ? 'Skrin Platform AUC One (134 skrin)' : 'AUC One Platform Screens (134 screens)'}
               </p>
               <div className="space-y-1">
@@ -249,13 +249,13 @@ export function CommandPalette({
                         onSelectPortalScreen(targetRole, s.id);
                         onClose();
                       }}
-                      className="flex w-full items-center justify-between gap-3 px-2.5 py-2 text-left hover:bg-[#FAF9F7] min-h-[44px]"
+                      className="ds-row ds-cell flex w-full items-center justify-between gap-3 text-left hover:bg-[var(--bg-surface-alt)]"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="font-mono text-xs text-[#9E1B32] shrink-0">{s.id}</span>
-                        <span className="text-sm text-[#141312] truncate">{s.title}</span>
+                        <span className="font-mono text-xs text-[var(--accent)] shrink-0">{s.id}</span>
+                        <span className="text-sm text-[var(--text-primary)] truncate">{s.title}</span>
                       </div>
-                      <span className="text-xs text-[#5C5852] whitespace-nowrap shrink-0 flex items-center gap-1">
+                      <span className="text-xs text-[var(--text-secondary)] whitespace-nowrap shrink-0 flex items-center gap-1">
                         {roleName} <ArrowRight className="h-3 w-3" aria-hidden="true" />
                       </span>
                     </button>
@@ -267,7 +267,7 @@ export function CommandPalette({
 
           {filtered.schools.length > 0 && (
             <div className="p-4">
-              <p className="mb-2 text-xs font-medium text-[#5C5852]">
+              <p className="mb-2 text-xs font-medium text-[var(--text-secondary)]">
                 {lang === 'ms' ? 'Sekolah (8 sekolah)' : 'Schools (8 schools)'}
               </p>
               <div className="space-y-1">
@@ -279,10 +279,10 @@ export function CommandPalette({
                       onSelectSchool(sc.slug);
                       onClose();
                     }}
-                    className="flex w-full items-center justify-between px-2.5 py-2 text-left hover:bg-[#FAF9F7] min-h-[44px]"
+                    className="ds-row ds-cell flex w-full items-center justify-between text-left hover:bg-[var(--bg-surface-alt)]"
                   >
-                    <span className="text-sm text-[#141312]">{lang === 'ms' ? sc.nameMs : sc.name}</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#5C5852]" aria-hidden="true" />
+                    <span className="text-sm text-[var(--text-primary)]">{lang === 'ms' ? sc.nameMs : sc.name}</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-[var(--text-secondary)]" aria-hidden="true" />
                   </button>
                 ))}
               </div>
@@ -291,7 +291,7 @@ export function CommandPalette({
 
           {filtered.news.length > 0 && (
             <div className="p-4">
-              <p className="mb-2 text-xs font-medium text-[#5C5852]">
+              <p className="mb-2 text-xs font-medium text-[var(--text-secondary)]">
                 {lang === 'ms'
                   ? `Berita & Arkib (${NEWS_ARTICLES.length} artikel)`
                   : `News & Archive (${NEWS_ARTICLES.length} articles)`}
@@ -305,10 +305,10 @@ export function CommandPalette({
                       onSelectArticle(n.slug);
                       onClose();
                     }}
-                    className="flex w-full items-center justify-between gap-3 px-2.5 py-2 text-left hover:bg-[#FAF9F7] min-h-[44px]"
+                    className="ds-row ds-cell flex w-full items-center justify-between gap-3 text-left hover:bg-[var(--bg-surface-alt)]"
                   >
-                    <span className="text-sm text-[#141312] truncate">{n.title}</span>
-                    <span className="font-mono text-xs text-[#5C5852] shrink-0">{n.date}</span>
+                    <span className="text-sm text-[var(--text-primary)] truncate">{n.title}</span>
+                    <span className="font-mono text-xs text-[var(--text-secondary)] shrink-0">{n.date}</span>
                   </button>
                 ))}
               </div>
@@ -320,10 +320,10 @@ export function CommandPalette({
             filtered.screens.length === 0 &&
             filtered.news.length === 0 && (
               <div className="p-8 text-center">
-                <p className="text-sm font-medium text-[#141312]">
+                <p className="text-sm font-medium text-[var(--text-primary)]">
                   {lang === 'ms' ? 'Tiada padanan tepat ditemui.' : 'No exact keyword matches found.'}
                 </p>
-                <p className="mt-1 text-xs text-[#5C5852]">
+                <p className="mt-1 text-xs text-[var(--text-secondary)]">
                   {lang === 'ms'
                     ? 'Cuba klik "Padanan Semantik" di atas untuk carian berasaskan maksud.'
                     : 'Click "Semantic Match" above to match your career goal across all 62 programmes.'}

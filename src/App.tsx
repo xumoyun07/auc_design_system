@@ -46,6 +46,8 @@ import {
   SchoolsIndexView,
 } from './components/PublicSubpages';
 import { PlatformPortal } from './components/PlatformPortal';
+import { ThemeDensityControls } from './components/ThemeDensityControls';
+import { useThemeAndDensity } from './utils/theme';
 
 type AppMode = 'public' | 'portal';
 
@@ -102,7 +104,17 @@ export default function App() {
   const [tab, setTab] = useState<string | undefined>(initial.tab);
   const [portalRole, setPortalRole] = useState<RoleId>(initial.portalRole);
   const [portalScreen, setPortalScreen] = useState<string>(initial.portalScreen);
+  const [activePortalContext, setActivePortalContext] = useState<{ role: RoleId; screenId: string }>({
+    role: initial.portalRole,
+    screenId: initial.portalScreen,
+  });
   const [applyProgSlug, setApplyProgSlug] = useState<string | undefined>(undefined);
+
+  const themeController = useThemeAndDensity({
+    shell: mode,
+    role: activePortalContext.role,
+    screenId: activePortalContext.screenId,
+  });
 
   const [shortlist, setShortlist] = useState<string[]>(() => {
     try {
@@ -217,6 +229,7 @@ export default function App() {
       targetRole || (spec && spec.role !== 'shared' ? spec.role : 'applicant');
     setPortalRole(resolvedRole);
     setPortalScreen(targetScreen);
+    setActivePortalContext({ role: resolvedRole, screenId: targetScreen });
     setApplyProgSlug(progSlug);
     setMode('portal');
     setMobileMenuOpen(false);
@@ -236,16 +249,24 @@ export default function App() {
     setWorkspaceToken(null);
   };
 
+  const handlePortalContextChange = useCallback((nextRole: RoleId, nextScreenId: string) => {
+    setActivePortalContext((prev) =>
+      prev.role === nextRole && prev.screenId === nextScreenId
+        ? prev
+        : { role: nextRole, screenId: nextScreenId }
+    );
+  }, []);
+
   const selectedProgramme = slug
     ? PROGRAMMES.find((p) => p.slug === slug) ?? PROGRAMMES[0]
     : PROGRAMMES[0];
 
   return (
     <ErrorBoundary onReset={() => navigatePublic('home')}>
-      <div className="min-h-screen bg-[#FAF9F7] text-[#141312]">
+      <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#9E1B32] focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[var(--accent-solid)] focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--accent-contrast)]"
         >
           Skip to main content
         </a>
@@ -260,6 +281,8 @@ export default function App() {
               initialProgrammeSlug={applyProgSlug}
               user={user}
               workspaceToken={workspaceToken}
+              themeController={themeController}
+              onContextChange={handlePortalContextChange}
               onSignIn={handleSignIn}
               onSignOut={handleSignOut}
               onExitToPublic={() => navigatePublic('home')}
@@ -269,44 +292,47 @@ export default function App() {
         ) : (
           <>
             {/* DESKTOP QUIET INSTITUTIONAL UTILITY STRIP (hidden on mobile to keep sticky header <15%) */}
-            <div className="hidden border-b border-[#ECE8E1] bg-[#F5F3EE] lg:block">
-              <div className="mx-auto flex h-9 max-w-[1280px] items-center justify-between px-8 text-xs text-[#5C5852]">
+            <div className="hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] lg:block">
+              <div className="mx-auto flex min-h-[48px] max-w-[1280px] items-center justify-between gap-4 px-8 py-1 text-xs text-[var(--text-secondary)]">
                 <div className="flex items-center gap-5">
-                  <button type="button" onClick={() => navigatePublic('research')} className="hover:text-[#141312]">
+                  <button type="button" onClick={() => navigatePublic('research')} className="hover:text-[var(--text-primary)]">
                     {t.subNav.research}
                   </button>
-                  <button type="button" onClick={() => navigatePublic('campus-life')} className="hover:text-[#141312]">
+                  <button type="button" onClick={() => navigatePublic('campus-life')} className="hover:text-[var(--text-primary)]">
                     {t.subNav.campusLife}
                   </button>
-                  <button type="button" onClick={() => navigatePublic('language-centre')} className="hover:text-[#141312]">
+                  <button type="button" onClick={() => navigatePublic('language-centre')} className="hover:text-[var(--text-primary)]">
                     {t.subNav.pilc}
                   </button>
-                  <button type="button" onClick={() => navigatePublic('about')} className="hover:text-[#141312]">
+                  <button type="button" onClick={() => navigatePublic('about')} className="hover:text-[var(--text-primary)]">
                     {t.subNav.about}
                   </button>
-                  <button type="button" onClick={() => navigatePublic('agents')} className="hover:text-[#141312]">
+                  <button type="button" onClick={() => navigatePublic('agents')} className="hover:text-[var(--text-primary)]">
                     {t.subNav.agents}
                   </button>
-                  <button type="button" onClick={() => navigatePublic('contact')} className="hover:text-[#141312]">
+                  <button type="button" onClick={() => navigatePublic('contact')} className="hover:text-[var(--text-primary)]">
                     {t.subNav.contact}
+                  </button>
+                  <button type="button" onClick={() => navigatePublic('accessibility')} className="hover:text-[var(--text-primary)]">
+                    Foundations
                   </button>
                 </div>
 
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3">
                   <button
                     type="button"
                     onClick={() => setCmdOpen(true)}
-                    className="inline-flex items-center gap-1.5 text-[#5C5852] hover:text-[#141312]"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   >
                     <Search className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t.subNav.search} (⌘K)</span>
                   </button>
-                  <span aria-hidden="true" className="text-[#D8D3CA]">|</span>
+                  <span aria-hidden="true" className="text-[var(--border-strong)]">|</span>
                   <div role="group" aria-label="Language" className="flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => handleLanguageChange('en')}
-                      className={lang === 'en' ? 'font-semibold text-[#9E1B32]' : 'hover:text-[#141312]'}
+                      className={lang === 'en' ? 'font-semibold text-[var(--accent)]' : 'hover:text-[var(--text-primary)]'}
                     >
                       EN
                     </button>
@@ -314,33 +340,40 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleLanguageChange('ms')}
-                      className={lang === 'ms' ? 'font-semibold text-[#9E1B32]' : 'hover:text-[#141312]'}
+                      className={lang === 'ms' ? 'font-semibold text-[var(--accent)]' : 'hover:text-[var(--text-primary)]'}
                     >
                       BM
                     </button>
                   </div>
+                  <span aria-hidden="true" className="text-[var(--border-strong)]">|</span>
+                  <ThemeDensityControls
+                    themeChoice={themeController.themeChoice}
+                    resolvedTheme={themeController.resolvedTheme}
+                    onChangeTheme={themeController.setThemeChoice}
+                    density={themeController.density}
+                    onChangeDensity={themeController.setDensity}
+                  />
                 </div>
               </div>
             </div>
 
             {/* STRICT 3-ZONE TOP HEADER BAR (Brand — 5 Primary Links — Single Portal CTA) */}
-            <header className="sticky top-0 z-30 border-b border-[#E6E2DA] bg-[#FAF9F7]/95 backdrop-blur-sm">
+            <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]">
               <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:gap-8 lg:px-8">
                 {/* Zone 1: Official ALFA University College Brand Mark */}
                 <button
                   type="button"
                   onClick={() => navigatePublic('home')}
-                  aria-label={t.brandName}
                   className="flex min-w-0 shrink-0 items-center gap-2.5 whitespace-nowrap text-left"
                 >
-                  <span className="inline-flex shrink-0 items-center bg-[#141312] px-2.5 py-1.5">
+                  <span className="inline-flex shrink-0 items-center bg-[var(--bg-chrome)] px-2.5 py-1.5">
                     <img
                       src={OFFICIAL_BRAND_ASSETS.logoWhiteWeb}
                       alt="ALFA University College"
                       className="h-7 w-auto sm:h-8"
                     />
                   </span>
-                  <span className="hidden border-l border-[#D8D3CA] pl-2.5 text-xs font-medium tracking-wide text-[#5C5852] xl:inline">
+                  <span className="hidden border-l border-[var(--border-strong)] pl-2.5 text-xs font-medium tracking-wide text-[var(--text-secondary)] xl:inline">
                     {INSTITUTION_PROFILE.motto}
                   </span>
                 </button>
@@ -371,8 +404,8 @@ export default function App() {
                         onClick={() => navigatePublic(item.id)}
                         className={`shrink-0 whitespace-nowrap py-2 text-sm transition-colors ${
                           active
-                            ? 'border-b-2 border-[#9E1B32] font-medium text-[#9E1B32]'
-                            : 'text-[#141312] hover:text-[#9E1B32]'
+                            ? 'border-b-2 border-[var(--accent)] font-medium text-[var(--accent)]'
+                            : 'text-[var(--text-primary)] hover:text-[var(--accent)]'
                         }`}
                       >
                         {item.label}
@@ -386,7 +419,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => openPortal('A02', 'applicant')}
-                    className="inline-flex min-h-[44px] shrink-0 whitespace-nowrap items-center bg-[#9E1B32] px-3 text-xs font-medium text-white hover:bg-[#7F1528] sm:px-4 sm:text-sm"
+                    className="ds-control inline-flex shrink-0 whitespace-nowrap items-center bg-[var(--accent-solid)] px-3 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] sm:px-4 sm:text-sm"
                   >
                     <span className="sm:hidden">AUC One</span>
                     <span className="hidden sm:inline">{t.nav.portal}</span>
@@ -396,7 +429,7 @@ export default function App() {
                     onClick={() => setMobileMenuOpen((v) => !v)}
                     aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                     aria-expanded={mobileMenuOpen}
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-[#D8D3CA] bg-white text-[#141312] lg:hidden"
+                    className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] lg:hidden"
                   >
                     {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
                   </button>
@@ -405,25 +438,27 @@ export default function App() {
 
               {/* Composed Mobile Navigation Drawer */}
               {mobileMenuOpen && (
-                <div className="border-t border-[#E6E2DA] bg-white px-4 py-5 lg:hidden">
-                  <div className="flex items-center justify-between gap-3 border-b border-[#ECE8E1] pb-4">
+                <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-5 lg:hidden">
+                  <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
                     <button
                       type="button"
                       onClick={() => {
                         setMobileMenuOpen(false);
                         setCmdOpen(true);
                       }}
-                      className="inline-flex min-h-[44px] flex-1 items-center gap-2 border border-[#D8D3CA] px-3 text-sm text-[#5C5852]"
+                      className="inline-flex min-h-[44px] flex-1 items-center gap-2 border border-[var(--border-strong)] px-3 text-sm text-[var(--text-secondary)]"
                     >
                       <Search className="h-4 w-4" aria-hidden="true" />
                       <span>{t.subNav.search}</span>
                     </button>
-                    <div className="flex border border-[#D8D3CA]">
+                    <div className="flex border border-[var(--border-strong)]">
                       <button
                         type="button"
                         onClick={() => handleLanguageChange('en')}
                         className={`min-h-[44px] px-3 text-xs font-medium ${
-                          lang === 'en' ? 'bg-[#9E1B32] text-white' : 'text-[#141312]'
+                          lang === 'en'
+                            ? 'bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
+                            : 'text-[var(--text-primary)]'
                         }`}
                       >
                         EN
@@ -432,12 +467,27 @@ export default function App() {
                         type="button"
                         onClick={() => handleLanguageChange('ms')}
                         className={`min-h-[44px] px-3 text-xs font-medium ${
-                          lang === 'ms' ? 'bg-[#9E1B32] text-white' : 'text-[#141312]'
+                          lang === 'ms'
+                            ? 'bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
+                            : 'text-[var(--text-primary)]'
                         }`}
                       >
                         BM
                       </button>
                     </div>
+                  </div>
+                  <div className="border-b border-[var(--border-subtle)] py-4">
+                    <p className="mb-2 text-xs font-medium text-[var(--text-secondary)]">
+                      Display Theme &amp; Density
+                    </p>
+                    <ThemeDensityControls
+                      themeChoice={themeController.themeChoice}
+                      resolvedTheme={themeController.resolvedTheme}
+                      onChangeTheme={themeController.setThemeChoice}
+                      density={themeController.density}
+                      onChangeDensity={themeController.setDensity}
+                      showLabels
+                    />
                   </div>
                   <nav aria-label="Mobile navigation" className="mt-4 grid grid-cols-2 gap-2">
                     {[
@@ -452,13 +502,14 @@ export default function App() {
                       { id: 'about', label: t.subNav.about },
                       { id: 'agents', label: t.subNav.agents },
                       { id: 'contact', label: t.subNav.contact },
+                      { id: 'accessibility', label: 'Foundations' },
                       { id: 'url-map', label: t.subNav.urlMap },
                     ].map((link) => (
                       <button
                         key={link.id}
                         type="button"
                         onClick={() => navigatePublic(link.id)}
-                        className="min-h-[44px] border border-[#ECE8E1] bg-[#FAF9F7] px-3 text-left text-sm font-medium text-[#141312]"
+                        className="min-h-[44px] border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-left text-sm font-medium text-[var(--text-primary)]"
                       >
                         {link.label}
                       </button>
@@ -562,7 +613,7 @@ export default function App() {
               )}
               {page === 'contact' && <ContactView currentUid={user?.uid} />}
               {page === 'privacy' && <PrivacyNoticeView />}
-              {page === 'accessibility' && <AccessibilityAndMobileView />}
+              {(page === 'accessibility' || page === 'foundations') && <AccessibilityAndMobileView />}
               {page === 'url-map' && <LegacyUrlMapView onNavigatePage={navigatePublic} />}
               {page === 'search' && (
                 <ProgrammesIndex
@@ -591,13 +642,14 @@ export default function App() {
                 'contact',
                 'privacy',
                 'accessibility',
+                'foundations',
                 'url-map',
                 'search',
               ].includes(page) && <NotFoundView onNavigatePage={navigatePublic} />}
             </main>
 
             {/* INSTITUTIONAL FOOTER */}
-            <footer className="mt-16 border-t border-[#D8D3CA] bg-[#141312] text-[#E6E2DA]">
+            <footer className="mt-16 border-t border-[var(--border-subtle)] bg-[var(--bg-chrome)] text-[var(--text-chrome)]">
               <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-4 py-12 sm:px-6 md:grid-cols-4 lg:px-8">
                 <div>
                   <img
@@ -605,64 +657,64 @@ export default function App() {
                     alt="ALFA University College"
                     className="h-11 w-auto"
                   />
-                  <p className="mt-3 text-xs font-medium text-white">
+                  <p className="mt-3 text-xs font-medium text-[var(--text-chrome)]">
                     {INSTITUTION_PROFILE.motto} · {INSTITUTION_PROFILE.tagline}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-[#B4AEA6]">
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--text-chrome-muted)]">
                     {INSTITUTION_PROFILE.address}
                   </p>
-                  <p className="mt-1.5 text-xs text-[#B4AEA6]">
+                  <p className="mt-1.5 text-xs text-[var(--text-chrome-muted)]">
                     Tel: {INSTITUTION_PROFILE.tel} · Fax: {INSTITUTION_PROFILE.fax} · {INSTITUTION_PROFILE.email}
                   </p>
-                  <p className="mt-1.5 text-[11px] text-[#9A948C]">
+                  <p className="mt-1.5 text-[11px] text-[var(--text-chrome-muted)]">
                     {INSTITUTION_PROFILE.iptsRef} · MQA &amp; ISO Certified (since 2015)
                   </p>
-                  <p className="mt-4 text-[11px] leading-relaxed text-[#8E8880]">
+                  <p className="mt-4 text-[11px] leading-relaxed text-[var(--text-chrome-muted)]">
                     {t.pdpaNotice}
                   </p>
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-chrome)]">
                     Study at ALFA
                   </h3>
-                  <ul className="mt-3 space-y-2 text-xs text-[#C6C0B8]">
-                    <li><button type="button" onClick={() => navigatePublic('programmes')} className="hover:text-white">All 62 Programmes</button></li>
-                    <li><button type="button" onClick={() => navigatePublic('schools')} className="hover:text-white">8 Specialist Schools</button></li>
-                    <li><button type="button" onClick={() => navigatePublic('admissions')} className="hover:text-white">Local &amp; International Admissions</button></li>
-                    <li><button type="button" onClick={() => navigatePublic('fees')} className="hover:text-white">Fees &amp; Billplz Guide</button></li>
-                    <li><button type="button" onClick={() => navigatePublic('language-centre')} className="hover:text-white">Language Centre (PILC)</button></li>
+                  <ul className="mt-3 space-y-2 text-xs text-[var(--text-chrome-muted)]">
+                    <li><button type="button" onClick={() => navigatePublic('programmes')} className="hover:text-[var(--text-chrome)]">All 62 Programmes</button></li>
+                    <li><button type="button" onClick={() => navigatePublic('schools')} className="hover:text-[var(--text-chrome)]">8 Specialist Schools</button></li>
+                    <li><button type="button" onClick={() => navigatePublic('admissions')} className="hover:text-[var(--text-chrome)]">Local &amp; International Admissions</button></li>
+                    <li><button type="button" onClick={() => navigatePublic('fees')} className="hover:text-[var(--text-chrome)]">Fees &amp; Billplz Guide</button></li>
+                    <li><button type="button" onClick={() => navigatePublic('language-centre')} className="hover:text-[var(--text-chrome)]">Language Centre (PILC)</button></li>
                   </ul>
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-chrome)]">
                     Institution &amp; Governance
                   </h3>
-                  <ul className="mt-3 space-y-2 text-xs text-[#C6C0B8]">
-                    <li><button type="button" onClick={() => navigatePublic('about')} className="hover:text-white">About &amp; Public Policies</button></li>
-                    <li><button type="button" onClick={() => navigatePublic('research')} className="hover:text-white">Research Hub</button></li>
-                    <li><button type="button" onClick={() => navigatePublic('campus-life')} className="hover:text-white">Campus Life &amp; Hostel</button></li>
-                    <li><button type="button" onClick={() => navigatePublic('agents')} className="hover:text-white">Become an Agent (Referral Only)</button></li>
-                    <li><button type="button" onClick={() => navigatePublic('contact')} className="hover:text-white">Contact &amp; USJ 1 Map</button></li>
+                  <ul className="mt-3 space-y-2 text-xs text-[var(--text-chrome-muted)]">
+                    <li><button type="button" onClick={() => navigatePublic('about')} className="hover:text-[var(--text-chrome)]">About &amp; Public Policies</button></li>
+                    <li><button type="button" onClick={() => navigatePublic('research')} className="hover:text-[var(--text-chrome)]">Research Hub</button></li>
+                    <li><button type="button" onClick={() => navigatePublic('campus-life')} className="hover:text-[var(--text-chrome)]">Campus Life &amp; Hostel</button></li>
+                    <li><button type="button" onClick={() => navigatePublic('agents')} className="hover:text-[var(--text-chrome)]">Become an Agent (Referral Only)</button></li>
+                    <li><button type="button" onClick={() => navigatePublic('contact')} className="hover:text-[var(--text-chrome)]">Contact &amp; USJ 1 Map</button></li>
                   </ul>
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-chrome)]">
                     AUC One Platform &amp; Compliance
                   </h3>
-                  <ul className="mt-3 space-y-2 text-xs text-[#C6C0B8]">
-                    <li><button type="button" onClick={() => openPortal('A05', 'applicant')} className="hover:text-white">Applicant Portal (Journey F1)</button></li>
-                    <li><button type="button" onClick={() => openPortal('S01', 'student')} className="hover:text-white">Student &amp; Staff Portal (11 Roles)</button></li>
-                    <li><button type="button" onClick={() => navigatePublic('url-map')} className="hover:text-white">212 Legacy URL Migration Map</button></li>
-                    <li><button type="button" onClick={() => navigatePublic('privacy')} className="hover:text-white">PDPA 2010 Privacy Notice</button></li>
-                    <li><button type="button" onClick={() => navigatePublic('accessibility')} className="hover:text-white">WCAG 2.2 AA &amp; Mobile Rationales</button></li>
+                  <ul className="mt-3 space-y-2 text-xs text-[var(--text-chrome-muted)]">
+                    <li><button type="button" onClick={() => openPortal('A05', 'applicant')} className="hover:text-[var(--text-chrome)]">Applicant Portal (Journey F1)</button></li>
+                    <li><button type="button" onClick={() => openPortal('S01', 'student')} className="hover:text-[var(--text-chrome)]">Student &amp; Staff Portal (11 Roles)</button></li>
+                    <li><button type="button" onClick={() => navigatePublic('url-map')} className="hover:text-[var(--text-chrome)]">212 Legacy URL Migration Map</button></li>
+                    <li><button type="button" onClick={() => navigatePublic('privacy')} className="hover:text-[var(--text-chrome)]">PDPA 2010 Privacy Notice</button></li>
+                    <li><button type="button" onClick={() => navigatePublic('accessibility')} className="hover:text-[var(--text-chrome)]">Foundations, WCAG 2.2 AA &amp; Mobile</button></li>
                   </ul>
                 </div>
               </div>
-              <div className="border-t border-white/10">
-                <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2 px-4 py-4 text-[11px] text-[#8E8880] sm:px-6 lg:px-8">
+              <div className="border-t border-[var(--border-chrome)]">
+                <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2 px-4 py-4 text-[11px] text-[var(--text-chrome-muted)] sm:px-6 lg:px-8">
                   <span>© 2026 ALFA University College, Subang Jaya, Malaysia.</span>
                   <span>Billplz Hosted Payments · Cookie-Free Analytics · Bilingual EN / BM</span>
                 </div>

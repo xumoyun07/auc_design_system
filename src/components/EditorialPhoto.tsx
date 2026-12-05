@@ -49,25 +49,25 @@ export function EditorialPhoto({
     return (
       <figure className={`w-full ${className}`}>
         <div
-          className={`relative w-full ${ratioClass} overflow-hidden border border-[#D8D3CA] bg-[#F2F0EC] flex flex-col justify-between p-5 sm:p-6`}
+          className={`relative w-full ${ratioClass} overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] flex flex-col justify-between p-5 sm:p-6`}
           role="img"
           aria-label={alt}
         >
-          <div className="flex items-center justify-between gap-2 text-xs font-mono text-[#5C5852]">
+          <div className="flex items-center justify-between gap-2 text-xs font-mono text-[var(--text-secondary)]">
             <span>[PHOTO — {RATIO_LABEL[ratio]}]</span>
-            <Camera className="w-4 h-4 text-[#9E1B32]" aria-hidden="true" />
+            <Camera className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
           </div>
           <div className="max-w-xl">
-            <p className="text-sm sm:text-base font-medium text-[#141312] leading-snug">
+            <p className="text-sm sm:text-base font-medium text-[var(--text-primary)] leading-snug">
               {placeholderBrief || caption}
             </p>
-            <p className="mt-1.5 text-xs text-[#5C5852]">
+            <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
               Natural available light · Documentary campus shoot · Release-cleared cohort (18+)
             </p>
           </div>
         </div>
         {!captionHidden && (
-          <figcaption className="mt-2 text-xs italic text-[#5C5852] truncate">
+          <figcaption className="mt-2 text-xs italic text-[var(--text-secondary)] truncate">
             {caption}
           </figcaption>
         )}
@@ -77,7 +77,7 @@ export function EditorialPhoto({
 
   return (
     <figure className={`w-full ${className}`}>
-      <div className={`relative w-full ${ratioClass} overflow-hidden bg-[#EAE6DF]`}>
+      <div className={`relative w-full ${ratioClass} overflow-hidden bg-[var(--bg-inset)]`}>
         <img
           src={src}
           alt={alt}
@@ -89,7 +89,7 @@ export function EditorialPhoto({
         />
       </div>
       {!captionHidden && (
-        <figcaption className="mt-2 text-xs italic text-[#5C5852] truncate">
+        <figcaption className="mt-2 text-xs italic text-[var(--text-secondary)] truncate">
           {caption}
         </figcaption>
       )}

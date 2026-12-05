@@ -39,20 +39,20 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render() {
     if (this.state.hasError) {
       return (
-        <div className="mx-auto my-12 max-w-xl border border-[#D8D3CA] bg-white p-6 sm:p-8">
+        <div className="mx-auto my-12 max-w-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 sm:p-8">
           <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#9E1B32]" aria-hidden="true" />
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
             <div>
-              <h2 className="font-serif text-xl text-[#141312]">
+              <h2 className="font-serif text-xl text-[var(--text-primary)]">
                 Unable to render this view
               </h2>
-              <p className="mt-2 text-sm text-[#5C5852] leading-relaxed">
+              <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
                 {this.state.message}
               </p>
               <button
                 type="button"
                 onClick={this.handleRecover}
-                className="mt-5 inline-flex min-h-[44px] items-center gap-2 bg-[#9E1B32] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#7F1528]"
+                className="ds-control mt-5 inline-flex items-center gap-2 bg-[var(--accent-solid)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 Return safely

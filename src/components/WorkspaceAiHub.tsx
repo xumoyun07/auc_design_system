@@ -253,16 +253,16 @@ export function WorkspaceAiHub({
   return (
     <div className="space-y-8">
       {/* 1. GOOGLE WORKSPACE LIVE INTEGRATION */}
-      <section className="border border-[#E6E2DA] bg-white p-5 sm:p-6">
-        <div className="flex flex-col gap-4 border-b border-[#ECE8E1] pb-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
+        <div className="flex flex-col gap-4 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#9E1B32]">
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
               Connected Productivity · 8 Google Workspace Services
             </p>
-            <h2 className="mt-1 font-serif text-2xl font-normal text-[#141312]">
+            <h2 className="mt-1 font-serif text-2xl font-normal text-[var(--text-primary)]">
               Google Workspace Integration
             </h2>
-            <p className="mt-1 text-xs text-[#5C5852]">
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
               Client-side OAuth access to Drive, Docs, Gmail, Calendar, Tasks, Chat, Forms, and Contacts. Every send or create action requires explicit confirmation.
             </p>
           </div>
@@ -270,8 +270,8 @@ export function WorkspaceAiHub({
           {user ? (
             <div className="flex flex-wrap items-center gap-3">
               <div className="text-right">
-                <p className="text-xs font-medium text-[#141312]">{user.displayName || user.email}</p>
-                <p className="text-[11px] text-[#5C5852]">
+                <p className="text-xs font-medium text-[var(--text-primary)]">{user.displayName || user.email}</p>
+                <p className="text-[11px] text-[var(--text-secondary)]">
                   {workspaceToken ? 'Workspace token active (in memory)' : 'Sign in again to refresh Workspace token'}
                 </p>
               </div>
@@ -279,7 +279,7 @@ export function WorkspaceAiHub({
                 <button
                   type="button"
                   onClick={() => void onSignIn()}
-                  className="min-h-[44px] border border-[#9E1B32] px-3 text-xs font-medium text-[#9E1B32]"
+                  className="ds-control border border-[var(--accent)] px-3 text-xs font-medium text-[var(--accent)]"
                 >
                   Authorize Workspace
                 </button>
@@ -287,7 +287,7 @@ export function WorkspaceAiHub({
               <button
                 type="button"
                 onClick={() => void onSignOut()}
-                className="inline-flex min-h-[44px] items-center gap-1.5 border border-[#D8D3CA] px-3 text-xs font-medium text-[#141312] hover:border-[#141312]"
+                className="ds-control inline-flex items-center gap-1.5 border border-[var(--border-strong)] px-3 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--text-primary)]"
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                 Sign out
@@ -337,10 +337,10 @@ export function WorkspaceAiHub({
                     void runWsLoad(item.id as WsTab);
                   }
                 }}
-                className={`inline-flex min-h-[42px] items-center gap-1.5 border px-3 text-xs font-medium ${
+                className={`ds-control inline-flex items-center gap-1.5 border px-3 text-xs font-medium ${
                   wsTab === item.id
-                    ? 'border-[#9E1B32] bg-[#9E1B32] text-white'
-                    : 'border-[#D8D3CA] bg-white text-[#141312] hover:border-[#141312]'
+                    ? 'border-[var(--accent-solid)] bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
+                    : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--text-primary)]'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -352,7 +352,7 @@ export function WorkspaceAiHub({
             <button
               type="button"
               onClick={() => void runWsLoad(wsTab)}
-              className="ml-auto min-h-[42px] border border-[#141312] px-3 text-xs font-medium text-[#141312]"
+              className="ds-control ml-auto border border-[var(--text-primary)] px-3 text-xs font-medium text-[var(--text-primary)]"
             >
               Sync live data
             </button>
@@ -360,47 +360,47 @@ export function WorkspaceAiHub({
         </div>
 
         {wsError && (
-          <div className="mt-4 flex items-start gap-2 border border-[#9E1B32] bg-[#FDF2F4] p-3 text-xs text-[#9E1B32]">
+          <div className="mt-4 flex items-start gap-2 border border-[var(--danger-border)] bg-[var(--danger-bg)] p-3 text-xs text-[var(--danger-fg)]">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{wsError}</span>
           </div>
         )}
         {wsNotice && (
-          <div className="mt-4 flex items-start gap-2 border border-[#141312] bg-[#F7F5F0] p-3 text-xs text-[#141312]">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#9E1B32]" aria-hidden="true" />
+          <div className="mt-4 flex items-start gap-2 border border-[var(--success-border)] bg-[var(--success-bg)] p-3 text-xs text-[var(--success-fg)]">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{wsNotice}</span>
           </div>
         )}
 
-        <div className="mt-4 min-h-[160px] border border-[#ECE8E1] bg-[#FAF9F7] p-4">
+        <div className="mt-4 min-h-[160px] border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4">
           {!workspaceToken ? (
-            <p className="text-sm text-[#5C5852]">
+            <p className="text-sm text-[var(--text-secondary)]">
               Sign in with your Google account above to connect live Google Drive, Docs, Gmail, Calendar, Tasks, Chat, Forms, and Contacts inside AUC One. Tokens stay strictly in browser memory and are never written to storage.
             </p>
           ) : wsLoading ? (
-            <div className="flex items-center gap-2 text-sm text-[#5C5852]">
-              <Loader2 className="h-4 w-4 animate-spin text-[#9E1B32]" />
+            <div className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+              <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" />
               Contacting Google Workspace...
             </div>
           ) : wsTab === 'drive' ? (
             <div className="space-y-4">
               {driveFiles.length === 0 ? (
-                <p className="text-xs text-[#5C5852]">
+                <p className="text-xs text-[var(--text-secondary)]">
                   Click “Sync live data” to list recent Google Drive files and preview Google Docs.
                 </p>
               ) : (
-                <div className="divide-y divide-[#E6E2DA] border border-[#E6E2DA] bg-white">
+                <div className="divide-y divide-[var(--border-subtle)] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
                   {driveFiles.map((f) => (
-                    <div key={f.id} className="flex flex-wrap items-center justify-between gap-2 p-3 text-xs">
+                    <div key={f.id} className="ds-row ds-cell flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div className="min-w-0">
-                        <p className="truncate font-medium text-[#141312]">{f.name}</p>
-                        <p className="text-[11px] text-[#5C5852]">{f.mimeType}</p>
+                        <p className="truncate font-medium text-[var(--text-primary)]">{f.name}</p>
+                        <p className="text-[11px] text-[var(--text-secondary)]">{f.mimeType}</p>
                       </div>
                       {f.mimeType === 'application/vnd.google-apps.document' && (
                         <button
                           type="button"
                           onClick={() => void handleInspectDoc(f.id)}
-                          className="min-h-[36px] border border-[#9E1B32] px-2.5 text-xs font-medium text-[#9E1B32]"
+                          className="ds-control border border-[var(--accent)] px-2.5 text-xs font-medium text-[var(--accent)]"
                         >
                           Read Doc
                         </button>
@@ -410,27 +410,27 @@ export function WorkspaceAiHub({
                 </div>
               )}
               {docPreview && (
-                <div className="border border-[#141312] bg-white p-4">
-                  <p className="text-xs font-semibold text-[#9E1B32]">Google Docs Preview</p>
-                  <h4 className="mt-1 font-serif text-lg text-[#141312]">{docPreview.title}</h4>
-                  <p className="mt-2 whitespace-pre-wrap text-xs text-[#5C5852]">{docPreview.excerpt}</p>
+                <div className="border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4">
+                  <p className="text-xs font-semibold text-[var(--accent)]">Google Docs Preview</p>
+                  <h4 className="mt-1 font-serif text-lg text-[var(--text-primary)]">{docPreview.title}</h4>
+                  <p className="mt-2 whitespace-pre-wrap text-xs text-[var(--text-secondary)]">{docPreview.excerpt}</p>
                 </div>
               )}
             </div>
           ) : wsTab === 'gmail' ? (
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <div className="space-y-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5C5852]">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
                   Recent Inbox Messages
                 </h3>
                 {emails.length === 0 ? (
-                  <p className="text-xs text-[#5C5852]">Click “Sync live data” to load recent messages.</p>
+                  <p className="text-xs text-[var(--text-secondary)]">Click “Sync live data” to load recent messages.</p>
                 ) : (
                   emails.map((m) => (
-                    <div key={m.id} className="border border-[#E6E2DA] bg-white p-3 text-xs">
-                      <p className="font-medium text-[#141312]">{m.subject}</p>
-                      <p className="text-[11px] text-[#5C5852]">{m.from}</p>
-                      <p className="mt-1 text-[#5C5852] line-clamp-2">{m.snippet}</p>
+                    <div key={m.id} className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs">
+                      <p className="font-medium text-[var(--text-primary)]">{m.subject}</p>
+                      <p className="text-[11px] text-[var(--text-secondary)]">{m.from}</p>
+                      <p className="mt-1 text-[var(--text-secondary)] line-clamp-2">{m.snippet}</p>
                     </div>
                   ))
                 )}
@@ -455,9 +455,9 @@ export function WorkspaceAiHub({
                     },
                   });
                 }}
-                className="space-y-2.5 border border-[#E6E2DA] bg-white p-4"
+                className="space-y-2.5 border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
               >
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5C5852]">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
                   Compose Institutional Email
                 </h3>
                 <input
@@ -466,7 +466,7 @@ export function WorkspaceAiHub({
                   value={mailTo}
                   onChange={(e) => setMailTo(e.target.value)}
                   placeholder="Recipient email"
-                  className="min-h-[42px] w-full border border-[#D8D3CA] px-3 text-xs"
+                  className="ds-control w-full border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 text-xs text-[var(--text-primary)]"
                 />
                 <input
                   type="text"
@@ -474,18 +474,18 @@ export function WorkspaceAiHub({
                   value={mailSubject}
                   onChange={(e) => setMailSubject(e.target.value)}
                   placeholder="Subject"
-                  className="min-h-[42px] w-full border border-[#D8D3CA] px-3 text-xs"
+                  className="ds-control w-full border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 text-xs text-[var(--text-primary)]"
                 />
                 <textarea
                   rows={3}
                   value={mailBody}
                   onChange={(e) => setMailBody(e.target.value)}
                   placeholder="Message body..."
-                  className="w-full border border-[#D8D3CA] p-2.5 text-xs"
+                  className="w-full border border-[var(--border-strong)] bg-[var(--bg-page)] p-2.5 text-xs text-[var(--text-primary)]"
                 />
                 <button
                   type="submit"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 bg-[#9E1B32] px-4 text-xs font-medium text-white"
+                  className="ds-control inline-flex items-center gap-1.5 bg-[var(--accent-solid)] px-4 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
                 >
                   <Send className="h-3.5 w-3.5" aria-hidden="true" />
                   Review &amp; Send via Gmail
@@ -495,16 +495,16 @@ export function WorkspaceAiHub({
           ) : wsTab === 'calendar' ? (
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <div className="space-y-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5C5852]">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
                   Upcoming Calendar Events
                 </h3>
                 {events.length === 0 ? (
-                  <p className="text-xs text-[#5C5852]">No upcoming events loaded yet.</p>
+                  <p className="text-xs text-[var(--text-secondary)]">No upcoming events loaded yet.</p>
                 ) : (
                   events.map((ev) => (
-                    <div key={ev.id} className="border border-[#E6E2DA] bg-white p-3 text-xs">
-                      <p className="font-medium text-[#141312]">{ev.summary}</p>
-                      <p className="text-[11px] font-mono text-[#5C5852]">{ev.start}</p>
+                    <div key={ev.id} className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs">
+                      <p className="font-medium text-[var(--text-primary)]">{ev.summary}</p>
+                      <p className="text-[11px] font-mono text-[var(--text-secondary)]">{ev.start}</p>
                     </div>
                   ))
                 )}
@@ -531,9 +531,9 @@ export function WorkspaceAiHub({
                     },
                   });
                 }}
-                className="space-y-2.5 border border-[#E6E2DA] bg-white p-4"
+                className="space-y-2.5 border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
               >
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5C5852]">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
                   Schedule Academic Briefing
                 </h3>
                 <input
@@ -542,17 +542,17 @@ export function WorkspaceAiHub({
                   value={calTitle}
                   onChange={(e) => setCalTitle(e.target.value)}
                   placeholder="Event title (e.g. Admissions Interview)"
-                  className="min-h-[42px] w-full border border-[#D8D3CA] px-3 text-xs"
+                  className="ds-control w-full border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 text-xs text-[var(--text-primary)]"
                 />
                 <input
                   type="datetime-local"
                   value={calDate}
                   onChange={(e) => setCalDate(e.target.value)}
-                  className="min-h-[42px] w-full border border-[#D8D3CA] px-3 text-xs"
+                  className="ds-control w-full border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 text-xs text-[var(--text-primary)]"
                 />
                 <button
                   type="submit"
-                  className="min-h-[44px] bg-[#141312] px-4 text-xs font-medium text-white"
+                  className="ds-control bg-[var(--text-primary)] px-4 text-xs font-medium text-[var(--text-inverse)]"
                 >
                   Confirm &amp; Add to Calendar
                 </button>
@@ -582,23 +582,23 @@ export function WorkspaceAiHub({
                   value={newTaskTitle}
                   onChange={(e) => setNewTaskTitle(e.target.value)}
                   placeholder="New task (e.g. Verify EMGS eVAL batch for May intake)"
-                  className="min-h-[44px] flex-1 border border-[#D8D3CA] bg-white px-3 text-xs"
+                  className="ds-control flex-1 border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)]"
                 />
                 <button
                   type="submit"
-                  className="min-h-[44px] bg-[#9E1B32] px-4 text-xs font-medium text-white"
+                  className="ds-control bg-[var(--accent-solid)] px-4 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
                 >
                   Add Task
                 </button>
               </form>
-              <div className="divide-y divide-[#E6E2DA] border border-[#E6E2DA] bg-white">
+              <div className="divide-y divide-[var(--border-subtle)] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
                 {tasks.length === 0 ? (
-                  <p className="p-3 text-xs text-[#5C5852]">No tasks synced yet.</p>
+                  <p className="p-3 text-xs text-[var(--text-secondary)]">No tasks synced yet.</p>
                 ) : (
                   tasks.map((task) => (
-                    <div key={task.id} className="flex items-center justify-between p-3 text-xs">
-                      <span className="text-[#141312]">{task.title}</span>
-                      <span className="font-mono text-[11px] text-[#5C5852]">{task.status}</span>
+                    <div key={task.id} className="ds-row ds-cell flex items-center justify-between text-xs">
+                      <span className="text-[var(--text-primary)]">{task.title}</span>
+                      <span className="font-mono text-[11px] text-[var(--text-secondary)]">{task.status}</span>
                     </div>
                   ))
                 )}
@@ -607,12 +607,12 @@ export function WorkspaceAiHub({
           ) : wsTab === 'chat' ? (
             <div className="space-y-2">
               {spaces.length === 0 ? (
-                <p className="text-xs text-[#5C5852]">No Google Chat spaces loaded yet. Click “Sync live data”.</p>
+                <p className="text-xs text-[var(--text-secondary)]">No Google Chat spaces loaded yet. Click “Sync live data”.</p>
               ) : (
                 spaces.map((s) => (
-                  <div key={s.name} className="border border-[#E6E2DA] bg-white p-3 text-xs">
-                    <p className="font-medium text-[#141312]">{s.displayName}</p>
-                    <p className="text-[11px] text-[#5C5852]">{s.spaceType}</p>
+                  <div key={s.name} className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs">
+                    <p className="font-medium text-[var(--text-primary)]">{s.displayName}</p>
+                    <p className="text-[11px] text-[var(--text-secondary)]">{s.spaceType}</p>
                   </div>
                 ))
               )}
@@ -625,34 +625,34 @@ export function WorkspaceAiHub({
                   value={formIdInput}
                   onChange={(e) => setFormIdInput(e.target.value)}
                   placeholder="Enter legacy Google Form ID to inspect questions & response count"
-                  className="min-h-[44px] flex-1 border border-[#D8D3CA] bg-white px-3 text-xs"
+                  className="ds-control flex-1 border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)]"
                 />
                 <button
                   type="submit"
-                  className="min-h-[44px] bg-[#141312] px-4 text-xs font-medium text-white"
+                  className="ds-control bg-[var(--text-primary)] px-4 text-xs font-medium text-[var(--text-inverse)]"
                 >
                   Inspect Form
                 </button>
               </form>
               {formSummary && (
-                <div className="border border-[#E6E2DA] bg-white p-4 text-xs">
-                  <p className="font-medium text-[#141312]">{formSummary.title}</p>
-                  <p className="mt-1 text-[#5C5852]">{formSummary.description || 'No description'}</p>
-                  <p className="mt-2 font-mono text-[#9E1B32]">
+                <div className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-xs">
+                  <p className="font-medium text-[var(--text-primary)]">{formSummary.title}</p>
+                  <p className="mt-1 text-[var(--text-secondary)]">{formSummary.description || 'No description'}</p>
+                  <p className="mt-2 font-mono text-[var(--accent)]">
                     {formSummary.questionCount} questions · {formSummary.responseCount} responses
                   </p>
                 </div>
               )}
             </div>
           ) : (
-            <div className="divide-y divide-[#E6E2DA] border border-[#E6E2DA] bg-white">
+            <div className="divide-y divide-[var(--border-subtle)] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
               {contacts.length === 0 ? (
-                <p className="p-3 text-xs text-[#5C5852]">No Google Contacts loaded yet. Click “Sync live data”.</p>
+                <p className="p-3 text-xs text-[var(--text-secondary)]">No Google Contacts loaded yet. Click “Sync live data”.</p>
               ) : (
                 contacts.map((c) => (
-                  <div key={c.resourceName} className="flex flex-wrap justify-between gap-2 p-3 text-xs">
-                    <span className="font-medium text-[#141312]">{c.name}</span>
-                    <span className="text-[#5C5852]">{c.email} · {c.organization}</span>
+                  <div key={c.resourceName} className="ds-row ds-cell flex flex-wrap justify-between gap-2 text-xs">
+                    <span className="font-medium text-[var(--text-primary)]">{c.name}</span>
+                    <span className="text-[var(--text-secondary)]">{c.email} · {c.organization}</span>
                   </div>
                 ))
               )}
@@ -664,15 +664,15 @@ export function WorkspaceAiHub({
       {/* 2. FREE-TIER SERVER-SIDE GEMINI AI TOOLS (gemini-4-hydrogen) */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Document / Image / Video Analyzer */}
-        <div className="border border-[#E6E2DA] bg-white p-5 sm:p-6">
-          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-[#9E1B32]">
+        <div className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
+          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
             <FileText className="h-4 w-4" aria-hidden="true" />
             <span>Document, Image &amp; Video Analyzer</span>
           </div>
-          <h3 className="mt-1 font-serif text-xl font-normal text-[#141312]">
+          <h3 className="mt-1 font-serif text-xl font-normal text-[var(--text-primary)]">
             Verify Transcripts, Passports, Forms &amp; Portfolios
           </h3>
-          <p className="mt-1 text-xs text-[#5C5852]">
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">
             Upload PDF, DOCX, XLSX, PPTX, JPG, PNG, or MP4 (≤12 MB) for server-side structured review.
           </p>
 
@@ -681,18 +681,18 @@ export function WorkspaceAiHub({
               rows={2}
               value={filePrompt}
               onChange={(e) => setFilePrompt(e.target.value)}
-              className="w-full border border-[#D8D3CA] p-2.5 text-xs text-[#141312]"
+              className="w-full border border-[var(--border-strong)] bg-[var(--bg-page)] p-2.5 text-xs text-[var(--text-primary)]"
             />
-            <label className="flex items-center gap-2 text-xs text-[#5C5852]">
+            <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
               <input
                 type="checkbox"
                 checked={fileHighThinking}
                 onChange={(e) => setFileHighThinking(e.target.checked)}
-                className="h-4 w-4 accent-[#9E1B32]"
+                className="h-4 w-4 accent-[var(--accent-solid)]"
               />
               Enable deep verification reasoning for complex transcripts
             </label>
-            <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-[#141312] bg-[#FAF9F7] px-4 text-xs font-medium text-[#141312] hover:bg-[#141312] hover:text-white">
+            <label className="ds-control inline-flex cursor-pointer items-center gap-2 border border-[var(--text-primary)] bg-[var(--bg-page)] px-4 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--text-inverse)]">
               <Upload className="h-4 w-4" aria-hidden="true" />
               <span>{selectedFileName ? `Selected: ${selectedFileName}` : 'Choose file to analyze'}</span>
               <input
@@ -703,18 +703,18 @@ export function WorkspaceAiHub({
               />
             </label>
             {fileLoading && (
-              <p className="flex items-center gap-2 text-xs text-[#5C5852]">
-                <Loader2 className="h-4 w-4 animate-spin text-[#9E1B32]" />
+              <p className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+                <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" />
                 Analyzing uploaded file...
               </p>
             )}
             {fileError && (
-              <p className="border border-[#9E1B32] bg-[#FDF2F4] p-3 text-xs text-[#9E1B32]">
+              <p className="border border-[var(--danger-border)] bg-[var(--danger-bg)] p-3 text-xs text-[var(--danger-fg)]">
                 {fileError}
               </p>
             )}
             {fileResult && (
-              <div className="border border-[#E6E2DA] bg-[#FAF9F7] p-4 text-xs whitespace-pre-wrap leading-relaxed text-[#141312]">
+              <div className="border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 text-xs whitespace-pre-wrap leading-relaxed text-[var(--text-primary)]">
                 {fileResult}
               </div>
             )}
@@ -722,15 +722,15 @@ export function WorkspaceAiHub({
         </div>
 
         {/* High-Thinking Academic & Admissions Advisor */}
-        <div className="border border-[#E6E2DA] bg-white p-5 sm:p-6">
-          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-[#9E1B32]">
+        <div className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
+          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
             <Sparkles className="h-4 w-4" aria-hidden="true" />
             <span>Deep Academic &amp; Policy Reasoning</span>
           </div>
-          <h3 className="mt-1 font-serif text-xl font-normal text-[#141312]">
+          <h3 className="mt-1 font-serif text-xl font-normal text-[var(--text-primary)]">
             Institutional Policy &amp; Pathway Advisor
           </h3>
-          <p className="mt-1 text-xs text-[#5C5852]">
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">
             Ask multi-step questions on entry pathways, APEL credit transfer, EMGS visa rules, or academic governance. Unconfirmed MQA/fee facts are never fabricated.
           </p>
 
@@ -740,12 +740,12 @@ export function WorkspaceAiHub({
               value={aiQuestion}
               onChange={(e) => setAiQuestion(e.target.value)}
               placeholder="e.g. A Nigerian applicant with WAEC credits and IELTS 5.5 wants Diploma in Pharmacy vs Bachelor of Software Engineering for September 2027. Outline entry route, fee currency, and EMGS steps."
-              className="w-full border border-[#D8D3CA] p-3 text-xs text-[#141312]"
+              className="w-full border border-[var(--border-strong)] bg-[var(--bg-page)] p-3 text-xs text-[var(--text-primary)]"
             />
             <button
               type="submit"
               disabled={aiLoading}
-              className="inline-flex min-h-[44px] items-center gap-2 bg-[#9E1B32] px-5 text-xs font-medium text-white hover:bg-[#7F1528] disabled:opacity-60"
+              className="ds-control inline-flex items-center gap-2 bg-[var(--accent-solid)] px-5 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] disabled:opacity-60"
             >
               {aiLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
               Run High-Thinking Analysis
@@ -753,16 +753,16 @@ export function WorkspaceAiHub({
           </form>
 
           {aiError && (
-            <p className="mt-3 border border-[#9E1B32] bg-[#FDF2F4] p-3 text-xs text-[#9E1B32]">
+            <p className="mt-3 border border-[var(--danger-border)] bg-[var(--danger-bg)] p-3 text-xs text-[var(--danger-fg)]">
               {aiError}
             </p>
           )}
           {aiAnswer && (
-            <div className="mt-4 border border-[#E6E2DA] bg-[#FAF9F7] p-4">
-              <p className="mb-1.5 font-mono text-[10px] uppercase text-[#5C5852]">
+            <div className="mt-4 border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4">
+              <p className="mb-1.5 font-mono text-[10px] uppercase text-[var(--text-secondary)]">
                 Role context: {roleLabel} · Institutional Advisory Analysis{aiModel ? ' · Verified' : ''}
               </p>
-              <div className="whitespace-pre-wrap text-xs leading-relaxed text-[#141312]">
+              <div className="whitespace-pre-wrap text-xs leading-relaxed text-[var(--text-primary)]">
                 {aiAnswer}
               </div>
             </div>
@@ -778,25 +778,25 @@ export function WorkspaceAiHub({
           aria-labelledby="ws-confirm-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
         >
-          <div className="w-full max-w-md border border-[#141312] bg-white p-6">
-            <h3 id="ws-confirm-title" className="font-serif text-xl text-[#141312]">
+          <div className="w-full max-w-md border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6">
+            <h3 id="ws-confirm-title" className="font-serif text-xl text-[var(--text-primary)]">
               {pendingAction.title}
             </h3>
-            <p className="mt-2 text-sm text-[#5C5852] leading-relaxed">
+            <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
               {pendingAction.details}
             </p>
             <div className="mt-6 flex justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setPendingAction(null)}
-                className="min-h-[44px] border border-[#D8D3CA] px-4 text-sm text-[#141312]"
+                className="ds-control border border-[var(--border-strong)] px-4 text-sm text-[var(--text-primary)]"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={() => void confirmAndRunPending()}
-                className="min-h-[44px] bg-[#9E1B32] px-5 text-sm font-medium text-white hover:bg-[#7F1528]"
+                className="ds-control bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
               >
                 Confirm &amp; Execute
               </button>

@@ -29,6 +29,11 @@ import {
 } from '../data/platformData';
 import { computeDeterministicSemanticMatch, semanticMatchProgrammes } from '../server/gemini';
 import { normalizeRoutePath, resolvePublicRoute } from './routes';
+import {
+  auditAllContrastPairs,
+  getDefaultDensityForContext,
+  resolveTheme,
+} from './theme';
 
 test('application state machine moves strictly forward and locks terminal states', () => {
   assert.equal(canTransitionApplicationStatus('draft', 'submitted'), true);
@@ -360,4 +365,29 @@ test('semantic programme matching works deterministically without requiring exte
     `Expected top match for building query to be architecture/interior, got ${asyncMatches[0].slug}`
   );
 });
+
+test('design system theme & density invariants: 50/50 contrast pairs pass WCAG 2.1, system theme resolves live, contextual density defaults match roles', () => {
+  const results = auditAllContrastPairs();
+  assert.equal(results.length, 50);
+  const failed = results.filter((r) => !r.pass);
+  assert.deepEqual(failed, []);
+
+  assert.equal(resolveTheme('light', true), 'light');
+  assert.equal(resolveTheme('dark', false), 'dark');
+  assert.equal(resolveTheme('system', true), 'dark');
+  assert.equal(resolveTheme('system', false), 'light');
+
+  // Public, Student, and Applicant default to comfortable
+  assert.equal(getDefaultDensityForContext({ shell: 'public' }), 'comfortable');
+  assert.equal(getDefaultDensityForContext({ shell: 'portal', role: 'applicant', screenId: 'A05' }), 'comfortable');
+  assert.equal(getDefaultDensityForContext({ shell: 'portal', role: 'student', screenId: 'S01' }), 'comfortable');
+
+  // Staff tables & Registrar queue default to compact
+  assert.equal(getDefaultDensityForContext({ shell: 'portal', role: 'registrar', screenId: 'R02' }), 'compact');
+  assert.equal(getDefaultDensityForContext({ shell: 'portal', role: 'admissions', screenId: 'O01' }), 'compact');
+  assert.equal(getDefaultDensityForContext({ shell: 'portal', role: 'finance', screenId: 'F01' }), 'compact');
+  assert.equal(getDefaultDensityForContext({ shell: 'portal', role: 'hr', screenId: 'H01' }), 'compact');
+  assert.equal(getDefaultDensityForContext({ shell: 'portal', role: 'admin', screenId: 'D01' }), 'compact');
+});
+
 

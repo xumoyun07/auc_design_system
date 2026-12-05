@@ -134,7 +134,7 @@ export function ProgrammesIndex({
   };
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <div className="ds-section mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
       {/* Photo-led header band (21:9 desktop / 16:9 mobile) */}
       <EditorialPhoto
         src={EDITORIAL_PHOTOS.libraryCommons.src}
@@ -143,15 +143,15 @@ export function ProgrammesIndex({
         ratio="band"
       />
 
-      <div className="mt-8 flex flex-col justify-between gap-4 border-b border-[#E5E2DC] pb-6 md:flex-row md:items-end">
+      <div className="mt-8 flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-6 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-medium text-[#9E1B32]">
+          <p className="text-xs font-medium text-[var(--accent)]">
             {lang === 'ms' ? 'Katalog Rasmi · 62 Program · 8 Sekolah' : 'Official Catalogue · 62 Programmes · 8 Schools'}
           </p>
-          <h1 className="mt-1.5 font-serif text-3xl font-normal text-[#141312] sm:text-4xl">
+          <h1 className="mt-1.5 font-serif text-3xl font-normal text-[var(--text-primary)] sm:text-4xl">
             {lang === 'ms' ? 'Semua Program Pengajian' : 'All Academic Programmes'}
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#5C5852]">
+          <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
             {lang === 'ms'
               ? 'Setiap halaman memaparkan yuran RM/USD, kemasukan, tempoh, mod pengajian dan rujukan MQA. Fakta yang belum disahkan ditanda jelas sebagai "Sedang disahkan".'
               : 'Every programme page reads as structured data: RM and USD tuition, intakes, duration, study modes, and MQA reference. Unconfirmed figures are marked explicitly as "To be confirmed".'}
@@ -163,7 +163,7 @@ export function ProgrammesIndex({
             type="button"
             onClick={() => setCompareOpen((v) => !v)}
             disabled={shortlistedProgrammes.length === 0}
-            className="inline-flex min-h-[44px] items-center gap-2 border border-[#141312] bg-white px-4 text-xs font-medium text-[#141312] hover:bg-[#141312] hover:text-white disabled:opacity-40 whitespace-nowrap"
+            className="ds-control inline-flex items-center gap-2 border border-[var(--text-primary)] bg-[var(--bg-surface)] px-4 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--text-inverse)] disabled:opacity-40 whitespace-nowrap"
           >
             <Columns2 className="h-4 w-4" aria-hidden="true" />
             <span>
@@ -174,10 +174,10 @@ export function ProgrammesIndex({
       </div>
 
       {/* Gemini Semantic Matcher Bar */}
-      <div className="mt-6 border border-[#E5E2DC] bg-white p-4">
+      <div className="mt-6 border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="flex-1">
-            <label htmlFor="semantic-programme-input" className="block text-xs font-medium text-[#141312]">
+            <label htmlFor="semantic-programme-input" className="block text-xs font-medium text-[var(--text-primary)]">
               {lang === 'ms'
                 ? 'Padanan Semantik Kerjaya & Minat'
                 : 'Smart Career & Interest Match'}
@@ -192,7 +192,7 @@ export function ProgrammesIndex({
                   ? 'Contoh: Saya minat seni bina hijau, hospitaliti dapur atau keselamatan siber...'
                   : 'e.g., I want to work in hospital compounding labs or design sustainable buildings...'
               }
-              className="mt-1.5 w-full border border-[#D8D3CA] bg-[#FAF9F7] px-3 py-2 text-sm text-[#141312] min-h-[44px]"
+              className="ds-control mt-1.5 w-full border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]"
             />
           </div>
           <div className="flex items-center gap-2 sm:self-end">
@@ -200,7 +200,7 @@ export function ProgrammesIndex({
               type="button"
               onClick={runSemanticSearch}
               disabled={semanticLoading || semanticQuery.trim().length < 3}
-              className="inline-flex min-h-[44px] items-center gap-2 bg-[#9E1B32] px-4 text-xs font-medium text-white hover:bg-[#7F1528] disabled:opacity-45 whitespace-nowrap"
+              className="ds-control inline-flex items-center gap-2 bg-[var(--accent-solid)] px-4 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] disabled:opacity-45 whitespace-nowrap"
             >
               {semanticLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -216,28 +216,28 @@ export function ProgrammesIndex({
                   setSemanticScores(null);
                   setSemanticQuery('');
                 }}
-                className="inline-flex min-h-[44px] items-center border border-[#E5E2DC] px-3 text-xs text-[#5C5852] hover:text-[#141312]"
+                className="ds-control inline-flex items-center border border-[var(--border-strong)] px-3 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 Reset
               </button>
             )}
           </div>
         </div>
-        {semanticError && <p className="mt-2 text-xs text-[#9E1B32]">{semanticError}</p>}
+        {semanticError && <p className="mt-2 text-xs text-[var(--danger-fg)]">{semanticError}</p>}
       </div>
 
       {/* Side-by-Side Comparison Matrix */}
       {compareOpen && shortlistedProgrammes.length > 0 && (
-        <div className="mt-6 border border-[#141312] bg-white p-5">
-          <div className="flex items-center justify-between border-b border-[#E5E2DC] pb-3">
-            <h2 className="font-serif text-xl text-[#141312]">
+        <div className="mt-6 border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5">
+          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+            <h2 className="font-serif text-xl text-[var(--text-primary)]">
               {lang === 'ms' ? 'Perbandingan Program Pilihan' : 'Side-by-Side Programme Comparison'}
             </h2>
             <button
               type="button"
               onClick={() => setCompareOpen(false)}
               aria-label="Close comparison table"
-              className="inline-flex h-11 w-11 items-center justify-center text-[#5C5852] hover:text-[#141312]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -245,60 +245,60 @@ export function ProgrammesIndex({
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[600px] border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-[#E5E2DC] text-[#5C5852]">
-                  <th className="py-2.5 pr-4 font-medium">Attribute</th>
+                <tr className="border-b border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                  <th className="ds-cell font-medium">Attribute</th>
                   {shortlistedProgrammes.slice(0, 4).map((p) => (
-                    <th key={p.slug} className="py-2.5 px-3 font-semibold text-[#141312]">
+                    <th key={p.slug} className="ds-cell font-semibold text-[var(--text-primary)]">
                       {p.title}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EFECE6]">
-                <tr>
-                  <td className="py-2.5 pr-4 text-[#5C5852]">Level &amp; Duration</td>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                <tr className="ds-row">
+                  <td className="ds-cell text-[var(--text-secondary)]">Level &amp; Duration</td>
                   {shortlistedProgrammes.slice(0, 4).map((p) => (
-                    <td key={p.slug} className="py-2.5 px-3">{p.level} · {p.duration}</td>
+                    <td key={p.slug} className="ds-cell text-[var(--text-primary)]">{p.level} · {p.duration}</td>
                   ))}
                 </tr>
-                <tr>
-                  <td className="py-2.5 pr-4 text-[#5C5852]">Malaysian Fee / yr</td>
+                <tr className="ds-row">
+                  <td className="ds-cell text-[var(--text-secondary)]">Malaysian Fee / yr</td>
                   {shortlistedProgrammes.slice(0, 4).map((p) => (
-                    <td key={p.slug} className="py-2.5 px-3 font-mono tabular-nums">
+                    <td key={p.slug} className="ds-cell font-mono tabular-nums text-[var(--text-primary)]">
                       {formatCurrencyMYR(p.feeMyrPerYear, lang)}
                     </td>
                   ))}
                 </tr>
-                <tr>
-                  <td className="py-2.5 pr-4 text-[#5C5852]">International Fee / yr</td>
+                <tr className="ds-row">
+                  <td className="ds-cell text-[var(--text-secondary)]">International Fee / yr</td>
                   {shortlistedProgrammes.slice(0, 4).map((p) => (
-                    <td key={p.slug} className="py-2.5 px-3 font-mono tabular-nums">
+                    <td key={p.slug} className="ds-cell font-mono tabular-nums text-[var(--text-primary)]">
                       {formatCurrencyUSD(p.feeUsdPerYear, lang)}
                     </td>
                   ))}
                 </tr>
-                <tr>
-                  <td className="py-2.5 pr-4 text-[#5C5852]">MQA Reference</td>
+                <tr className="ds-row">
+                  <td className="ds-cell text-[var(--text-secondary)]">MQA Reference</td>
                   {shortlistedProgrammes.slice(0, 4).map((p) => (
-                    <td key={p.slug} className="py-2.5 px-3 font-mono">
+                    <td key={p.slug} className="ds-cell font-mono text-[var(--text-primary)]">
                       {p.mqaCode ?? t.tbc}
                     </td>
                   ))}
                 </tr>
-                <tr>
-                  <td className="py-2.5 pr-4 text-[#5C5852]">English Requirement</td>
+                <tr className="ds-row">
+                  <td className="ds-cell text-[var(--text-secondary)]">English Requirement</td>
                   {shortlistedProgrammes.slice(0, 4).map((p) => (
-                    <td key={p.slug} className="py-2.5 px-3">{p.englishRequirement}</td>
+                    <td key={p.slug} className="ds-cell text-[var(--text-primary)]">{p.englishRequirement}</td>
                   ))}
                 </tr>
-                <tr>
-                  <td className="py-2.5 pr-4 text-[#5C5852]">Action</td>
+                <tr className="ds-row">
+                  <td className="ds-cell text-[var(--text-secondary)]">Action</td>
                   {shortlistedProgrammes.slice(0, 4).map((p) => (
-                    <td key={p.slug} className="py-3 px-3">
+                    <td key={p.slug} className="ds-cell">
                       <button
                         type="button"
                         onClick={() => onStartApply(p.slug)}
-                        className="inline-flex min-h-[40px] items-center bg-[#9E1B32] px-3 text-xs font-medium text-white hover:bg-[#7F1528]"
+                        className="ds-control inline-flex items-center bg-[var(--accent-solid)] px-3 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
                       >
                         {t.applyNow}
                       </button>
@@ -317,7 +317,7 @@ export function ProgrammesIndex({
           type="button"
           onClick={() => setMobileFiltersOpen((v) => !v)}
           aria-expanded={mobileFiltersOpen}
-          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 border border-[#141312] bg-white px-4 text-sm font-medium text-[#141312]"
+          className="ds-control inline-flex flex-1 items-center justify-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--text-primary)]"
         >
           <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
           <span>
@@ -325,19 +325,19 @@ export function ProgrammesIndex({
             {activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
           </span>
         </button>
-        <span className="font-mono text-xs tabular-nums text-[#5C5852] whitespace-nowrap">
+        <span className="font-mono text-xs tabular-nums text-[var(--text-secondary)] whitespace-nowrap">
           {filtered.length} / 62
         </span>
       </div>
 
       {/* Filter Panel (Always visible on desktop, expandable on mobile) */}
       <div
-        className={`mt-4 grid grid-cols-1 gap-3 border border-[#E5E2DC] bg-white p-4 md:grid-cols-12 ${
+        className={`mt-4 grid grid-cols-1 gap-[var(--stack-gap)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 md:grid-cols-12 ${
           mobileFiltersOpen ? 'block' : 'hidden md:grid'
         }`}
       >
         <div className="md:col-span-4">
-          <label htmlFor="prog-search" className="block text-xs font-medium text-[#5C5852]">
+          <label htmlFor="prog-search" className="block text-xs font-medium text-[var(--text-secondary)]">
             {lang === 'ms' ? 'Kata kunci' : 'Keyword'}
           </label>
           <input
@@ -346,19 +346,19 @@ export function ProgrammesIndex({
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
             placeholder={lang === 'ms' ? 'Farmasi, Seni Bina, MBA...' : 'Pharmacy, Architecture, MBA...'}
-            className="mt-1 w-full border border-[#D8D3CA] bg-[#FAF9F7] px-3 py-2 text-sm min-h-[44px]"
+            className="ds-control mt-1 w-full border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]"
           />
         </div>
 
         <div className="md:col-span-3">
-          <label htmlFor="prog-school" className="block text-xs font-medium text-[#5C5852]">
+          <label htmlFor="prog-school" className="block text-xs font-medium text-[var(--text-secondary)]">
             {lang === 'ms' ? 'Sekolah' : 'School'}
           </label>
           <select
             id="prog-school"
             value={schoolFilter}
             onChange={(e) => setSchoolFilter(e.target.value)}
-            className="mt-1 w-full border border-[#D8D3CA] bg-[#FAF9F7] px-3 py-2 text-sm min-h-[44px]"
+            className="ds-control mt-1 w-full border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 text-sm text-[var(--text-primary)]"
           >
             <option value="all">{lang === 'ms' ? 'Semua 8 sekolah' : 'All 8 schools'}</option>
             {SCHOOLS.map((s) => (
@@ -370,14 +370,14 @@ export function ProgrammesIndex({
         </div>
 
         <div className="md:col-span-2">
-          <label htmlFor="prog-level" className="block text-xs font-medium text-[#5C5852]">
+          <label htmlFor="prog-level" className="block text-xs font-medium text-[var(--text-secondary)]">
             {lang === 'ms' ? 'Tahap' : 'Level'}
           </label>
           <select
             id="prog-level"
             value={levelFilter}
             onChange={(e) => setLevelFilter(e.target.value)}
-            className="mt-1 w-full border border-[#D8D3CA] bg-[#FAF9F7] px-3 py-2 text-sm min-h-[44px]"
+            className="ds-control mt-1 w-full border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 text-sm text-[var(--text-primary)]"
           >
             <option value="all">{lang === 'ms' ? 'Semua tahap' : 'All levels'}</option>
             {LEVELS.map((lvl) => (
@@ -390,14 +390,14 @@ export function ProgrammesIndex({
 
         <div className="md:col-span-3 flex items-end gap-2">
           <div className="flex-1">
-            <label htmlFor="prog-mode" className="block text-xs font-medium text-[#5C5852]">
+            <label htmlFor="prog-mode" className="block text-xs font-medium text-[var(--text-secondary)]">
               {lang === 'ms' ? 'Mod' : 'Study Mode'}
             </label>
             <select
               id="prog-mode"
               value={modeFilter}
               onChange={(e) => setModeFilter(e.target.value)}
-              className="mt-1 w-full border border-[#D8D3CA] bg-[#FAF9F7] px-3 py-2 text-sm min-h-[44px]"
+              className="ds-control mt-1 w-full border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 text-sm text-[var(--text-primary)]"
             >
               <option value="all">{lang === 'ms' ? 'Semua mod' : 'All modes'}</option>
               {MODES.map((m) => (
@@ -411,7 +411,7 @@ export function ProgrammesIndex({
             <button
               type="button"
               onClick={resetFilters}
-              className="min-h-[44px] border border-[#E5E2DC] px-3 text-xs text-[#9E1B32] hover:bg-[#FDF2F4] whitespace-nowrap"
+              className="ds-control border border-[var(--border-strong)] px-3 text-xs text-[var(--accent)] hover:bg-[var(--accent-tint)] whitespace-nowrap"
             >
               {t.clearFilters}
             </button>
@@ -420,7 +420,7 @@ export function ProgrammesIndex({
       </div>
 
       {/* Results Count Bar */}
-      <div className="mt-6 flex items-center justify-between border-b border-[#141312] pb-2 text-xs text-[#5C5852]">
+      <div className="mt-6 flex items-center justify-between border-b border-[var(--border-strong)] pb-2 text-xs text-[var(--text-secondary)]">
         <span className="font-mono tabular-nums">
           Showing {filtered.length} of {PROGRAMMES.length} programmes
         </span>
@@ -431,24 +431,24 @@ export function ProgrammesIndex({
 
       {/* Empty State */}
       {filtered.length === 0 ? (
-        <div className="border-b border-[#E5E2DC] bg-white py-14 text-center">
-          <p className="font-serif text-xl text-[#141312]">
+        <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-14 text-center">
+          <p className="font-serif text-xl text-[var(--text-primary)]">
             {lang === 'ms' ? 'Tiada program sepadan dengan penapis anda.' : 'No programmes match your current filters.'}
           </p>
-          <p className="mt-1.5 text-sm text-[#5C5852]">
+          <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
             {lang === 'ms' ? 'Kosongkan penapis untuk melihat kesemua 62 program.' : 'Reset your filters to view all 62 programmes across ALFA’s eight schools.'}
           </p>
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-5 inline-flex min-h-[44px] items-center bg-[#9E1B32] px-5 text-xs font-medium text-white hover:bg-[#7F1528]"
+            className="ds-control mt-5 inline-flex items-center bg-[var(--accent-solid)] px-5 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
           >
             {t.clearFilters}
           </button>
         </div>
       ) : (
         /* Single scannable rows on mobile, structured tabular rows on desktop */
-        <div className="divide-y divide-[#E5E2DC] bg-white border-b border-[#E5E2DC]">
+        <div className="divide-y divide-[var(--border-subtle)] bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]">
           {filtered.map((p) => {
             const school = SCHOOLS.find((s) => s.slug === p.schoolSlug);
             const saved = shortlist.includes(p.slug);
@@ -456,11 +456,11 @@ export function ProgrammesIndex({
             return (
               <div
                 key={p.slug}
-                className="flex flex-col gap-3 px-4 py-4 hover:bg-[#FAF9F7] transition-colors sm:flex-row sm:items-center sm:justify-between"
+                className="ds-row ds-cell flex flex-col gap-3 hover:bg-[var(--bg-page)] transition-colors sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#5C5852]">
-                    <span className="font-medium text-[#141312]">{p.level}</span>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--text-secondary)]">
+                    <span className="font-medium text-[var(--text-primary)]">{p.level}</span>
                     <span aria-hidden="true">·</span>
                     <span>{school?.shortName}</span>
                     <span aria-hidden="true">·</span>
@@ -470,7 +470,7 @@ export function ProgrammesIndex({
                     {semanticScore !== undefined && semanticScore > 0 && (
                       <>
                         <span aria-hidden="true">·</span>
-                        <span className="font-mono text-[#9E1B32] tabular-nums">
+                        <span className="font-mono text-[var(--accent)] tabular-nums">
                           {Math.round(semanticScore * 100)}% semantic match
                         </span>
                       </>
@@ -479,22 +479,22 @@ export function ProgrammesIndex({
                   <button
                     type="button"
                     onClick={() => onSelectProgramme(p.slug)}
-                    className="mt-1 text-left text-base font-semibold text-[#141312] hover:text-[#9E1B32]"
+                    className="mt-1 text-left text-base font-semibold text-[var(--text-primary)] hover:text-[var(--accent)]"
                   >
                     {p.title}
                   </button>
-                  <p className="mt-0.5 text-xs text-[#5C5852] font-mono">
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)] font-mono">
                     MQA Ref: {p.mqaCode ?? t.tbc}
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between gap-4 sm:justify-end">
                   <div className="font-mono text-xs tabular-nums sm:text-right">
-                    <p className="font-medium text-[#141312]">
+                    <p className="font-medium text-[var(--text-primary)]">
                       {formatCurrencyMYR(p.feeMyrPerYear, lang)}
                       {p.feeMyrPerYear ? ' / yr' : ''}
                     </p>
-                    <p className="text-[#5C5852]">
+                    <p className="text-[var(--text-secondary)]">
                       Intl: {formatCurrencyUSD(p.feeUsdPerYear, lang)}
                     </p>
                   </div>
@@ -503,10 +503,10 @@ export function ProgrammesIndex({
                       type="button"
                       onClick={() => onToggleShortlist(p.slug)}
                       aria-label={saved ? `Remove ${p.title} from shortlist` : `Save ${p.title} to shortlist`}
-                      className={`inline-flex h-11 w-11 items-center justify-center border ${
+                      className={`ds-control inline-flex min-w-[var(--control-h)] items-center justify-center border ${
                         saved
-                          ? 'border-[#9E1B32] bg-[#FDF2F4] text-[#9E1B32]'
-                          : 'border-[#E5E2DC] text-[#5C5852] hover:border-[#141312] hover:text-[#141312]'
+                          ? 'border-[var(--accent)] bg-[var(--accent-tint)] text-[var(--accent)]'
+                          : 'border-[var(--border-strong)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]'
                       }`}
                     >
                       {saved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
@@ -514,7 +514,7 @@ export function ProgrammesIndex({
                     <button
                       type="button"
                       onClick={() => onSelectProgramme(p.slug)}
-                      className="inline-flex min-h-[44px] items-center gap-1 border border-[#141312] px-3.5 text-xs font-medium text-[#141312] hover:bg-[#141312] hover:text-white whitespace-nowrap"
+                      className="ds-control inline-flex items-center gap-1 border border-[var(--text-primary)] px-3.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--text-inverse)] whitespace-nowrap"
                     >
                       <span>{lang === 'ms' ? 'Lihat' : 'View'}</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -554,11 +554,11 @@ export function ProgrammeDetail({
   const [feeTab, setFeeTab] = useState<'my' | 'intl'>('my');
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-8 pb-24 sm:px-6 lg:px-8 lg:py-12 lg:pb-16">
+    <div className="mx-auto max-w-[1280px] px-4 py-[var(--section-gap)] pb-24 sm:px-6 lg:px-8 lg:pb-16">
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-[#5C5852] hover:text-[#141312]"
+        className="ds-control inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         <span>{lang === 'ms' ? 'Kembali ke 62 Program' : 'Back to all 62 programmes'}</span>
@@ -566,30 +566,32 @@ export function ProgrammeDetail({
 
       {/* Top Split: Data-First Above-the-Fold Fact Ledger + School-Specific Photo */}
       <div className="mt-4 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-        <div className="lg:col-span-6 flex flex-col justify-between border border-[#E5E2DC] bg-white p-6">
+        <div className="lg:col-span-6 flex flex-col justify-between border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
           <div>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C5852]">
-              <span className="font-medium text-[#9E1B32]">{programme.level}</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
+              <span className="font-medium text-[var(--accent)]">{programme.level}</span>
               <span aria-hidden="true">·</span>
               <button
                 type="button"
                 onClick={() => school && onSelectSchool(school.slug)}
-                className="underline hover:text-[#141312]"
+                className="underline hover:text-[var(--text-primary)]"
               >
                 {school?.name}
               </button>
             </div>
-            <h1 className="mt-2 font-serif text-3xl font-normal text-[#141312] sm:text-4xl">
+            <h1 className="mt-2 font-serif text-3xl font-normal text-[var(--text-primary)] sm:text-4xl">
               {programme.title}
             </h1>
 
             {/* Mobile/Desktop Fee Switcher Tab */}
-            <div className="mt-5 flex items-center gap-1 bg-[#F2F0EC] p-1 w-fit">
+            <div className="mt-5 flex items-center gap-1 bg-[var(--bg-surface-alt)] p-1 w-fit border border-[var(--border-subtle)]">
               <button
                 type="button"
                 onClick={() => setFeeTab('my')}
-                className={`min-h-[38px] px-3 text-xs font-medium transition-colors whitespace-nowrap ${
-                  feeTab === 'my' ? 'bg-white text-[#141312] shadow-xs' : 'text-[#5C5852]'
+                className={`ds-control px-3 text-xs font-medium transition-colors whitespace-nowrap ${
+                  feeTab === 'my'
+                    ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 Malaysian (RM)
@@ -597,8 +599,10 @@ export function ProgrammeDetail({
               <button
                 type="button"
                 onClick={() => setFeeTab('intl')}
-                className={`min-h-[38px] px-3 text-xs font-medium transition-colors whitespace-nowrap ${
-                  feeTab === 'intl' ? 'bg-white text-[#141312] shadow-xs' : 'text-[#5C5852]'
+                className={`ds-control px-3 text-xs font-medium transition-colors whitespace-nowrap ${
+                  feeTab === 'intl'
+                    ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 International (USD)
@@ -606,53 +610,53 @@ export function ProgrammeDetail({
             </div>
 
             {/* Structured Institutional Fact Ledger (Reads as data, not prose) */}
-            <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[#E5E2DC] pt-5 text-sm">
+            <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-[var(--stack-gap)] border-t border-[var(--border-subtle)] pt-5 text-sm">
               <div>
-                <dt className="text-xs text-[#5C5852]">
+                <dt className="text-xs text-[var(--text-secondary)]">
                   {feeTab === 'my' ? 'Estimated Annual Tuition (MY)' : 'Estimated Annual Tuition (Intl)'}
                 </dt>
-                <dd className="mt-0.5 font-mono text-base font-medium tabular-nums text-[#141312]">
+                <dd className="mt-0.5 font-mono text-base font-medium tabular-nums text-[var(--text-primary)]">
                   {feeTab === 'my'
                     ? formatCurrencyMYR(programme.feeMyrPerYear, lang)
                     : formatCurrencyUSD(programme.feeUsdPerYear, lang)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#5C5852]">Registration Deposit (Billplz)</dt>
-                <dd className="mt-0.5 font-mono text-base font-medium tabular-nums text-[#141312]">
+                <dt className="text-xs text-[var(--text-secondary)]">Registration Deposit (Billplz)</dt>
+                <dd className="mt-0.5 font-mono text-base font-medium tabular-nums text-[var(--text-primary)]">
                   {formatCurrencyMYR(programme.depositMyr, lang)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#5C5852]">Duration</dt>
-                <dd className="mt-0.5 font-medium text-[#141312]">{programme.duration}</dd>
+                <dt className="text-xs text-[var(--text-secondary)]">Duration</dt>
+                <dd className="mt-0.5 font-medium text-[var(--text-primary)]">{programme.duration}</dd>
               </div>
               <div>
-                <dt className="text-xs text-[#5C5852]">MQA Accreditation Code</dt>
-                <dd className="mt-0.5 font-mono text-xs text-[#9E1B32]">
+                <dt className="text-xs text-[var(--text-secondary)]">MQA Accreditation Code</dt>
+                <dd className="mt-0.5 font-mono text-xs text-[var(--accent)]">
                   {programme.mqaCode ?? t.tbc}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#5C5852]">Intakes</dt>
-                <dd className="mt-0.5 text-[#141312]">{programme.intakes.join(' · ')}</dd>
+                <dt className="text-xs text-[var(--text-secondary)]">Intakes</dt>
+                <dd className="mt-0.5 text-[var(--text-primary)]">{programme.intakes.join(' · ')}</dd>
               </div>
               <div>
-                <dt className="text-xs text-[#5C5852]">Study Modes</dt>
-                <dd className="mt-0.5 text-[#141312]">{programme.modes.join(' · ')}</dd>
+                <dt className="text-xs text-[var(--text-secondary)]">Study Modes</dt>
+                <dd className="mt-0.5 text-[var(--text-primary)]">{programme.modes.join(' · ')}</dd>
               </div>
               <div className="col-span-2">
-                <dt className="text-xs text-[#5C5852]">English Proficiency Requirement</dt>
-                <dd className="mt-0.5 text-[#141312]">{programme.englishRequirement}</dd>
+                <dt className="text-xs text-[var(--text-secondary)]">English Proficiency Requirement</dt>
+                <dd className="mt-0.5 text-[var(--text-primary)]">{programme.englishRequirement}</dd>
               </div>
             </dl>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#E5E2DC] pt-5">
+          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--border-subtle)] pt-5">
             <button
               type="button"
               onClick={() => onStartApply(programme.slug)}
-              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 bg-[#9E1B32] px-5 text-sm font-medium text-white hover:bg-[#7F1528] whitespace-nowrap"
+              className="ds-control inline-flex flex-1 items-center justify-center gap-2 bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] whitespace-nowrap"
             >
               <span>{t.applyNow}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -660,10 +664,10 @@ export function ProgrammeDetail({
             <button
               type="button"
               onClick={() => onToggleShortlist(programme.slug)}
-              className={`inline-flex min-h-[44px] items-center gap-2 border px-4 text-xs font-medium whitespace-nowrap ${
+              className={`ds-control inline-flex items-center gap-2 border px-4 text-xs font-medium whitespace-nowrap ${
                 isShortlisted
-                  ? 'border-[#9E1B32] bg-[#FDF2F4] text-[#9E1B32]'
-                  : 'border-[#141312] text-[#141312] hover:bg-[#141312] hover:text-white'
+                  ? 'border-[var(--accent)] bg-[var(--accent-tint)] text-[var(--accent)]'
+                  : 'border-[var(--text-primary)] text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--text-inverse)]'
               }`}
             >
               {isShortlisted ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
@@ -681,10 +685,10 @@ export function ProgrammeDetail({
             ratio="16:9"
             priority
           />
-          <div className="mt-4 border border-[#E5E2DC] bg-[#FAF9F7] p-4 text-xs text-[#5C5852] leading-relaxed">
-            <strong className="font-medium text-[#141312]">Accreditation &amp; Fee Transparency:</strong>{' '}
+          <div className="mt-4 border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] p-4 text-xs text-[var(--text-secondary)] leading-relaxed">
+            <strong className="font-medium text-[var(--text-primary)]">Accreditation &amp; Fee Transparency:</strong>{' '}
             {t.billplzNotice} Any MQA reference or postgraduate fee schedule marked{' '}
-            <span className="font-mono text-[#9E1B32]">{t.tbc}</span> is verified directly by the
+            <span className="font-mono text-[var(--accent)]">{t.tbc}</span> is verified directly by the
             Office of the Registrar upon formal offer issuance.
           </div>
         </div>
@@ -692,24 +696,24 @@ export function ProgrammeDetail({
 
       {/* Entry Requirements, Modules by Semester, Career Outcomes */}
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-3">
-        <section className="border-t border-[#141312] pt-5">
-          <h2 className="font-serif text-xl text-[#141312]">01. Entry Routes</h2>
-          <ul className="mt-4 space-y-2.5 text-sm text-[#141312]">
+        <section className="border-t border-[var(--border-strong)] pt-5">
+          <h2 className="font-serif text-xl text-[var(--text-primary)]">01. Entry Routes</h2>
+          <ul className="mt-4 space-y-2.5 text-sm text-[var(--text-primary)]">
             {programme.entryRoutes.map((route) => (
-              <li key={route} className="border-b border-[#EFECE6] pb-2.5 leading-relaxed">
+              <li key={route} className="border-b border-[var(--border-subtle)] pb-2.5 leading-relaxed">
                 {route}
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="border-t border-[#141312] pt-5">
-          <h2 className="font-serif text-xl text-[#141312]">02. Modules by Stage</h2>
+        <section className="border-t border-[var(--border-strong)] pt-5">
+          <h2 className="font-serif text-xl text-[var(--text-primary)]">02. Modules by Stage</h2>
           <div className="mt-4 space-y-4">
             {programme.semesters.map((sem) => (
-              <div key={sem.semester} className="border-b border-[#EFECE6] pb-3">
-                <p className="text-xs font-medium text-[#9E1B32]">{sem.semester}</p>
-                <ul className="mt-1.5 space-y-1 text-sm text-[#141312]">
+              <div key={sem.semester} className="border-b border-[var(--border-subtle)] pb-3">
+                <p className="text-xs font-medium text-[var(--accent)]">{sem.semester}</p>
+                <ul className="mt-1.5 space-y-1 text-sm text-[var(--text-primary)]">
                   {sem.modules.map((mod) => (
                     <li key={mod}>{mod}</li>
                   ))}
@@ -719,19 +723,19 @@ export function ProgrammeDetail({
           </div>
         </section>
 
-        <section className="border-t border-[#141312] pt-5">
-          <h2 className="font-serif text-xl text-[#141312]">03. Career Outcomes &amp; Facilities</h2>
-          <ul className="mt-4 space-y-2 text-sm text-[#141312]">
+        <section className="border-t border-[var(--border-strong)] pt-5">
+          <h2 className="font-serif text-xl text-[var(--text-primary)]">03. Career Outcomes &amp; Facilities</h2>
+          <ul className="mt-4 space-y-2 text-sm text-[var(--text-primary)]">
             {programme.careers.map((career) => (
-              <li key={career} className="border-b border-[#EFECE6] pb-2">
+              <li key={career} className="border-b border-[var(--border-subtle)] pb-2">
                 {career}
               </li>
             ))}
           </ul>
           {school && (
             <div className="mt-5">
-              <p className="text-xs font-medium text-[#5C5852]">Specialist Facilities</p>
-              <p className="mt-1 text-xs leading-relaxed text-[#5C5852]">
+              <p className="text-xs font-medium text-[var(--text-secondary)]">Specialist Facilities</p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                 {school.facilities.join(' · ')}
               </p>
             </div>
@@ -750,17 +754,17 @@ export function ProgrammeDetail({
       </div>
 
       {/* Mobile Sticky Apply Bar (Strictly <= 15% viewport height: 64px) */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex h-16 items-center justify-between gap-3 border-t border-[#E5E2DC] bg-white px-4 lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 flex h-16 items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 lg:hidden">
         <div className="min-w-0">
-          <p className="truncate text-xs font-semibold text-[#141312]">{programme.title}</p>
-          <p className="font-mono text-xs tabular-nums text-[#5C5852]">
+          <p className="truncate text-xs font-semibold text-[var(--text-primary)]">{programme.title}</p>
+          <p className="font-mono text-xs tabular-nums text-[var(--text-secondary)]">
             {formatCurrencyMYR(programme.feeMyrPerYear, lang)}
           </p>
         </div>
         <button
           type="button"
           onClick={() => onStartApply(programme.slug)}
-          className="inline-flex min-h-[44px] items-center bg-[#9E1B32] px-4 text-xs font-medium text-white whitespace-nowrap shrink-0"
+          className="ds-control inline-flex items-center bg-[var(--accent-solid)] px-4 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] whitespace-nowrap shrink-0"
         >
           {t.applyNow}
         </button>

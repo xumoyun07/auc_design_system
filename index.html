@@ -45,8 +45,31 @@
         "numberOfStudents": 3276
       }
     </script>
+    <script>
+      (function () {
+        try {
+          var savedTheme = window.localStorage.getItem('auc-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolvedTheme =
+            savedTheme === 'light' || savedTheme === 'dark'
+              ? savedTheme
+              : prefersDark
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', resolvedTheme);
+          document.documentElement.style.colorScheme = resolvedTheme;
+
+          var savedDensity = window.localStorage.getItem('auc-density');
+          var density = savedDensity === 'compact' || savedDensity === 'comfortable' ? savedDensity : 'comfortable';
+          document.documentElement.setAttribute('data-density', density);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.setAttribute('data-density', 'comfortable');
+        }
+      })();
+    </script>
   </head>
-  <body class="bg-[#FAF9F7] text-[#141312] antialiased selection:bg-[#9E1B32] selection:text-white">
+  <body class="bg-[var(--bg-page)] text-[var(--text-primary)] antialiased selection:bg-[var(--accent-solid)] selection:text-[var(--accent-contrast)]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

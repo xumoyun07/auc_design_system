@@ -5,31 +5,171 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-alfa-crimson: #9E1B32;
-  --color-alfa-crimson-hover: #7F1528;
-  --color-alfa-crimson-tint: #FDF2F4;
-  --color-paper: #FAF9F7;
-  --color-stone-surface: #F2F0EC;
-  --color-ink: #141312;
-  --color-ink-muted: #5C5852;
-  --color-hairline: #E5E2DC;
+  /* Existing ALFA token aliases preserved for backwards compatibility */
+  --color-alfa-crimson: var(--accent);
+  --color-alfa-crimson-hover: var(--accent-hover);
+  --color-alfa-crimson-tint: var(--accent-tint);
+  --color-paper: var(--bg-page);
+  --color-stone-surface: var(--bg-surface-alt);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+  --color-hairline: var(--border-subtle);
+}
+
+/* ============================================================================
+ * 1. SEMANTIC THEME TOKENS (Light default + Dark warm charcoal)
+ * Driven strictly by data-theme="light|dark" on <html>.
+ * Zero CSS filters, zero image inversion, zero per-component dark overrides.
+ * ============================================================================ */
+:root,
+[data-theme="light"] {
+  --bg-page: #FAF9F7;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F2F0EC;
+  --bg-inset: #EFECE6;
+
+  --text-primary: #141312;
+  --text-secondary: #5C5852;
+  --text-inverse: #FAF9F7;
+
+  --border-subtle: #E5E2DC;
+  --border-strong: #87827A;
+
+  --accent: #9E1B32;
+  --accent-hover: #7F1528;
+  --accent-tint: #FDF2F4;
+  --accent-contrast: #FFFFFF;
+  --accent-solid: #9E1B32;
+  --accent-solid-hover: #7F1528;
+
+  --success-bg: #ECF7F0;
+  --success-fg: #146C43;
+  --success-border: #217A4F;
+
+  --warning-bg: #FDF6E3;
+  --warning-fg: #7A4F00;
+  --warning-border: #8A5B00;
+
+  --info-bg: #EAF4FA;
+  --info-fg: #00496B;
+  --info-border: #0B638A;
+
+  --danger-bg: #FDF2F4;
+  --danger-fg: #9E1B32;
+  --danger-border: #9E1B32;
+
+  /* Brand dark editorial chrome (footer, crest badge, hero band) */
+  --bg-chrome: #141312;
+  --bg-chrome-elevated: #262422;
+  --text-chrome: #FAF9F7;
+  --text-chrome-muted: #C6C0B8;
+  --border-chrome: #2C2A28;
+  --scrim-photo: rgba(18, 17, 16, 0.56);
+}
+
+[data-theme="dark"] {
+  --bg-page: #121110;
+  --bg-surface: #1B1A18;
+  --bg-surface-alt: #242220;
+  --bg-inset: #2C2A27;
+
+  --text-primary: #F3F0EB;
+  --text-secondary: #B8B2A9;
+  --text-inverse: #141312;
+
+  --border-subtle: rgba(243, 240, 235, 0.14);
+  --border-strong: #7A756D;
+
+  /* Lighter crimson for text/links/borders on dark surfaces (>= 5.3:1),
+     while filled buttons preserve ALFA #9E1B32 via --accent-solid */
+  --accent: #F06A7E;
+  --accent-hover: #F6899A;
+  --accent-tint: #2D171B;
+  --accent-contrast: #FFFFFF;
+  --accent-solid: #9E1B32;
+  --accent-solid-hover: #B41F39;
+
+  --success-bg: #13261C;
+  --success-fg: #6EE0A5;
+  --success-border: #3CA871;
+
+  --warning-bg: #29200E;
+  --warning-fg: #F5C451;
+  --warning-border: #C99728;
+
+  --info-bg: #10232E;
+  --info-fg: #6FC6F0;
+  --info-border: #3B93BE;
+
+  --danger-bg: #2E151A;
+  --danger-fg: #F47A8C;
+  --danger-border: #DC5068;
+
+  --bg-chrome: #1A1917;
+  --bg-chrome-elevated: #262422;
+  --text-chrome: #F3F0EB;
+  --text-chrome-muted: #B8B2A9;
+  --border-chrome: rgba(243, 240, 235, 0.16);
+  --scrim-photo: rgba(12, 11, 10, 0.68);
+}
+
+/* ============================================================================
+ * 2. DENSITY TOKENS (Comfortable default + Compact)
+ * Driven strictly by data-density="comfortable|compact" on <html>.
+ * Adjusts spacing and row/control heights only; never changes font sizes.
+ * ============================================================================ */
+:root,
+[data-density="comfortable"] {
+  --control-h: 44px;
+  --row-h: 44px;
+  --cell-px: 16px;
+  --cell-py: 12px;
+  --stack-gap: 16px;
+  --section-gap: 48px;
+}
+
+[data-density="compact"] {
+  --control-h: 36px;
+  --row-h: 36px;
+  --cell-px: 10px;
+  --cell-py: 6px;
+  --stack-gap: 10px;
+  --section-gap: 32px;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: var(--color-ink);
-    background-color: var(--color-paper);
+    color: var(--text-primary);
+    background-color: var(--bg-page);
     scroll-behavior: smooth;
+  }
+
+  body {
+    color: var(--text-primary);
+    background-color: var(--bg-page);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-secondary);
+    opacity: 1;
   }
 
   h1, h2 {
     text-wrap: balance;
   }
 
-  /* Enforce visible keyboard focus for WCAG 2.2 AA */
+  /* Enforce visible keyboard focus for WCAG 2.2 AA across both themes */
   :focus-visible {
-    outline: 2px solid #9E1B32;
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
@@ -37,6 +177,29 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Density-aware layout & control helpers (never alter font-size) */
+.ds-control {
+  min-height: var(--control-h);
+}
+
+.ds-row {
+  height: var(--row-h);
+  min-height: var(--row-h);
+}
+
+.ds-cell {
+  padding-inline: var(--cell-px);
+  padding-block: var(--cell-py);
+}
+
+.ds-stack {
+  gap: var(--stack-gap);
+}
+
+.ds-section {
+  padding-block: var(--section-gap);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -48,17 +211,17 @@
   }
 }
 
-/* Official Google Sign-In button baseline */
+/* Official Google Sign-In button baseline (theme-aware) */
 .gsi-material-button {
-  background-color: #ffffff;
-  border: 1px solid #d4d0c8;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
-  color: #141312;
+  color: var(--text-primary);
   cursor: pointer;
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
-  min-height: 44px;
+  min-height: var(--control-h);
   padding: 0 16px;
   display: inline-flex;
   align-items: center;
@@ -68,8 +231,8 @@
 }
 
 .gsi-material-button:hover {
-  background-color: #f7f5f2;
-  border-color: #b8b2a8;
+  background-color: var(--bg-surface-alt);
+  border-color: var(--accent);
 }
 
 .gsi-material-button:disabled {
