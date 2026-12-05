@@ -1,0 +1,6 @@
+{
+  "name": "AUC One — ALFA University College",
+  "description": "The public website and unified institutional platform for ALFA University College in Subang Jaya, Malaysia — 62 programmes, 8 schools, bilingual EN/BM, and 11 operational roles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,234 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net — default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'xumoyunxurmatullayev07lektor@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // --- Validation Blueprints (Synchronized with firebase-blueprint.json) ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'language', 'marketingConsent', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'preferredName', 'language', 'marketingConsent', 'updatedAt'])
+        && data.uid is string && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && (!('preferredName' in data) || (data.preferredName is string && data.preferredName.size() <= 120))
+        && data.language is string && data.language in ['en', 'ms']
+        && data.marketingConsent is bool
+        && data.updatedAt == request.time;
+    }
+
+    function isValidShortlist(data) {
+      return data.keys().hasAll(['ownerId', 'programmeSlugs', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'programmeSlugs', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.programmeSlugs is list && data.programmeSlugs.size() <= 10
+        && (data.programmeSlugs.size() == 0 || (data.programmeSlugs[0] is string && data.programmeSlugs[0].size() <= 120))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidApplication(data) {
+      return data.keys().hasAll([
+          'ownerId', 'referenceNo', 'programmeSlug', 'programmeTitle', 'intake',
+          'studyMode', 'applicantType', 'passportName', 'nationality', 'status',
+          'depositPaidViaBillplz', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'referenceNo', 'programmeSlug', 'programmeTitle', 'intake',
+          'studyMode', 'applicantType', 'passportName', 'preferredName', 'nationality',
+          'englishTest', 'qualificationSummary', 'referringAgentCode', 'status',
+          'depositPaidViaBillplz', 'emgsStage', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.referenceNo is string && data.referenceNo.size() >= 4 && data.referenceNo.size() <= 40
+        && data.programmeSlug is string && data.programmeSlug.size() >= 2 && data.programmeSlug.size() <= 120
+        && data.programmeTitle is string && data.programmeTitle.size() >= 2 && data.programmeTitle.size() <= 180
+        && data.intake is string && data.intake in ['January 2027', 'May 2027', 'September 2027']
+        && data.studyMode is string && data.studyMode in ['On Campus', 'Open & Distance Learning (ODL)', 'Work-Based Learning']
+        && data.applicantType is string && data.applicantType in ['Malaysian', 'International']
+        && data.passportName is string && data.passportName.size() >= 1 && data.passportName.size() <= 140
+        && (!('preferredName' in data) || (data.preferredName is string && data.preferredName.size() <= 140))
+        && data.nationality is string && data.nationality.size() >= 2 && data.nationality.size() <= 80
+        && (!('englishTest' in data) || (data.englishTest is string && data.englishTest.size() <= 80))
+        && (!('qualificationSummary' in data) || (data.qualificationSummary is string && data.qualificationSummary.size() <= 400))
+        && (!('referringAgentCode' in data) || (data.referringAgentCode is string && data.referringAgentCode.size() <= 40))
+        && data.status is string && data.status in [
+          'draft', 'submitted', 'under_review', 'documents_requested',
+          'offer_issued', 'offer_accepted', 'deposit_paid', 'visa_in_progress',
+          'enrolled', 'withdrawn', 'rejected'
+        ]
+        && data.depositPaidViaBillplz is bool
+        && (!('emgsStage' in data) || (data.emgsStage is string && data.emgsStage.size() <= 60))
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidStudentRequest(data) {
+      return data.keys().hasAll(['ownerId', 'studentNo', 'category', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'studentNo', 'category', 'notes', 'status', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.studentNo is string && data.studentNo.size() >= 4 && data.studentNo.size() <= 32
+        && data.category is string && data.category in [
+          'Enrolment Letter', 'Official Transcript', 'Visa Support Letter',
+          'Deferment', 'APEL Claim', 'Result Appeal'
+        ]
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 600))
+        && data.status is string && data.status in ['Submitted', 'In Progress', 'Completed', 'Rejected']
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAttendanceSession(data) {
+      return data.keys().hasAll(['lecturerId', 'moduleCode', 'sessionDate', 'presentCount', 'totalCount', 'syncedFromOffline', 'createdAt'])
+        && data.keys().hasOnly(['lecturerId', 'moduleCode', 'sessionDate', 'presentCount', 'totalCount', 'syncedFromOffline', 'createdAt'])
+        && data.lecturerId is string && data.lecturerId == request.auth.uid && isValidId(data.lecturerId)
+        && data.moduleCode is string && data.moduleCode.size() >= 2 && data.moduleCode.size() <= 24
+        && data.sessionDate is string && data.sessionDate.size() >= 8 && data.sessionDate.size() <= 20
+        && data.presentCount is int && data.presentCount >= 0 && data.presentCount <= 500
+        && data.totalCount is int && data.totalCount >= 1 && data.totalCount <= 500
+        && data.presentCount <= data.totalCount
+        && data.syncedFromOffline is bool
+        && data.createdAt == request.time;
+    }
+
+    function isValidEnquiry(data) {
+      return data.keys().hasAll(['ownerId', 'kind', 'fullName', 'country', 'message', 'pdpaConsent', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'kind', 'fullName', 'country', 'programmeInterest', 'message', 'pdpaConsent', 'createdAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.kind is string && data.kind in ['Prospective Student', 'Parent', 'Agent Application', 'Media & Research']
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
+        && data.country is string && data.country.size() >= 2 && data.country.size() <= 80
+        && (!('programmeInterest' in data) || (data.programmeInterest is string && data.programmeInterest.size() <= 160))
+        && data.message is string && data.message.size() >= 5 && data.message.size() <= 1000
+        && data.pdpaConsent is bool && data.pdpaConsent == true
+        && data.createdAt == request.time;
+    }
+
+    // --- Collection Rules ---
+
+    match /test/connection {
+      allow get: if isSignedIn();
+    }
+
+    match /users/{userId}/private/profile {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow create: if isVerified() && isValidId(userId) && isOwner(userId) && isValidUserProfile(incoming());
+      allow update: if isVerified() && isValidId(userId) && isValidUserProfile(incoming()) && (
+        isAdmin() ||
+        (isOwner(userId)
+          && incoming().uid == existing().uid
+          && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredName', 'language', 'marketingConsent', 'updatedAt']))
+      );
+      allow delete: if false;
+    }
+
+    match /shortlists/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow create: if isVerified() && isValidId(userId) && isOwner(userId) && isValidShortlist(incoming());
+      allow update: if isVerified() && isValidId(userId) && isValidShortlist(incoming()) && (
+        isAdmin() ||
+        (isOwner(userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().diff(existing()).affectedKeys().hasOnly(['programmeSlugs', 'updatedAt']))
+      );
+      allow delete: if isVerified() && isValidId(userId) && (isOwner(userId) || isAdmin());
+    }
+
+    match /applications/{applicationId} {
+      allow get: if isValidId(applicationId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(applicationId)
+        && isValidApplication(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().status in ['draft', 'submitted'];
+      allow update: if isVerified() && isValidId(applicationId) && isValidApplication(incoming()) && (
+        isAdmin() ||
+        (
+          existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && (!('referringAgentCode' in existing()) || incoming().referringAgentCode == existing().referringAgentCode)
+          && !(existing().status in ['enrolled', 'withdrawn', 'rejected'])
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'status', 'depositPaidViaBillplz', 'emgsStage', 'englishTest',
+            'qualificationSummary', 'preferredName', 'updatedAt'
+          ])
+        )
+      );
+      allow delete: if false;
+    }
+
+    match /studentRequests/{requestId} {
+      allow get: if isValidId(requestId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(requestId)
+        && isValidStudentRequest(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().status == 'Submitted';
+      allow update: if isVerified() && isValidId(requestId) && isValidStudentRequest(incoming()) && (
+        isAdmin() ||
+        (
+          existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && !(existing().status in ['Completed', 'Rejected'])
+          && incoming().diff(existing()).affectedKeys().hasOnly(['notes', 'updatedAt'])
+        )
+      );
+      allow delete: if false;
+    }
+
+    match /attendanceSessions/{sessionId} {
+      allow get: if isValidId(sessionId) && isSignedIn() && (existing().lecturerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.lecturerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(sessionId)
+        && isValidAttendanceSession(incoming());
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    match /enquiries/{enquiryId} {
+      allow get: if isValidId(enquiryId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(enquiryId)
+        && isValidEnquiry(incoming());
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

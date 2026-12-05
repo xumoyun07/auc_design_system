@@ -1,0 +1,638 @@
+{
+ "generatedFrom": "audit of the alfa.edu.my clone, urls.csv + news.json",
+ "totalLegacyNewsUrls": 104,
+ "pageCount": 102,
+ "redirectCount": 2,
+ "pages": [
+  {
+   "slug": "5-cara-cari-duit-semasa-belajar-di-universiti",
+   "legacyPath": "/5-cara-cari-duit-semasa-belajar-di-universiti/",
+   "newPath": "/news/5-cara-cari-duit-semasa-belajar-di-universiti/"
+  },
+  {
+   "slug": "a-new-chapter-begins-alfa-university-college-and-universitas-muslim-indonesia-forge-a-global-partnership",
+   "legacyPath": "/a-new-chapter-begins-alfa-university-college-and-universitas-muslim-indonesia-forge-a-global-partnership/",
+   "newPath": "/news/a-new-chapter-begins-alfa-university-college-and-universitas-muslim-indonesia-forge-a-global-partnership/"
+  },
+  {
+   "slug": "a-warm-welcome-to-our-new-students-from-central-asia-for-the-2026-orientation",
+   "legacyPath": "/a-warm-welcome-to-our-new-students-from-central-asia-for-the-2026-orientation/",
+   "newPath": "/news/a-warm-welcome-to-our-new-students-from-central-asia-for-the-2026-orientation/"
+  },
+  {
+   "slug": "accounting-finance-at-alfa-university-college-more-than-just-numbers",
+   "legacyPath": "/accounting-finance-at-alfa-university-college-more-than-just-numbers/",
+   "newPath": "/news/accounting-finance-at-alfa-university-college-more-than-just-numbers/"
+  },
+  {
+   "slug": "advancing-food-security-and-nutrition-alfa-university-colleges-progress-on-sdg-2-zero-hunger",
+   "legacyPath": "/advancing-food-security-and-nutrition-alfa-university-colleges-progress-on-sdg-2-zero-hunger/",
+   "newPath": "/news/advancing-food-security-and-nutrition-alfa-university-colleges-progress-on-sdg-2-zero-hunger/"
+  },
+  {
+   "slug": "advancing-gender-equality-in-education-tracking-and-supporting-womens-graduation-success-at-alfa-university-college-malaysia",
+   "legacyPath": "/advancing-gender-equality-in-education-tracking-and-supporting-womens-graduation-success-at-alfa-university-college-malaysia/",
+   "newPath": "/news/advancing-gender-equality-in-education-tracking-and-supporting-womens-graduation-success-at-alfa-university-college-malaysia/"
+  },
+  {
+   "slug": "advancing-global-sdg-solutions-alfa-university-colleges-international-collaboration-on-best-practices",
+   "legacyPath": "/advancing-global-sdg-solutions-alfa-university-colleges-international-collaboration-on-best-practices/",
+   "newPath": "/news/advancing-global-sdg-solutions-alfa-university-colleges-international-collaboration-on-best-practices/"
+  },
+  {
+   "slug": "advancing-inclusion-through-accessible-education-financial-support-equal-opportunity-and-community-empowerment",
+   "legacyPath": "/advancing-inclusion-through-accessible-education-financial-support-equal-opportunity-and-community-empowerment/",
+   "newPath": "/news/advancing-inclusion-through-accessible-education-financial-support-equal-opportunity-and-community-empowerment/"
+  },
+  {
+   "slug": "alfa-university-college-celebrates-the-conferment-of-professor-of-practice-to-professor-senator-dato-dr-azhar-bin-ahmad",
+   "legacyPath": "/alfa-university-college-celebrates-the-conferment-of-professor-of-practice-to-professor-senator-dato-dr-azhar-bin-ahmad/",
+   "newPath": "/news/alfa-university-college-celebrates-the-conferment-of-professor-of-practice-to-professor-senator-dato-dr-azhar-bin-ahmad/"
+  },
+  {
+   "slug": "alfa-university-college-joins-amanahraya-reit-as-long-term-tenant",
+   "legacyPath": "/alfa-university-college-joins-amanahraya-reit-as-long-term-tenant/",
+   "newPath": "/news/alfa-university-college-joins-amanahraya-reit-as-long-term-tenant/"
+  },
+  {
+   "slug": "alfa-university-college-participates-in-the-3rd-international-summit-of-religious-leaders-2026",
+   "legacyPath": "/alfa-university-college-participates-in-the-3rd-international-summit-of-religious-leaders-2026/",
+   "newPath": "/news/alfa-university-college-participates-in-the-3rd-international-summit-of-religious-leaders-2026/"
+  },
+  {
+   "slug": "alfa-university-college-registration-from-ministry-of-higher-education-kpt",
+   "legacyPath": "/alfa-university-college-registration-from-ministry-of-higher-education-kpt/",
+   "newPath": "/news/alfa-university-college-registration-from-ministry-of-higher-education-kpt/"
+  },
+  {
+   "slug": "alfa-university-college-strengthens-global-ties-with-tishk-international-university",
+   "legacyPath": "/alfa-university-college-strengthens-global-ties-with-tishk-international-university/",
+   "newPath": "/news/alfa-university-college-strengthens-global-ties-with-tishk-international-university/"
+  },
+  {
+   "slug": "alfa-university-colleges-commitment-to-policy-work-on-poverty-alleviation",
+   "legacyPath": "/alfa-university-colleges-commitment-to-policy-work-on-poverty-alleviation/",
+   "newPath": "/news/alfa-university-colleges-commitment-to-policy-work-on-poverty-alleviation/"
+  },
+  {
+   "slug": "auc-takes-center-stage-at-xiamen-university-sepang",
+   "legacyPath": "/auc-takes-center-stage-at-xiamen-university-sepang/",
+   "newPath": "/news/auc-takes-center-stage-at-xiamen-university-sepang/"
+  },
+  {
+   "slug": "bringing-education-beyond-the-campus-alfa-university-colleges-community-outreach-initiatives",
+   "legacyPath": "/bringing-education-beyond-the-campus-alfa-university-colleges-community-outreach-initiatives/",
+   "newPath": "/news/bringing-education-beyond-the-campus-alfa-university-colleges-community-outreach-initiatives/"
+  },
+  {
+   "slug": "building-a-fair-and-peaceful-society-alfa-university-colleges-progress-on-sdg-16-peace-justice-and-strong-institutions",
+   "legacyPath": "/building-a-fair-and-peaceful-society-alfa-university-colleges-progress-on-sdg-16-peace-justice-and-strong-institutions/",
+   "newPath": "/news/building-a-fair-and-peaceful-society-alfa-university-colleges-progress-on-sdg-16-peace-justice-and-strong-institutions/"
+  },
+  {
+   "slug": "building-resilient-and-sustainable-communities-alfa-university-colleges-progress-on-sdg-11-sustainable-cities-and-communities",
+   "legacyPath": "/building-resilient-and-sustainable-communities-alfa-university-colleges-progress-on-sdg-11-sustainable-cities-and-communities/",
+   "newPath": "/news/building-resilient-and-sustainable-communities-alfa-university-colleges-progress-on-sdg-11-sustainable-cities-and-communities/"
+  },
+  {
+   "slug": "can-you-build-a-successful-creative-career-alfa-university-college-offers-up-to-100-scholarships-for-central-asian-students",
+   "legacyPath": "/can-you-build-a-successful-creative-career-alfa-university-college-offers-up-to-100-scholarships-for-central-asian-students/",
+   "newPath": "/news/can-you-build-a-successful-creative-career-alfa-university-college-offers-up-to-100-scholarships-for-central-asian-students/"
+  },
+  {
+   "slug": "can-you-really-build-a-career-out-of-good-taste-study-interior-design-at-alfa-university-college",
+   "legacyPath": "/can-you-really-build-a-career-out-of-good-taste-study-interior-design-at-alfa-university-college/",
+   "newPath": "/news/can-you-really-build-a-career-out-of-good-taste-study-interior-design-at-alfa-university-college/"
+  },
+  {
+   "slug": "caring-for-our-community-childcare-facilities-for-staff-and-faculty-at-alfa-university-college-malaysia",
+   "legacyPath": "/caring-for-our-community-childcare-facilities-for-staff-and-faculty-at-alfa-university-college-malaysia/",
+   "newPath": "/news/caring-for-our-community-childcare-facilities-for-staff-and-faculty-at-alfa-university-college-malaysia/"
+  },
+  {
+   "slug": "caring-for-our-community-childcare-facilities-for-staff-and-faculty-at-alfa-university-college-malaysia-2",
+   "legacyPath": "/caring-for-our-community-childcare-facilities-for-staff-and-faculty-at-alfa-university-college-malaysia-2/",
+   "newPath": "/news/caring-for-our-community-childcare-facilities-for-staff-and-faculty-at-alfa-university-college-malaysia-2/"
+  },
+  {
+   "slug": "championing-equality-and-empowerment-alfa-university-colleges-progress-on-sdg-5-gender-equality",
+   "legacyPath": "/championing-equality-and-empowerment-alfa-university-colleges-progress-on-sdg-5-gender-equality/",
+   "newPath": "/news/championing-equality-and-empowerment-alfa-university-colleges-progress-on-sdg-5-gender-equality/"
+  },
+  {
+   "slug": "championing-gender-equality-alfa-university-colleges-policy-on-womens-applications-acceptance-and-participation",
+   "legacyPath": "/championing-gender-equality-alfa-university-colleges-policy-on-womens-applications-acceptance-and-participation/",
+   "newPath": "/news/championing-gender-equality-alfa-university-colleges-policy-on-womens-applications-acceptance-and-participation/"
+  },
+  {
+   "slug": "collaborating-for-a-sustainable-future-alfa-university-colleges-progress-on-sdg-17-partnerships-for-the-goals",
+   "legacyPath": "/collaborating-for-a-sustainable-future-alfa-university-colleges-progress-on-sdg-17-partnerships-for-the-goals/",
+   "newPath": "/news/collaborating-for-a-sustainable-future-alfa-university-colleges-progress-on-sdg-17-partnerships-for-the-goals/"
+  },
+  {
+   "slug": "commitment-to-inclusive-lifelong-learning-for-all",
+   "legacyPath": "/commitment-to-inclusive-lifelong-learning-for-all/",
+   "newPath": "/news/commitment-to-inclusive-lifelong-learning-for-all/"
+  },
+  {
+   "slug": "comprehensive-student-support-at-alfa-university-college-empowering-students-from-the-poorest-families",
+   "legacyPath": "/comprehensive-student-support-at-alfa-university-college-empowering-students-from-the-poorest-families/",
+   "newPath": "/news/comprehensive-student-support-at-alfa-university-college-empowering-students-from-the-poorest-families/"
+  },
+  {
+   "slug": "congratulations-mr-shahril-arsat-for-appointment-as-industrial-advisor-for-auc-school-of-sport-sciences",
+   "legacyPath": "/congratulations-mr-shahril-arsat-for-appointment-as-industrial-advisor-for-auc-school-of-sport-sciences/",
+   "newPath": "/news/congratulations-mr-shahril-arsat-for-appointment-as-industrial-advisor-for-auc-school-of-sport-sciences/"
+  },
+  {
+   "slug": "diploma-kemahiran-malaysia-dkm-tahap-4",
+   "legacyPath": "/diploma-kemahiran-malaysia-dkm-tahap-4/",
+   "newPath": "/news/diploma-kemahiran-malaysia-dkm-tahap-4/"
+  },
+  {
+   "slug": "driving-collaboration-for-a-better-world-alfa-university-colleges-role-in-cross-sectoral-sdg-dialogue",
+   "legacyPath": "/driving-collaboration-for-a-better-world-alfa-university-colleges-role-in-cross-sectoral-sdg-dialogue/",
+   "newPath": "/news/driving-collaboration-for-a-better-world-alfa-university-colleges-role-in-cross-sectoral-sdg-dialogue/"
+  },
+  {
+   "slug": "educating-for-a-sustainable-future-alfa-university-colleges-commitment-to-sdg-focused-learning",
+   "legacyPath": "/educating-for-a-sustainable-future-alfa-university-colleges-commitment-to-sdg-focused-learning/",
+   "newPath": "/news/educating-for-a-sustainable-future-alfa-university-colleges-commitment-to-sdg-focused-learning/"
+  },
+  {
+   "slug": "educational-career-talk-forensic-investigation-and-crime-scene-by-asp-muzlifah-sahril-law-enforcement",
+   "legacyPath": "/educational-career-talk-forensic-investigation-and-crime-scene-by-asp-muzlifah-sahril-law-enforcement/",
+   "newPath": "/news/educational-career-talk-forensic-investigation-and-crime-scene-by-asp-muzlifah-sahril-law-enforcement/"
+  },
+  {
+   "slug": "embracing-ai-as-a-tool-that-empowers-students-insights-from-the-china-international-big-data-industry-expo-2026",
+   "legacyPath": "/embracing-ai-as-a-tool-that-empowers-students-insights-from-the-china-international-big-data-industry-expo-2026/",
+   "newPath": "/news/embracing-ai-as-a-tool-that-empowers-students-insights-from-the-china-international-big-data-industry-expo-2026/"
+  },
+  {
+   "slug": "empowering-communities-through-skills-vocational-and-executive-education-programmes-at-alfa-university-college",
+   "legacyPath": "/empowering-communities-through-skills-vocational-and-executive-education-programmes-at-alfa-university-college/",
+   "newPath": "/news/empowering-communities-through-skills-vocational-and-executive-education-programmes-at-alfa-university-college/"
+  },
+  {
+   "slug": "empowering-communities-through-sustainable-business-development-at-alfa-university-college",
+   "legacyPath": "/empowering-communities-through-sustainable-business-development-at-alfa-university-college/",
+   "newPath": "/news/empowering-communities-through-sustainable-business-development-at-alfa-university-college/"
+  },
+  {
+   "slug": "empowering-growth-and-opportunity-alfa-university-colleges-progress-on-sdg-8-decent-work-and-economic-growth",
+   "legacyPath": "/empowering-growth-and-opportunity-alfa-university-colleges-progress-on-sdg-8-decent-work-and-economic-growth/",
+   "newPath": "/news/empowering-growth-and-opportunity-alfa-university-colleges-progress-on-sdg-8-decent-work-and-economic-growth/"
+  },
+  {
+   "slug": "empowering-minds-through-learning-alfa-university-colleges-progress-on-sdg-4-quality-education",
+   "legacyPath": "/empowering-minds-through-learning-alfa-university-colleges-progress-on-sdg-4-quality-education/",
+   "newPath": "/news/empowering-minds-through-learning-alfa-university-colleges-progress-on-sdg-4-quality-education/"
+  },
+  {
+   "slug": "empowering-women-through-education-tracking-and-advancing-womens-application-and-acceptance-rates-at-alfa-university-college-malaysia",
+   "legacyPath": "/empowering-women-through-education-tracking-and-advancing-womens-application-and-acceptance-rates-at-alfa-university-college-malaysia/",
+   "newPath": "/news/empowering-women-through-education-tracking-and-advancing-womens-application-and-acceptance-rates-at-alfa-university-college-malaysia/"
+  },
+  {
+   "slug": "empowering-women-through-mentorship-alfa-university-colleges-womens-mentoring-scheme",
+   "legacyPath": "/empowering-women-through-mentorship-alfa-university-colleges-womens-mentoring-scheme/",
+   "newPath": "/news/empowering-women-through-mentorship-alfa-university-colleges-womens-mentoring-scheme/"
+  },
+  {
+   "slug": "empowering-women-through-opportunity-access-schemes-and-support-at-alfa-university-college-malaysia",
+   "legacyPath": "/empowering-women-through-opportunity-access-schemes-and-support-at-alfa-university-college-malaysia/",
+   "newPath": "/news/empowering-women-through-opportunity-access-schemes-and-support-at-alfa-university-college-malaysia/"
+  },
+  {
+   "slug": "encouraging-women-in-underrepresented-fields-building-an-inclusive-future-at-alfa-university-college-malaysia",
+   "legacyPath": "/encouraging-women-in-underrepresented-fields-building-an-inclusive-future-at-alfa-university-college-malaysia/",
+   "newPath": "/news/encouraging-women-in-underrepresented-fields-building-an-inclusive-future-at-alfa-university-college-malaysia/"
+  },
+  {
+   "slug": "ensuring-clean-water-and-sustainable-sanitation-alfa-university-colleges-progress-on-sdg-6-clean-water-and-sanitation",
+   "legacyPath": "/ensuring-clean-water-and-sustainable-sanitation-alfa-university-colleges-progress-on-sdg-6-clean-water-and-sanitation/",
+   "newPath": "/news/ensuring-clean-water-and-sustainable-sanitation-alfa-university-colleges-progress-on-sdg-6-clean-water-and-sanitation/"
+  },
+  {
+   "slug": "expanding-access-to-basic-services-through-training-and-programmes-at-alfa-university-college",
+   "legacyPath": "/expanding-access-to-basic-services-through-training-and-programmes-at-alfa-university-college/",
+   "newPath": "/news/expanding-access-to-basic-services-through-training-and-programmes-at-alfa-university-college/"
+  },
+  {
+   "slug": "expanding-access-to-knowledge-alfa-university-colleges-commitment-to-educational-resources-for-the-wider-community",
+   "legacyPath": "/expanding-access-to-knowledge-alfa-university-colleges-commitment-to-educational-resources-for-the-wider-community/",
+   "newPath": "/news/expanding-access-to-knowledge-alfa-university-colleges-commitment-to-educational-resources-for-the-wider-community/"
+  },
+  {
+   "slug": "expanding-educational-opportunities-empowering-disadvantaged-communities-and-creating-pathways-to-sustainable-livelihoods",
+   "legacyPath": "/expanding-educational-opportunities-empowering-disadvantaged-communities-and-creating-pathways-to-sustainable-livelihoods/",
+   "newPath": "/news/expanding-educational-opportunities-empowering-disadvantaged-communities-and-creating-pathways-to-sustainable-livelihoods/"
+  },
+  {
+   "slug": "extending-learning-beyond-campus-alfa-university-colleges-sdg-educational-outreach-to-the-wider-community",
+   "legacyPath": "/extending-learning-beyond-campus-alfa-university-colleges-sdg-educational-outreach-to-the-wider-community/",
+   "newPath": "/news/extending-learning-beyond-campus-alfa-university-colleges-sdg-educational-outreach-to-the-wider-community/"
+  },
+  {
+   "slug": "fostering-inclusion-and-respect-alfa-university-colleges-policy-of-non-discrimination-for-transgender-people",
+   "legacyPath": "/fostering-inclusion-and-respect-alfa-university-colleges-policy-of-non-discrimination-for-transgender-people/",
+   "newPath": "/news/fostering-inclusion-and-respect-alfa-university-colleges-policy-of-non-discrimination-for-transgender-people/"
+  },
+  {
+   "slug": "from-engineer-to-energy-leader-is-a-master-in-oil-and-gas-your-next-move",
+   "legacyPath": "/from-engineer-to-energy-leader-is-a-master-in-oil-and-gas-your-next-move/",
+   "newPath": "/news/from-engineer-to-energy-leader-is-a-master-in-oil-and-gas-your-next-move/"
+  },
+  {
+   "slug": "global-partnerships-for-sustainable-progress-alfa-university-colleges-role-in-sdg-data-collaboration",
+   "legacyPath": "/global-partnerships-for-sustainable-progress-alfa-university-colleges-role-in-sdg-data-collaboration/",
+   "newPath": "/news/global-partnerships-for-sustainable-progress-alfa-university-colleges-role-in-sdg-data-collaboration/"
+  },
+  {
+   "slug": "hari-pelajar-bersama-sama-alfa-2021",
+   "legacyPath": "/hari-pelajar-bersama-sama-alfa-2021/",
+   "newPath": "/news/hari-pelajar-bersama-sama-alfa-2021/"
+  },
+  {
+   "slug": "initiatives-to-support-and-admit-students-from-low-income-backgrounds",
+   "legacyPath": "/initiatives-to-support-and-admit-students-from-low-income-backgrounds/",
+   "newPath": "/news/initiatives-to-support-and-admit-students-from-low-income-backgrounds/"
+  },
+  {
+   "slug": "integrating-sdg-education-into-every-academic-discipline-through-inclusive-curricula-experiential-learning-research-innovation-and-community-engagement",
+   "legacyPath": "/integrating-sdg-education-into-every-academic-discipline-through-inclusive-curricula-experiential-learning-research-innovation-and-community-engagement/",
+   "newPath": "/news/integrating-sdg-education-into-every-academic-discipline-through-inclusive-curricula-experiential-learning-research-innovation-and-community-engagement/"
+  },
+  {
+   "slug": "international-civilizational-communication-centre-iccc-organizes-academic-seminar-on-world-arabic-language-day",
+   "legacyPath": "/international-civilizational-communication-centre-iccc-organizes-academic-seminar-on-world-arabic-language-day/",
+   "newPath": "/news/international-civilizational-communication-centre-iccc-organizes-academic-seminar-on-world-arabic-language-day/"
+  },
+  {
+   "slug": "istiadat-konvokesyen-khas-2022",
+   "legacyPath": "/istiadat-konvokesyen-khas-2022/",
+   "newPath": "/news/istiadat-konvokesyen-khas-2022/"
+  },
+  {
+   "slug": "jawatan-kosong-pemasangan-penyelenggaraan",
+   "legacyPath": "/jawatan-kosong-pemasangan-penyelenggaraan/",
+   "newPath": "/news/jawatan-kosong-pemasangan-penyelenggaraan/"
+  },
+  {
+   "slug": "jawatan-kosong-pengasuhan-dan-pendidikan-awal-kanak-kanak",
+   "legacyPath": "/jawatan-kosong-pengasuhan-dan-pendidikan-awal-kanak-kanak/",
+   "newPath": "/news/jawatan-kosong-pengasuhan-dan-pendidikan-awal-kanak-kanak/"
+  },
+  {
+   "slug": "jelajah-pendidikan-zon-utara",
+   "legacyPath": "/jelajah-pendidikan-zon-utara/",
+   "newPath": "/news/jelajah-pendidikan-zon-utara/"
+  },
+  {
+   "slug": "joint-academic-conference-between-alfa-university-and-al-dalnaj-university",
+   "legacyPath": "/joint-academic-conference-between-alfa-university-and-al-dalnaj-university/",
+   "newPath": "/news/joint-academic-conference-between-alfa-university-and-al-dalnaj-university/"
+  },
+  {
+   "slug": "junior-accounts-executive",
+   "legacyPath": "/junior-accounts-executive/",
+   "newPath": "/news/junior-accounts-executive/"
+  },
+  {
+   "slug": "learning-for-a-sustainable-world-alfa-university-colleges-dedicated-courses-on-sustainability-and-the-sdgs",
+   "legacyPath": "/learning-for-a-sustainable-world-alfa-university-colleges-dedicated-courses-on-sustainability-and-the-sdgs/",
+   "newPath": "/news/learning-for-a-sustainable-world-alfa-university-colleges-dedicated-courses-on-sustainability-and-the-sdgs/"
+  },
+  {
+   "slug": "lecturer-at-the-faculty-of-communication-sciences-fikom-universitas-esa-unggul-and-professor-at-alfa-university-college-malaysia",
+   "legacyPath": "/lecturer-at-the-faculty-of-communication-sciences-fikom-universitas-esa-unggul-and-professor-at-alfa-university-college-malaysia/",
+   "newPath": "/news/lecturer-at-the-faculty-of-communication-sciences-fikom-universitas-esa-unggul-and-professor-at-alfa-university-college-malaysia/"
+  },
+  {
+   "slug": "lecturer-in-management-2",
+   "legacyPath": "/lecturer-in-management-2/",
+   "newPath": "/news/lecturer-in-management-2/"
+  },
+  {
+   "slug": "mapping-the-future-how-a-new-global-alliance-is-redefining-architecture-and-engineering-education",
+   "legacyPath": "/mapping-the-future-how-a-new-global-alliance-is-redefining-architecture-and-engineering-education/",
+   "newPath": "/news/mapping-the-future-how-a-new-global-alliance-is-redefining-architecture-and-engineering-education/"
+  },
+  {
+   "slug": "master-of-business-administration-mba-open-distance-learning-odl",
+   "legacyPath": "/master-of-business-administration-mba-open-distance-learning-odl/",
+   "newPath": "/news/master-of-business-administration-mba-open-distance-learning-odl/"
+  },
+  {
+   "slug": "meeting-with-datuk-seri-dr-noraini-ahmad-minister-of-higher-education",
+   "legacyPath": "/meeting-with-datuk-seri-dr-noraini-ahmad-minister-of-higher-education/",
+   "newPath": "/news/meeting-with-datuk-seri-dr-noraini-ahmad-minister-of-higher-education/"
+  },
+  {
+   "slug": "mou-signing-auc-and-udinus",
+   "legacyPath": "/mou-signing-auc-and-udinus/",
+   "newPath": "/news/mou-signing-auc-and-udinus/"
+  },
+  {
+   "slug": "november-student-intake-session-at-perak",
+   "legacyPath": "/november-student-intake-session-at-perak/",
+   "newPath": "/news/november-student-intake-session-at-perak/"
+  },
+  {
+   "slug": "on-campus-jobs-to-support-students-from-low-income-backgrounds-while-on-campus",
+   "legacyPath": "/on-campus-jobs-to-support-students-from-low-income-backgrounds-while-on-campus/",
+   "newPath": "/news/on-campus-jobs-to-support-students-from-low-income-backgrounds-while-on-campus/"
+  },
+  {
+   "slug": "operations-vacancies",
+   "legacyPath": "/operations-vacancies/",
+   "newPath": "/news/operations-vacancies/"
+  },
+  {
+   "slug": "partnering-for-change-alfa-university-colleges-collaboration-with-ngos-to-advance-the-sdgs",
+   "legacyPath": "/partnering-for-change-alfa-university-colleges-collaboration-with-ngos-to-advance-the-sdgs/",
+   "newPath": "/news/partnering-for-change-alfa-university-colleges-collaboration-with-ngos-to-advance-the-sdgs/"
+  },
+  {
+   "slug": "powering-a-sustainable-future-alfa-university-colleges-progress-on-sdg-7-affordable-and-clean-energy",
+   "legacyPath": "/powering-a-sustainable-future-alfa-university-colleges-progress-on-sdg-7-affordable-and-clean-energy/",
+   "newPath": "/news/powering-a-sustainable-future-alfa-university-colleges-progress-on-sdg-7-affordable-and-clean-energy/"
+  },
+  {
+   "slug": "preserving-nature-for-future-generations-alfa-university-colleges-progress-on-sdg-15-life-on-land",
+   "legacyPath": "/preserving-nature-for-future-generations-alfa-university-colleges-progress-on-sdg-15-life-on-land/",
+   "newPath": "/news/preserving-nature-for-future-generations-alfa-university-colleges-progress-on-sdg-15-life-on-land/"
+  },
+  {
+   "slug": "promoting-equality-and-respect-alfa-university-colleges-policy-of-non-discrimination-against-women",
+   "legacyPath": "/promoting-equality-and-respect-alfa-university-colleges-policy-of-non-discrimination-against-women/",
+   "newPath": "/news/promoting-equality-and-respect-alfa-university-colleges-policy-of-non-discrimination-against-women/"
+  },
+  {
+   "slug": "promoting-health-and-well-being-for-all-alfa-university-colleges-progress-on-sdg-3-good-health-and-well-being",
+   "legacyPath": "/promoting-health-and-well-being-for-all-alfa-university-colleges-progress-on-sdg-3-good-health-and-well-being/",
+   "newPath": "/news/promoting-health-and-well-being-for-all-alfa-university-colleges-progress-on-sdg-3-good-health-and-well-being/"
+  },
+  {
+   "slug": "promoting-inclusion-and-equal-opportunity-alfa-university-colleges-progress-on-sdg-10-reduced-inequalities",
+   "legacyPath": "/promoting-inclusion-and-equal-opportunity-alfa-university-colleges-progress-on-sdg-10-reduced-inequalities/",
+   "newPath": "/news/promoting-inclusion-and-equal-opportunity-alfa-university-colleges-progress-on-sdg-10-reduced-inequalities/"
+  },
+  {
+   "slug": "promoting-lifelong-learning-public-lectures-and-community-educational-events-at-alfa-university-college",
+   "legacyPath": "/promoting-lifelong-learning-public-lectures-and-community-educational-events-at-alfa-university-college/",
+   "newPath": "/news/promoting-lifelong-learning-public-lectures-and-community-educational-events-at-alfa-university-college/"
+  },
+  {
+   "slug": "promoting-sustainability-through-action-alfa-university-colleges-progress-on-sdg-12-responsible-consumption-and-production",
+   "legacyPath": "/promoting-sustainability-through-action-alfa-university-colleges-progress-on-sdg-12-responsible-consumption-and-production/",
+   "newPath": "/news/promoting-sustainability-through-action-alfa-university-colleges-progress-on-sdg-12-responsible-consumption-and-production/"
+  },
+  {
+   "slug": "protecting-integrity-and-fairness-alfa-university-colleges-policy-on-safeguarding-individuals-who-report-discrimination",
+   "legacyPath": "/protecting-integrity-and-fairness-alfa-university-colleges-policy-on-safeguarding-individuals-who-report-discrimination/",
+   "newPath": "/news/protecting-integrity-and-fairness-alfa-university-colleges-policy-on-safeguarding-individuals-who-report-discrimination/"
+  },
+  {
+   "slug": "protecting-our-blue-planet-alfa-university-colleges-progress-on-sdg-14-life-below-water",
+   "legacyPath": "/protecting-our-blue-planet-alfa-university-colleges-progress-on-sdg-14-life-below-water/",
+   "newPath": "/news/protecting-our-blue-planet-alfa-university-colleges-progress-on-sdg-14-life-below-water/"
+  },
+  {
+   "slug": "real-learning-happens-outside-the-lecture-hall-how-a-day-at-paws-changed-everything",
+   "legacyPath": "/real-learning-happens-outside-the-lecture-hall-how-a-day-at-paws-changed-everything/",
+   "newPath": "/news/real-learning-happens-outside-the-lecture-hall-how-a-day-at-paws-changed-everything/"
+  },
+  {
+   "slug": "seni-kulinari-2",
+   "legacyPath": "/seni-kulinari-2/",
+   "newPath": "/news/seni-kulinari-2/"
+  },
+  {
+   "slug": "shaping-a-sustainable-future-alfa-university-colleges-role-in-sdg-policy-development",
+   "legacyPath": "/shaping-a-sustainable-future-alfa-university-colleges-role-in-sdg-policy-development/",
+   "newPath": "/news/shaping-a-sustainable-future-alfa-university-colleges-role-in-sdg-policy-development/"
+  },
+  {
+   "slug": "shaping-tomorrows-industry-pioneers-marketing-students-dive-into-ai-leadership-at-utm",
+   "legacyPath": "/shaping-tomorrows-industry-pioneers-marketing-students-dive-into-ai-leadership-at-utm/",
+   "newPath": "/news/shaping-tomorrows-industry-pioneers-marketing-students-dive-into-ai-leadership-at-utm/"
+  },
+  {
+   "slug": "sijil-kemahiran-malaysia-skm-tahap-2",
+   "legacyPath": "/sijil-kemahiran-malaysia-skm-tahap-2/",
+   "newPath": "/news/sijil-kemahiran-malaysia-skm-tahap-2/"
+  },
+  {
+   "slug": "step-by-step-guide-how-international-students-can-apply-to-alfa-university-college-in-malaysia",
+   "legacyPath": "/step-by-step-guide-how-international-students-can-apply-to-alfa-university-college-in-malaysia/",
+   "newPath": "/news/step-by-step-guide-how-international-students-can-apply-to-alfa-university-college-in-malaysia/"
+  },
+  {
+   "slug": "stop-choosing-between-art-and-a-paycheck-why-creative-multimedia-is-your-future",
+   "legacyPath": "/stop-choosing-between-art-and-a-paycheck-why-creative-multimedia-is-your-future/",
+   "newPath": "/news/stop-choosing-between-art-and-a-paycheck-why-creative-multimedia-is-your-future/"
+  },
+  {
+   "slug": "strengthening-sustainability-knowledge-awareness-and-practical-competencies-through-student-assessment-academic-evaluation-and-evidence-based-educational-improvement",
+   "legacyPath": "/strengthening-sustainability-knowledge-awareness-and-practical-competencies-through-student-assessment-academic-evaluation-and-evidence-based-educational-improvement/",
+   "newPath": "/news/strengthening-sustainability-knowledge-awareness-and-practical-competencies-through-student-assessment-academic-evaluation-and-evidence-based-educational-improvement/"
+  },
+  {
+   "slug": "strengthening-technological-education-applied-research-digital-innovation-and-industry-collaboration",
+   "legacyPath": "/strengthening-technological-education-applied-research-digital-innovation-and-industry-collaboration/",
+   "newPath": "/news/strengthening-technological-education-applied-research-digital-innovation-and-industry-collaboration/"
+  },
+  {
+   "slug": "strengthening-ties-with-uzbekistan-embassy-delegation-visits-alfa-university-college",
+   "legacyPath": "/strengthening-ties-with-uzbekistan-embassy-delegation-visits-alfa-university-college/",
+   "newPath": "/news/strengthening-ties-with-uzbekistan-embassy-delegation-visits-alfa-university-college/"
+  },
+  {
+   "slug": "support-schemes-for-students-from-low-and-lower-middle-income-countries-studying-at-alfa-university-college",
+   "legacyPath": "/support-schemes-for-students-from-low-and-lower-middle-income-countries-studying-at-alfa-university-college/",
+   "newPath": "/news/support-schemes-for-students-from-low-and-lower-middle-income-countries-studying-at-alfa-university-college/"
+  },
+  {
+   "slug": "supporting-shared-parenthood-alfa-university-colleges-paternity-policy-promoting-womens-participation",
+   "legacyPath": "/supporting-shared-parenthood-alfa-university-colleges-paternity-policy-promoting-womens-participation/",
+   "newPath": "/news/supporting-shared-parenthood-alfa-university-colleges-paternity-policy-promoting-womens-participation/"
+  },
+  {
+   "slug": "supporting-student-mothers-accessible-childcare-facilities-at-alfa-university-college-malaysia",
+   "legacyPath": "/supporting-student-mothers-accessible-childcare-facilities-at-alfa-university-college-malaysia/",
+   "newPath": "/news/supporting-student-mothers-accessible-childcare-facilities-at-alfa-university-college-malaysia/"
+  },
+  {
+   "slug": "supporting-student-success-graduation-and-completion-targets-at-alfa-university-college",
+   "legacyPath": "/supporting-student-success-graduation-and-completion-targets-at-alfa-university-college/",
+   "newPath": "/news/supporting-student-success-graduation-and-completion-targets-at-alfa-university-college/"
+  },
+  {
+   "slug": "supporting-sustainable-business-startups-through-financial-assistance-at-alfa-university-college",
+   "legacyPath": "/supporting-sustainable-business-startups-through-financial-assistance-at-alfa-university-college/",
+   "newPath": "/news/supporting-sustainable-business-startups-through-financial-assistance-at-alfa-university-college/"
+  },
+  {
+   "slug": "supporting-womens-participation-through-maternity-friendly-policies-at-alfa-university-college-malaysia",
+   "legacyPath": "/supporting-womens-participation-through-maternity-friendly-policies-at-alfa-university-college-malaysia/",
+   "newPath": "/news/supporting-womens-participation-through-maternity-friendly-policies-at-alfa-university-college-malaysia/"
+  },
+  {
+   "slug": "taking-action-for-a-sustainable-planet-alfa-university-colleges-progress-on-sdg-13-climate-action",
+   "legacyPath": "/taking-action-for-a-sustainable-planet-alfa-university-colleges-progress-on-sdg-13-climate-action/",
+   "newPath": "/news/taking-action-for-a-sustainable-planet-alfa-university-colleges-progress-on-sdg-13-climate-action/"
+  },
+  {
+   "slug": "the-complete-university-application-guide-in-malaysia-from-spm-to-postgraduate-studies",
+   "legacyPath": "/the-complete-university-application-guide-in-malaysia-from-spm-to-postgraduate-studies/",
+   "newPath": "/news/the-complete-university-application-guide-in-malaysia-from-spm-to-postgraduate-studies/"
+  },
+  {
+   "slug": "visit-of-the-chairman-university-of-dhalanj-council",
+   "legacyPath": "/visit-of-the-chairman-university-of-dhalanj-council/",
+   "newPath": "/news/visit-of-the-chairman-university-of-dhalanj-council/"
+  },
+  {
+   "slug": "visit-of-the-chairman-university-of-dhalanj-council-2",
+   "legacyPath": "/visit-of-the-chairman-university-of-dhalanj-council-2/",
+   "newPath": "/news/visit-of-the-chairman-university-of-dhalanj-council-2/"
+  },
+  {
+   "slug": "welcoming-academic-excellence-ybhg-professor-dr-adenan-ayob-joins-alfa-university-college",
+   "legacyPath": "/welcoming-academic-excellence-ybhg-professor-dr-adenan-ayob-joins-alfa-university-college/",
+   "newPath": "/news/welcoming-academic-excellence-ybhg-professor-dr-adenan-ayob-joins-alfa-university-college/"
+  },
+  {
+   "slug": "where-can-a-master-in-oil-and-gas-take-your-career",
+   "legacyPath": "/where-can-a-master-in-oil-and-gas-take-your-career/",
+   "newPath": "/news/where-can-a-master-in-oil-and-gas-take-your-career/"
+  },
+  {
+   "slug": "why-malaysia-is-one-of-the-best-study-destinations-for-international-students",
+   "legacyPath": "/why-malaysia-is-one-of-the-best-study-destinations-for-international-students/",
+   "newPath": "/news/why-malaysia-is-one-of-the-best-study-destinations-for-international-students/"
+  }
+ ],
+ "redirects": [
+  {
+   "slug": "workshop-on-smart-pls",
+   "legacyPath": "/workshop-on-smart-pls/",
+   "status": 301,
+   "to": "/news/"
+  },
+  {
+   "slug": "阿尔法大学学院-alfa-at-baidu-news",
+   "legacyPath": "/阿尔法大学学院-alfa-at-baidu-news/",
+   "status": 301,
+   "to": "/news/"
+  }
+ ],
+ "allSlugs": [
+  "5-cara-cari-duit-semasa-belajar-di-universiti",
+  "a-new-chapter-begins-alfa-university-college-and-universitas-muslim-indonesia-forge-a-global-partnership",
+  "a-warm-welcome-to-our-new-students-from-central-asia-for-the-2026-orientation",
+  "accounting-finance-at-alfa-university-college-more-than-just-numbers",
+  "advancing-food-security-and-nutrition-alfa-university-colleges-progress-on-sdg-2-zero-hunger",
+  "advancing-gender-equality-in-education-tracking-and-supporting-womens-graduation-success-at-alfa-university-college-malaysia",
+  "advancing-global-sdg-solutions-alfa-university-colleges-international-collaboration-on-best-practices",
+  "advancing-inclusion-through-accessible-education-financial-support-equal-opportunity-and-community-empowerment",
+  "alfa-university-college-celebrates-the-conferment-of-professor-of-practice-to-professor-senator-dato-dr-azhar-bin-ahmad",
+  "alfa-university-college-joins-amanahraya-reit-as-long-term-tenant",
+  "alfa-university-college-participates-in-the-3rd-international-summit-of-religious-leaders-2026",
+  "alfa-university-college-registration-from-ministry-of-higher-education-kpt",
+  "alfa-university-college-strengthens-global-ties-with-tishk-international-university",
+  "alfa-university-colleges-commitment-to-policy-work-on-poverty-alleviation",
+  "auc-takes-center-stage-at-xiamen-university-sepang",
+  "bringing-education-beyond-the-campus-alfa-university-colleges-community-outreach-initiatives",
+  "building-a-fair-and-peaceful-society-alfa-university-colleges-progress-on-sdg-16-peace-justice-and-strong-institutions",
+  "building-resilient-and-sustainable-communities-alfa-university-colleges-progress-on-sdg-11-sustainable-cities-and-communities",
+  "can-you-build-a-successful-creative-career-alfa-university-college-offers-up-to-100-scholarships-for-central-asian-students",
+  "can-you-really-build-a-career-out-of-good-taste-study-interior-design-at-alfa-university-college",
+  "caring-for-our-community-childcare-facilities-for-staff-and-faculty-at-alfa-university-college-malaysia",
+  "caring-for-our-community-childcare-facilities-for-staff-and-faculty-at-alfa-university-college-malaysia-2",
+  "championing-equality-and-empowerment-alfa-university-colleges-progress-on-sdg-5-gender-equality",
+  "championing-gender-equality-alfa-university-colleges-policy-on-womens-applications-acceptance-and-participation",
+  "collaborating-for-a-sustainable-future-alfa-university-colleges-progress-on-sdg-17-partnerships-for-the-goals",
+  "commitment-to-inclusive-lifelong-learning-for-all",
+  "comprehensive-student-support-at-alfa-university-college-empowering-students-from-the-poorest-families",
+  "congratulations-mr-shahril-arsat-for-appointment-as-industrial-advisor-for-auc-school-of-sport-sciences",
+  "diploma-kemahiran-malaysia-dkm-tahap-4",
+  "driving-collaboration-for-a-better-world-alfa-university-colleges-role-in-cross-sectoral-sdg-dialogue",
+  "educating-for-a-sustainable-future-alfa-university-colleges-commitment-to-sdg-focused-learning",
+  "educational-career-talk-forensic-investigation-and-crime-scene-by-asp-muzlifah-sahril-law-enforcement",
+  "embracing-ai-as-a-tool-that-empowers-students-insights-from-the-china-international-big-data-industry-expo-2026",
+  "empowering-communities-through-skills-vocational-and-executive-education-programmes-at-alfa-university-college",
+  "empowering-communities-through-sustainable-business-development-at-alfa-university-college",
+  "empowering-growth-and-opportunity-alfa-university-colleges-progress-on-sdg-8-decent-work-and-economic-growth",
+  "empowering-minds-through-learning-alfa-university-colleges-progress-on-sdg-4-quality-education",
+  "empowering-women-through-education-tracking-and-advancing-womens-application-and-acceptance-rates-at-alfa-university-college-malaysia",
+  "empowering-women-through-mentorship-alfa-university-colleges-womens-mentoring-scheme",
+  "empowering-women-through-opportunity-access-schemes-and-support-at-alfa-university-college-malaysia",
+  "encouraging-women-in-underrepresented-fields-building-an-inclusive-future-at-alfa-university-college-malaysia",
+  "ensuring-clean-water-and-sustainable-sanitation-alfa-university-colleges-progress-on-sdg-6-clean-water-and-sanitation",
+  "expanding-access-to-basic-services-through-training-and-programmes-at-alfa-university-college",
+  "expanding-access-to-knowledge-alfa-university-colleges-commitment-to-educational-resources-for-the-wider-community",
+  "expanding-educational-opportunities-empowering-disadvantaged-communities-and-creating-pathways-to-sustainable-livelihoods",
+  "extending-learning-beyond-campus-alfa-university-colleges-sdg-educational-outreach-to-the-wider-community",
+  "fostering-inclusion-and-respect-alfa-university-colleges-policy-of-non-discrimination-for-transgender-people",
+  "from-engineer-to-energy-leader-is-a-master-in-oil-and-gas-your-next-move",
+  "global-partnerships-for-sustainable-progress-alfa-university-colleges-role-in-sdg-data-collaboration",
+  "hari-pelajar-bersama-sama-alfa-2021",
+  "initiatives-to-support-and-admit-students-from-low-income-backgrounds",
+  "integrating-sdg-education-into-every-academic-discipline-through-inclusive-curricula-experiential-learning-research-innovation-and-community-engagement",
+  "international-civilizational-communication-centre-iccc-organizes-academic-seminar-on-world-arabic-language-day",
+  "istiadat-konvokesyen-khas-2022",
+  "jawatan-kosong-pemasangan-penyelenggaraan",
+  "jawatan-kosong-pengasuhan-dan-pendidikan-awal-kanak-kanak",
+  "jelajah-pendidikan-zon-utara",
+  "joint-academic-conference-between-alfa-university-and-al-dalnaj-university",
+  "junior-accounts-executive",
+  "learning-for-a-sustainable-world-alfa-university-colleges-dedicated-courses-on-sustainability-and-the-sdgs",
+  "lecturer-at-the-faculty-of-communication-sciences-fikom-universitas-esa-unggul-and-professor-at-alfa-university-college-malaysia",
+  "lecturer-in-management-2",
+  "mapping-the-future-how-a-new-global-alliance-is-redefining-architecture-and-engineering-education",
+  "master-of-business-administration-mba-open-distance-learning-odl",
+  "meeting-with-datuk-seri-dr-noraini-ahmad-minister-of-higher-education",
+  "mou-signing-auc-and-udinus",
+  "november-student-intake-session-at-perak",
+  "on-campus-jobs-to-support-students-from-low-income-backgrounds-while-on-campus",
+  "operations-vacancies",
+  "partnering-for-change-alfa-university-colleges-collaboration-with-ngos-to-advance-the-sdgs",
+  "powering-a-sustainable-future-alfa-university-colleges-progress-on-sdg-7-affordable-and-clean-energy",
+  "preserving-nature-for-future-generations-alfa-university-colleges-progress-on-sdg-15-life-on-land",
+  "promoting-equality-and-respect-alfa-university-colleges-policy-of-non-discrimination-against-women",
+  "promoting-health-and-well-being-for-all-alfa-university-colleges-progress-on-sdg-3-good-health-and-well-being",
+  "promoting-inclusion-and-equal-opportunity-alfa-university-colleges-progress-on-sdg-10-reduced-inequalities",
+  "promoting-lifelong-learning-public-lectures-and-community-educational-events-at-alfa-university-college",
+  "promoting-sustainability-through-action-alfa-university-colleges-progress-on-sdg-12-responsible-consumption-and-production",
+  "protecting-integrity-and-fairness-alfa-university-colleges-policy-on-safeguarding-individuals-who-report-discrimination",
+  "protecting-our-blue-planet-alfa-university-colleges-progress-on-sdg-14-life-below-water",
+  "real-learning-happens-outside-the-lecture-hall-how-a-day-at-paws-changed-everything",
+  "seni-kulinari-2",
+  "shaping-a-sustainable-future-alfa-university-colleges-role-in-sdg-policy-development",
+  "shaping-tomorrows-industry-pioneers-marketing-students-dive-into-ai-leadership-at-utm",
+  "sijil-kemahiran-malaysia-skm-tahap-2",
+  "step-by-step-guide-how-international-students-can-apply-to-alfa-university-college-in-malaysia",
+  "stop-choosing-between-art-and-a-paycheck-why-creative-multimedia-is-your-future",
+  "strengthening-sustainability-knowledge-awareness-and-practical-competencies-through-student-assessment-academic-evaluation-and-evidence-based-educational-improvement",
+  "strengthening-technological-education-applied-research-digital-innovation-and-industry-collaboration",
+  "strengthening-ties-with-uzbekistan-embassy-delegation-visits-alfa-university-college",
+  "support-schemes-for-students-from-low-and-lower-middle-income-countries-studying-at-alfa-university-college",
+  "supporting-shared-parenthood-alfa-university-colleges-paternity-policy-promoting-womens-participation",
+  "supporting-student-mothers-accessible-childcare-facilities-at-alfa-university-college-malaysia",
+  "supporting-student-success-graduation-and-completion-targets-at-alfa-university-college",
+  "supporting-sustainable-business-startups-through-financial-assistance-at-alfa-university-college",
+  "supporting-womens-participation-through-maternity-friendly-policies-at-alfa-university-college-malaysia",
+  "taking-action-for-a-sustainable-planet-alfa-university-colleges-progress-on-sdg-13-climate-action",
+  "the-complete-university-application-guide-in-malaysia-from-spm-to-postgraduate-studies",
+  "visit-of-the-chairman-university-of-dhalanj-council",
+  "visit-of-the-chairman-university-of-dhalanj-council-2",
+  "welcoming-academic-excellence-ybhg-professor-dr-adenan-ayob-joins-alfa-university-college",
+  "where-can-a-master-in-oil-and-gas-take-your-career",
+  "why-malaysia-is-one-of-the-best-study-destinations-for-international-students",
+  "workshop-on-smart-pls",
+  "阿尔法大学学院-alfa-at-baidu-news"
+ ]
+}

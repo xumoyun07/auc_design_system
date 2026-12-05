@@ -1,0 +1,156 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "PII-isolated private profile and language/PDPA consent preferences owned strictly by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "preferredName": { "type": "string", "maxLength": 120 },
+        "language": { "type": "string", "enum": ["en", "ms"] },
+        "marketingConsent": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "language", "marketingConsent", "updatedAt"]
+    },
+    "Shortlist": {
+      "title": "Shortlist",
+      "description": "Saved programme slugs for side-by-side comparison per authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "programmeSlugs": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "programmeSlugs", "updatedAt"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Prospective student application (Journey F1) with forward-only status and optional immutable agent referral code (zero commission data).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceNo": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "programmeSlug": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "programmeTitle": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "intake": { "type": "string", "enum": ["January 2027", "May 2027", "September 2027"] },
+        "studyMode": { "type": "string", "enum": ["On Campus", "Open & Distance Learning (ODL)", "Work-Based Learning"] },
+        "applicantType": { "type": "string", "enum": ["Malaysian", "International"] },
+        "passportName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "preferredName": { "type": "string", "maxLength": 140 },
+        "nationality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "englishTest": { "type": "string", "maxLength": 80 },
+        "qualificationSummary": { "type": "string", "maxLength": 400 },
+        "referringAgentCode": { "type": "string", "maxLength": 40 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "submitted",
+            "under_review",
+            "documents_requested",
+            "offer_issued",
+            "offer_accepted",
+            "deposit_paid",
+            "visa_in_progress",
+            "enrolled",
+            "withdrawn",
+            "rejected"
+          ]
+        },
+        "depositPaidViaBillplz": { "type": "boolean" },
+        "emgsStage": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "referenceNo",
+        "programmeSlug",
+        "programmeTitle",
+        "intake",
+        "studyMode",
+        "applicantType",
+        "passportName",
+        "nationality",
+        "status",
+        "depositPaidViaBillplz",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentRequest": {
+      "title": "StudentRequest",
+      "description": "Student lifecycle request for letters, transcripts, deferment, APEL, or appeals.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentNo": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^AUC-[0-9]{4}-[0-9]{5}$" },
+        "category": { "type": "string", "enum": ["Enrolment Letter", "Official Transcript", "Visa Support Letter", "Deferment", "APEL Claim", "Result Appeal"] },
+        "notes": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["Submitted", "In Progress", "Completed", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "studentNo", "category", "status", "createdAt", "updatedAt"]
+    },
+    "AttendanceSession": {
+      "title": "AttendanceSession",
+      "description": "Class attendance session captured by a lecturer (supports offline queue sync).",
+      "type": "object",
+      "properties": {
+        "lecturerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "moduleCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "sessionDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "presentCount": { "type": "integer" },
+        "totalCount": { "type": "integer" },
+        "syncedFromOffline": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lecturerId", "moduleCode", "sessionDate", "presentCount", "totalCount", "syncedFromOffline", "createdAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Public enquiry or agent application lead submitted with explicit PDPA consent.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["Prospective Student", "Parent", "Agent Application", "Media & Research"] },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "programmeInterest": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "pdpaConsent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "kind", "fullName", "country", "message", "pdpaConsent", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "PII-isolated private profile and language/PDPA preferences accessible only to the owner or admin."
+    },
+    "/shortlists/{userId}": {
+      "schema": { "$ref": "#/entities/Shortlist" },
+      "description": "User's saved programme shortlist for side-by-side comparison."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "Applicant and agent-referred student applications with immutable referral attribution and forward-only statuses."
+    },
+    "/studentRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/StudentRequest" },
+      "description": "Student service requests tracked across Student and Registrar roles."
+    },
+    "/attendanceSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/AttendanceSession" },
+      "description": "Lecturer attendance capture records including offline-synced classroom sessions."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Public admissions enquiries and agent recruitment applications."
+    }
+  }
+}

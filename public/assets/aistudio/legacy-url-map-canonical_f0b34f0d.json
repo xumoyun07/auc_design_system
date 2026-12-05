@@ -1,0 +1,1495 @@
+{
+ "generatedFrom": "audit of the alfa.edu.my clone",
+ "counts": {
+  "total": 212,
+  "keep_200": 194,
+  "merge_301": 13,
+  "retire_410": 5
+ },
+ "entries": [
+  {
+   "legacyPath": "/404-page/",
+   "type": "utility",
+   "action": "410",
+   "canonicalPath": "/",
+   "note": "No public value"
+  },
+  {
+   "legacyPath": "/5-cara-cari-duit-semasa-belajar-di-universiti/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/5-cara-cari-duit-semasa-belajar-di-universiti/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/a-new-chapter-begins-alfa-university-college-and-universitas-muslim-indonesia-forge-a-global-partnership/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/a-new-chapter-begins-alfa-university-college-and-universitas-muslim-indonesia-forge-a-global-partnership/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/a-warm-welcome-to-our-new-students-from-central-asia-for-the-2026-orientation/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/a-warm-welcome-to-our-new-students-from-central-asia-for-the-2026-orientation/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/about-alfa/",
+   "type": "about",
+   "action": "200",
+   "canonicalPath": "/about/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/accounting-finance-at-alfa-university-college-more-than-just-numbers/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/accounting-finance-at-alfa-university-college-more-than-just-numbers/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/advancing-food-security-and-nutrition-alfa-university-colleges-progress-on-sdg-2-zero-hunger/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/advancing-food-security-and-nutrition-alfa-university-colleges-progress-on-sdg-2-zero-hunger/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/advancing-gender-equality-in-education-tracking-and-supporting-womens-graduation-success-at-alfa-university-college-malaysia/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/advancing-gender-equality-in-education-tracking-and-supporting-womens-graduation-success-at-alfa-university-college-malaysia/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/advancing-global-sdg-solutions-alfa-university-colleges-international-collaboration-on-best-practices/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/advancing-global-sdg-solutions-alfa-university-colleges-international-collaboration-on-best-practices/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/advancing-inclusion-through-accessible-education-financial-support-equal-opportunity-and-community-empowerment/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/advancing-inclusion-through-accessible-education-financial-support-equal-opportunity-and-community-empowerment/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/advancing-knowledge-through-research-innovation/",
+   "type": "research",
+   "action": "200",
+   "canonicalPath": "/research/",
+   "note": "RMC content moved under Research"
+  },
+  {
+   "legacyPath": "/alfa-university-college-celebrates-the-conferment-of-professor-of-practice-to-professor-senator-dato-dr-azhar-bin-ahmad/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/alfa-university-college-celebrates-the-conferment-of-professor-of-practice-to-professor-senator-dato-dr-azhar-bin-ahmad/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/alfa-university-college-joins-amanahraya-reit-as-long-term-tenant/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/alfa-university-college-joins-amanahraya-reit-as-long-term-tenant/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/alfa-university-college-participates-in-the-3rd-international-summit-of-religious-leaders-2026/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/alfa-university-college-participates-in-the-3rd-international-summit-of-religious-leaders-2026/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/alfa-university-college-registration-from-ministry-of-higher-education-kpt/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/alfa-university-college-registration-from-ministry-of-higher-education-kpt/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/alfa-university-college-strengthens-global-ties-with-tishk-international-university/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/alfa-university-college-strengthens-global-ties-with-tishk-international-university/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/alfa-university-colleges-commitment-to-policy-work-on-poverty-alleviation/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/alfa-university-colleges-commitment-to-policy-work-on-poverty-alleviation/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/apply/",
+   "type": "admissions",
+   "action": "301",
+   "canonicalPath": "/apply/",
+   "note": "Duplicate of Apply Now; one canonical target"
+  },
+  {
+   "legacyPath": "/apply-now/",
+   "type": "admissions",
+   "action": "200",
+   "canonicalPath": "/apply/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/articles-and-journals/",
+   "type": "research",
+   "action": "200",
+   "canonicalPath": "/research/publications/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/auc-takes-center-stage-at-xiamen-university-sepang/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/auc-takes-center-stage-at-xiamen-university-sepang/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/bachelor-in-artificial-intelligience/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/bachelor-in-artificial-intelligience/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/bachelor-of-accounting-and-finance/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/bachelor-of-accounting-and-finance/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/bachelor-of-arts-honours-in-business-administration-bba/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/bachelor-of-arts-honours-in-business-administration-bba/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/bachelor-of-arts-honours-in-business-administration-bba-odl/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/bachelor-of-arts-honours-in-business-administration-bba-odl/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/bachelor-of-arts-honours-in-creative-multimedia/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/bachelor-of-arts-honours-in-creative-multimedia/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/bachelor-of-arts-honours-in-graphic-design/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/bachelor-of-arts-honours-in-graphic-design/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/bachelor-of-computer-science-cyber-security-and-networks/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/bachelor-of-computer-science-cyber-security-and-networks/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/bachelor-of-e-business-honours/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/bachelor-of-e-business-honours/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/bachelor-of-early-childhood-education-honours/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/bachelor-of-early-childhood-education-honours/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/bachelor-of-human-resource-management-honours/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/bachelor-of-human-resource-management-honours/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/bachelor-of-information-technology-honours/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/bachelor-of-information-technology-honours/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/bachelor-of-law-enforcement/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/bachelor-of-law-enforcement/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/bachelor-of-science-honours-in-architecture/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/bachelor-of-science-honours-in-architecture/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/bachelor-of-science-honours-in-hospitality-management/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/bachelor-of-science-honours-in-hospitality-management/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/bringing-education-beyond-the-campus-alfa-university-colleges-community-outreach-initiatives/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/bringing-education-beyond-the-campus-alfa-university-colleges-community-outreach-initiatives/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/building-a-fair-and-peaceful-society-alfa-university-colleges-progress-on-sdg-16-peace-justice-and-strong-institutions/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/building-a-fair-and-peaceful-society-alfa-university-colleges-progress-on-sdg-16-peace-justice-and-strong-institutions/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/building-resilient-and-sustainable-communities-alfa-university-colleges-progress-on-sdg-11-sustainable-cities-and-communities/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/building-resilient-and-sustainable-communities-alfa-university-colleges-progress-on-sdg-11-sustainable-cities-and-communities/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/can-you-build-a-successful-creative-career-alfa-university-college-offers-up-to-100-scholarships-for-central-asian-students/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/can-you-build-a-successful-creative-career-alfa-university-college-offers-up-to-100-scholarships-for-central-asian-students/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/can-you-really-build-a-career-out-of-good-taste-study-interior-design-at-alfa-university-college/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/can-you-really-build-a-career-out-of-good-taste-study-interior-design-at-alfa-university-college/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/career/",
+   "type": "about",
+   "action": "200",
+   "canonicalPath": "/about/careers/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/caring-for-our-community-childcare-facilities-for-staff-and-faculty-at-alfa-university-college-malaysia/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/caring-for-our-community-childcare-facilities-for-staff-and-faculty-at-alfa-university-college-malaysia/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/caring-for-our-community-childcare-facilities-for-staff-and-faculty-at-alfa-university-college-malaysia-2/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/caring-for-our-community-childcare-facilities-for-staff-and-faculty-at-alfa-university-college-malaysia-2/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/championing-equality-and-empowerment-alfa-university-colleges-progress-on-sdg-5-gender-equality/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/championing-equality-and-empowerment-alfa-university-colleges-progress-on-sdg-5-gender-equality/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/championing-gender-equality-alfa-university-colleges-policy-on-womens-applications-acceptance-and-participation/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/championing-gender-equality-alfa-university-colleges-policy-on-womens-applications-acceptance-and-participation/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/collaborating-for-a-sustainable-future-alfa-university-colleges-progress-on-sdg-17-partnerships-for-the-goals/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/collaborating-for-a-sustainable-future-alfa-university-colleges-progress-on-sdg-17-partnerships-for-the-goals/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/commitment-to-inclusive-lifelong-learning-for-all/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/commitment-to-inclusive-lifelong-learning-for-all/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/comprehensive-student-support-at-alfa-university-college-empowering-students-from-the-poorest-families/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/comprehensive-student-support-at-alfa-university-college-empowering-students-from-the-poorest-families/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/conferences/",
+   "type": "research",
+   "action": "200",
+   "canonicalPath": "/research/conferences/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/congratulations-mr-shahril-arsat-for-appointment-as-industrial-advisor-for-auc-school-of-sport-sciences/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/congratulations-mr-shahril-arsat-for-appointment-as-industrial-advisor-for-auc-school-of-sport-sciences/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/contact-us/",
+   "type": "contact",
+   "action": "200",
+   "canonicalPath": "/contact/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/course/",
+   "type": "programme-index",
+   "action": "301",
+   "canonicalPath": "/programmes/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/diploma-in-accountancy/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-accountancy/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-architecture/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-architecture/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-business-administration/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-business-administration/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-culinary-arts/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-culinary-arts/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-e-business/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-e-business/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-early-childhood-education/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-early-childhood-education/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-early-childhood-education-odl/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-early-childhood-education-odl/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-event-management/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-event-management/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-graphic-design/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-graphic-design/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-healthcare-management/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-healthcare-management/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-hotel-management-work-based-learning/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-hotel-management-work-based-learning/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-information-technology/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-information-technology/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-interior-architecture/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-interior-architecture/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-law-enforcement-management/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-law-enforcement-management/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-multimedia-design/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-multimedia-design/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-pharmacy/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-pharmacy/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-retail-management-work-based-learning/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-retail-management-work-based-learning/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-teaching-of-english-as-a-second-language-tesl/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-teaching-of-english-as-a-second-language-tesl/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-in-tourism-management/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-in-tourism-management/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/diploma-kemahiran-malaysia-dkm-tahap-4/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/diploma-kemahiran-malaysia-dkm-tahap-4/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/diploma-pelancongan-haji-dan-umrah-work-based-learning/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/diploma-pelancongan-haji-dan-umrah-work-based-learning/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/doctor-of-philosophy-in-performing-arts/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/doctor-of-philosophy-in-performing-arts/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/doctor-of-philosophy-phd-in-education/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/doctor-of-philosophy-phd-in-education/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/doctor-of-philosophy-phd-in-information-technology/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/doctor-of-philosophy-phd-in-information-technology/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/doctor-of-philosophy-phd-in-management/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/doctor-of-philosophy-phd-in-management/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/doctor-of-philosophy-phd-in-social-sciences/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/doctor-of-philosophy-phd-in-social-sciences/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/doctor-phd-in-business-administration/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/doctor-phd-in-business-administration/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/driving-collaboration-for-a-better-world-alfa-university-colleges-role-in-cross-sectoral-sdg-dialogue/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/driving-collaboration-for-a-better-world-alfa-university-colleges-role-in-cross-sectoral-sdg-dialogue/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/educating-for-a-sustainable-future-alfa-university-colleges-commitment-to-sdg-focused-learning/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/educating-for-a-sustainable-future-alfa-university-colleges-commitment-to-sdg-focused-learning/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/educational-career-talk-forensic-investigation-and-crime-scene-by-asp-muzlifah-sahril-law-enforcement/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/educational-career-talk-forensic-investigation-and-crime-scene-by-asp-muzlifah-sahril-law-enforcement/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/embracing-ai-as-a-tool-that-empowers-students-insights-from-the-china-international-big-data-industry-expo-2026/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/embracing-ai-as-a-tool-that-empowers-students-insights-from-the-china-international-big-data-industry-expo-2026/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/empowering-communities-through-skills-vocational-and-executive-education-programmes-at-alfa-university-college/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/empowering-communities-through-skills-vocational-and-executive-education-programmes-at-alfa-university-college/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/empowering-communities-through-sustainable-business-development-at-alfa-university-college/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/empowering-communities-through-sustainable-business-development-at-alfa-university-college/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/empowering-growth-and-opportunity-alfa-university-colleges-progress-on-sdg-8-decent-work-and-economic-growth/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/empowering-growth-and-opportunity-alfa-university-colleges-progress-on-sdg-8-decent-work-and-economic-growth/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/empowering-minds-through-learning-alfa-university-colleges-progress-on-sdg-4-quality-education/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/empowering-minds-through-learning-alfa-university-colleges-progress-on-sdg-4-quality-education/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/empowering-women-through-education-tracking-and-advancing-womens-application-and-acceptance-rates-at-alfa-university-college-malaysia/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/empowering-women-through-education-tracking-and-advancing-womens-application-and-acceptance-rates-at-alfa-university-college-malaysia/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/empowering-women-through-mentorship-alfa-university-colleges-womens-mentoring-scheme/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/empowering-women-through-mentorship-alfa-university-colleges-womens-mentoring-scheme/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/empowering-women-through-opportunity-access-schemes-and-support-at-alfa-university-college-malaysia/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/empowering-women-through-opportunity-access-schemes-and-support-at-alfa-university-college-malaysia/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/en/",
+   "type": "utility",
+   "action": "410",
+   "canonicalPath": "/",
+   "note": "Language duplicate"
+  },
+  {
+   "legacyPath": "/encouraging-women-in-underrepresented-fields-building-an-inclusive-future-at-alfa-university-college-malaysia/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/encouraging-women-in-underrepresented-fields-building-an-inclusive-future-at-alfa-university-college-malaysia/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/ensuring-clean-water-and-sustainable-sanitation-alfa-university-colleges-progress-on-sdg-6-clean-water-and-sanitation/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/ensuring-clean-water-and-sustainable-sanitation-alfa-university-colleges-progress-on-sdg-6-clean-water-and-sanitation/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/expanding-access-to-basic-services-through-training-and-programmes-at-alfa-university-college/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/expanding-access-to-basic-services-through-training-and-programmes-at-alfa-university-college/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/expanding-access-to-knowledge-alfa-university-colleges-commitment-to-educational-resources-for-the-wider-community/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/expanding-access-to-knowledge-alfa-university-colleges-commitment-to-educational-resources-for-the-wider-community/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/expanding-educational-opportunities-empowering-disadvantaged-communities-and-creating-pathways-to-sustainable-livelihoods/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/expanding-educational-opportunities-empowering-disadvantaged-communities-and-creating-pathways-to-sustainable-livelihoods/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/extending-learning-beyond-campus-alfa-university-colleges-sdg-educational-outreach-to-the-wider-community/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/extending-learning-beyond-campus-alfa-university-colleges-sdg-educational-outreach-to-the-wider-community/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/external-research-grants/",
+   "type": "research",
+   "action": "200",
+   "canonicalPath": "/research/grants/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/feed/",
+   "type": "utility",
+   "action": "410",
+   "canonicalPath": "/",
+   "note": "RSS artefact"
+  },
+  {
+   "legacyPath": "/financial-assistance/",
+   "type": "fees",
+   "action": "200",
+   "canonicalPath": "/fees/scholarships/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/forms/",
+   "type": "utility",
+   "action": "301",
+   "canonicalPath": "/about/policies/forms/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/forms-templates/",
+   "type": "utility",
+   "action": "301",
+   "canonicalPath": "/about/policies/forms/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/fostering-inclusion-and-respect-alfa-university-colleges-policy-of-non-discrimination-for-transgender-people/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/fostering-inclusion-and-respect-alfa-university-colleges-policy-of-non-discrimination-for-transgender-people/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/foundation-in-arts-and-design/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/foundation-in-arts-and-design/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/foundation-in-business/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/foundation-in-business/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/foundation-in-information-and-technology/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/foundation-in-information-and-technology/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/from-engineer-to-energy-leader-is-a-master-in-oil-and-gas-your-next-move/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/from-engineer-to-energy-leader-is-a-master-in-oil-and-gas-your-next-move/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/global-partnerships-for-sustainable-progress-alfa-university-colleges-role-in-sdg-data-collaboration/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/global-partnerships-for-sustainable-progress-alfa-university-colleges-role-in-sdg-data-collaboration/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/goal-1-no-poverty/",
+   "type": "sdg",
+   "action": "301",
+   "canonicalPath": "/about/sustainability/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/goal-17-partnerships-for-the-goals/",
+   "type": "sdg",
+   "action": "301",
+   "canonicalPath": "/about/sustainability/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/goal-4-quality-education/",
+   "type": "sdg",
+   "action": "301",
+   "canonicalPath": "/about/sustainability/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/goal-5-gender-equality/",
+   "type": "sdg",
+   "action": "301",
+   "canonicalPath": "/about/sustainability/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/hari-pelajar-bersama-sama-alfa-2021/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/hari-pelajar-bersama-sama-alfa-2021/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/initiatives-to-support-and-admit-students-from-low-income-backgrounds/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/initiatives-to-support-and-admit-students-from-low-income-backgrounds/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/integrating-sdg-education-into-every-academic-discipline-through-inclusive-curricula-experiential-learning-research-innovation-and-community-engagement/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/integrating-sdg-education-into-every-academic-discipline-through-inclusive-curricula-experiential-learning-research-innovation-and-community-engagement/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/international-civilizational-communication-centre-iccc-organizes-academic-seminar-on-world-arabic-language-day/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/international-civilizational-communication-centre-iccc-organizes-academic-seminar-on-world-arabic-language-day/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/international-students/",
+   "type": "admissions",
+   "action": "200",
+   "canonicalPath": "/admissions/international/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/istiadat-konvokesyen-khas-2022/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/istiadat-konvokesyen-khas-2022/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/jawatan-kosong-pemasangan-penyelenggaraan/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/jawatan-kosong-pemasangan-penyelenggaraan/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/jawatan-kosong-pengasuhan-dan-pendidikan-awal-kanak-kanak/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/jawatan-kosong-pengasuhan-dan-pendidikan-awal-kanak-kanak/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/jelajah-pendidikan-zon-utara/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/jelajah-pendidikan-zon-utara/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/joint-academic-conference-between-alfa-university-and-al-dalnaj-university/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/joint-academic-conference-between-alfa-university-and-al-dalnaj-university/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/junior-accounts-executive/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/junior-accounts-executive/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/leadership-governance/",
+   "type": "about",
+   "action": "200",
+   "canonicalPath": "/about/leadership/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/learning-for-a-sustainable-world-alfa-university-colleges-dedicated-courses-on-sustainability-and-the-sdgs/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/learning-for-a-sustainable-world-alfa-university-colleges-dedicated-courses-on-sustainability-and-the-sdgs/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/lecturer-at-the-faculty-of-communication-sciences-fikom-universitas-esa-unggul-and-professor-at-alfa-university-college-malaysia/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/lecturer-at-the-faculty-of-communication-sciences-fikom-universitas-esa-unggul-and-professor-at-alfa-university-college-malaysia/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/lecturer-in-management-2/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/lecturer-in-management-2/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/life-at-alfa/",
+   "type": "campus-life",
+   "action": "200",
+   "canonicalPath": "/campus-life/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/lifelong-learning-access-policy/",
+   "type": "about",
+   "action": "200",
+   "canonicalPath": "/about/policies/lifelong-learning/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/malaysian-students/",
+   "type": "admissions",
+   "action": "200",
+   "canonicalPath": "/admissions/local/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/mapping-the-future-how-a-new-global-alliance-is-redefining-architecture-and-engineering-education/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/mapping-the-future-how-a-new-global-alliance-is-redefining-architecture-and-engineering-education/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/master-in-information-technology-mit/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/master-in-information-technology-mit/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/master-in-supply-chain-management/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/master-in-supply-chain-management/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/master-of-arts-and-design-by-research/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/master-of-arts-and-design-by-research/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/master-of-business-administration-in-oil-and-gas-management/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/master-of-business-administration-in-oil-and-gas-management/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/master-of-business-administration-international-business/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/master-of-business-administration-international-business/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/master-of-business-administration-mba/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/master-of-business-administration-mba/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/master-of-business-administration-mba-open-distance-learning-odl/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/master-of-business-administration-mba-open-distance-learning-odl/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/master-of-early-childhood-education-by-research/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/master-of-early-childhood-education-by-research/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/master-of-education-in-tesl-by-research/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/master-of-education-in-tesl-by-research/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/master-of-music-by-research/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/master-of-music-by-research/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/master-of-philosophy-in-engineering-by-research/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/master-of-philosophy-in-engineering-by-research/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/master-of-project-management/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/master-of-project-management/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/master-of-project-management-part-time/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/master-of-project-management-part-time/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/master-of-science-in-management-by-research/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/master-of-science-in-management-by-research/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/meeting-with-datuk-seri-dr-noraini-ahmad-minister-of-higher-education/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/meeting-with-datuk-seri-dr-noraini-ahmad-minister-of-higher-education/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/mou-signing-auc-and-udinus/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/mou-signing-auc-and-udinus/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/news/",
+   "type": "news-index",
+   "action": "200",
+   "canonicalPath": "/news/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/november-student-intake-session-at-perak/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/november-student-intake-session-at-perak/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/on-campus-jobs-to-support-students-from-low-income-backgrounds-while-on-campus/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/on-campus-jobs-to-support-students-from-low-income-backgrounds-while-on-campus/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/operations-vacancies/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/operations-vacancies/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/organizational-chart/",
+   "type": "about",
+   "action": "200",
+   "canonicalPath": "/about/organisation/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/partnering-for-change-alfa-university-colleges-collaboration-with-ngos-to-advance-the-sdgs/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/partnering-for-change-alfa-university-colleges-collaboration-with-ngos-to-advance-the-sdgs/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/payment-methods/",
+   "type": "fees",
+   "action": "301",
+   "canonicalPath": "/fees/payment/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/pembuatan-pastri-roti/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/pembuatan-pastri-roti/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/pembuatan-roti/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/pembuatan-roti/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/pilc-language-center/",
+   "type": "academic",
+   "action": "200",
+   "canonicalPath": "/study/language-centre/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/policies/",
+   "type": "about",
+   "action": "200",
+   "canonicalPath": "/about/policies/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/powering-a-sustainable-future-alfa-university-colleges-progress-on-sdg-7-affordable-and-clean-energy/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/powering-a-sustainable-future-alfa-university-colleges-progress-on-sdg-7-affordable-and-clean-energy/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/preserving-nature-for-future-generations-alfa-university-colleges-progress-on-sdg-15-life-on-land/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/preserving-nature-for-future-generations-alfa-university-colleges-progress-on-sdg-15-life-on-land/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/programmes/",
+   "type": "programme-index",
+   "action": "200",
+   "canonicalPath": "/programmes/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/promoting-equality-and-respect-alfa-university-colleges-policy-of-non-discrimination-against-women/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/promoting-equality-and-respect-alfa-university-colleges-policy-of-non-discrimination-against-women/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/promoting-health-and-well-being-for-all-alfa-university-colleges-progress-on-sdg-3-good-health-and-well-being/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/promoting-health-and-well-being-for-all-alfa-university-colleges-progress-on-sdg-3-good-health-and-well-being/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/promoting-inclusion-and-equal-opportunity-alfa-university-colleges-progress-on-sdg-10-reduced-inequalities/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/promoting-inclusion-and-equal-opportunity-alfa-university-colleges-progress-on-sdg-10-reduced-inequalities/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/promoting-lifelong-learning-public-lectures-and-community-educational-events-at-alfa-university-college/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/promoting-lifelong-learning-public-lectures-and-community-educational-events-at-alfa-university-college/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/promoting-sustainability-through-action-alfa-university-colleges-progress-on-sdg-12-responsible-consumption-and-production/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/promoting-sustainability-through-action-alfa-university-colleges-progress-on-sdg-12-responsible-consumption-and-production/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/protecting-integrity-and-fairness-alfa-university-colleges-policy-on-safeguarding-individuals-who-report-discrimination/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/protecting-integrity-and-fairness-alfa-university-colleges-policy-on-safeguarding-individuals-who-report-discrimination/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/protecting-our-blue-planet-alfa-university-colleges-progress-on-sdg-14-life-below-water/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/protecting-our-blue-planet-alfa-university-colleges-progress-on-sdg-14-life-below-water/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/real-learning-happens-outside-the-lecture-hall-how-a-day-at-paws-changed-everything/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/real-learning-happens-outside-the-lecture-hall-how-a-day-at-paws-changed-everything/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/sample-page/",
+   "type": "utility",
+   "action": "410",
+   "canonicalPath": "/",
+   "note": "WordPress demo page"
+  },
+  {
+   "legacyPath": "/school-of-built-environment/",
+   "type": "school",
+   "action": "200",
+   "canonicalPath": "/schools/built-environment/",
+   "note": "Rebuilt school page"
+  },
+  {
+   "legacyPath": "/school-of-business-management-technology-accounting/",
+   "type": "school",
+   "action": "200",
+   "canonicalPath": "/schools/business-management-technology-accounting/",
+   "note": "Rebuilt school page"
+  },
+  {
+   "legacyPath": "/school-of-education-language-general-studies/",
+   "type": "school",
+   "action": "200",
+   "canonicalPath": "/schools/education-language-general-studies/",
+   "note": "Rebuilt school page"
+  },
+  {
+   "legacyPath": "/school-of-engineering/",
+   "type": "school",
+   "action": "200",
+   "canonicalPath": "/schools/engineering/",
+   "note": "Rebuilt school page"
+  },
+  {
+   "legacyPath": "/school-of-healthcare/",
+   "type": "school",
+   "action": "200",
+   "canonicalPath": "/schools/healthcare/",
+   "note": "Rebuilt school page"
+  },
+  {
+   "legacyPath": "/school-of-hospitality-tourism-management/",
+   "type": "school",
+   "action": "200",
+   "canonicalPath": "/schools/hospitality-tourism-management/",
+   "note": "Rebuilt school page"
+  },
+  {
+   "legacyPath": "/school-of-information-technology/",
+   "type": "school",
+   "action": "200",
+   "canonicalPath": "/schools/information-technology/",
+   "note": "Rebuilt school page"
+  },
+  {
+   "legacyPath": "/school-of-visual-communication/",
+   "type": "school",
+   "action": "200",
+   "canonicalPath": "/schools/visual-communication/",
+   "note": "Rebuilt school page"
+  },
+  {
+   "legacyPath": "/seminars-webinars/",
+   "type": "research",
+   "action": "301",
+   "canonicalPath": "/research/events/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/seni-kulinari/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/seni-kulinari/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/seni-kulinari-2/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/seni-kulinari-2/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/shaping-a-sustainable-future-alfa-university-colleges-role-in-sdg-policy-development/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/shaping-a-sustainable-future-alfa-university-colleges-role-in-sdg-policy-development/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/shaping-tomorrows-industry-pioneers-marketing-students-dive-into-ai-leadership-at-utm/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/shaping-tomorrows-industry-pioneers-marketing-students-dive-into-ai-leadership-at-utm/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/sijil-kemahiran-malaysia-skm-tahap-2/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/sijil-kemahiran-malaysia-skm-tahap-2/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/single-post/",
+   "type": "utility",
+   "action": "410",
+   "canonicalPath": "/",
+   "note": "Template artefact"
+  },
+  {
+   "legacyPath": "/sistem-pengurusan-maklumat/",
+   "type": "programme-detail",
+   "action": "200",
+   "canonicalPath": "/programmes/sistem-pengurusan-maklumat/",
+   "note": "Rebuilt from programme data"
+  },
+  {
+   "legacyPath": "/step-by-step-guide-how-international-students-can-apply-to-alfa-university-college-in-malaysia/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/step-by-step-guide-how-international-students-can-apply-to-alfa-university-college-in-malaysia/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/stop-choosing-between-art-and-a-paycheck-why-creative-multimedia-is-your-future/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/stop-choosing-between-art-and-a-paycheck-why-creative-multimedia-is-your-future/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/strengthening-sustainability-knowledge-awareness-and-practical-competencies-through-student-assessment-academic-evaluation-and-evidence-based-educational-improvement/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/strengthening-sustainability-knowledge-awareness-and-practical-competencies-through-student-assessment-academic-evaluation-and-evidence-based-educational-improvement/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/strengthening-technological-education-applied-research-digital-innovation-and-industry-collaboration/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/strengthening-technological-education-applied-research-digital-innovation-and-industry-collaboration/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/strengthening-ties-with-uzbekistan-embassy-delegation-visits-alfa-university-college/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/strengthening-ties-with-uzbekistan-embassy-delegation-visits-alfa-university-college/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/supervisors/",
+   "type": "research",
+   "action": "200",
+   "canonicalPath": "/research/supervisors/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/support-schemes-for-students-from-low-and-lower-middle-income-countries-studying-at-alfa-university-college/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/support-schemes-for-students-from-low-and-lower-middle-income-countries-studying-at-alfa-university-college/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/supporting-shared-parenthood-alfa-university-colleges-paternity-policy-promoting-womens-participation/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/supporting-shared-parenthood-alfa-university-colleges-paternity-policy-promoting-womens-participation/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/supporting-student-mothers-accessible-childcare-facilities-at-alfa-university-college-malaysia/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/supporting-student-mothers-accessible-childcare-facilities-at-alfa-university-college-malaysia/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/supporting-student-success-graduation-and-completion-targets-at-alfa-university-college/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/supporting-student-success-graduation-and-completion-targets-at-alfa-university-college/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/supporting-sustainable-business-startups-through-financial-assistance-at-alfa-university-college/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/supporting-sustainable-business-startups-through-financial-assistance-at-alfa-university-college/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/supporting-womens-participation-through-maternity-friendly-policies-at-alfa-university-college-malaysia/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/supporting-womens-participation-through-maternity-friendly-policies-at-alfa-university-college-malaysia/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/sustainable-development-goals/",
+   "type": "about",
+   "action": "200",
+   "canonicalPath": "/about/sustainability/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/taking-action-for-a-sustainable-planet-alfa-university-colleges-progress-on-sdg-13-climate-action/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/taking-action-for-a-sustainable-planet-alfa-university-colleges-progress-on-sdg-13-climate-action/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/the-complete-university-application-guide-in-malaysia-from-spm-to-postgraduate-studies/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/the-complete-university-application-guide-in-malaysia-from-spm-to-postgraduate-studies/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/university-partners/",
+   "type": "about",
+   "action": "200",
+   "canonicalPath": "/about/partners/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/visit-of-the-chairman-university-of-dhalanj-council/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/visit-of-the-chairman-university-of-dhalanj-council/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/visit-of-the-chairman-university-of-dhalanj-council-2/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/visit-of-the-chairman-university-of-dhalanj-council-2/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/welcome-message-by-chairman/",
+   "type": "about",
+   "action": "301",
+   "canonicalPath": "/about/leadership/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/welcome-message-by-managing-director/",
+   "type": "about",
+   "action": "301",
+   "canonicalPath": "/about/leadership/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/welcome-message-by-vice-chancellor/",
+   "type": "about",
+   "action": "301",
+   "canonicalPath": "/about/leadership/",
+   "note": ""
+  },
+  {
+   "legacyPath": "/welcoming-academic-excellence-ybhg-professor-dr-adenan-ayob-joins-alfa-university-college/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/welcoming-academic-excellence-ybhg-professor-dr-adenan-ayob-joins-alfa-university-college/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/where-can-a-master-in-oil-and-gas-take-your-career/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/where-can-a-master-in-oil-and-gas-take-your-career/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/why-malaysia-is-one-of-the-best-study-destinations-for-international-students/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/why-malaysia-is-one-of-the-best-study-destinations-for-international-students/",
+   "note": "Migrate into News collection"
+  },
+  {
+   "legacyPath": "/workshop-on-smart-pls/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/workshop-smart-pls/",
+   "note": "Event article"
+  },
+  {
+   "legacyPath": "/阿尔法大学学院-alfa-at-baidu-news/",
+   "type": "news-article",
+   "action": "200",
+   "canonicalPath": "/news/alfa-baidu-news/",
+   "note": "Chinese-language article; decide whether to keep as EN"
+  }
+ ]
+}
