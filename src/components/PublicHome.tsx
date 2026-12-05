@@ -2,10 +2,10 @@ import { ArrowRight, Bookmark, BookmarkCheck, Search } from 'lucide-react';
 import {
   EDITORIAL_PHOTOS,
   INSTITUTION_PROFILE,
-  NEWS_ARTICLES,
   PROGRAMMES,
   SCHOOLS,
-} from '../data/programmes';
+} from '../data/catalog';
+import { HOME_NEWS_PREVIEW, NEWS_TOTAL_COUNT } from '../data/homeNewsPreview';
 import {
   COPY,
   formatCurrencyMYR,
@@ -22,6 +22,8 @@ interface PublicHomeProps {
   onNavigatePage: (page: string, slug?: string) => void;
   onStartApply: (programmeSlug?: string) => void;
   onOpenSearch: () => void;
+  onPrefetchProgrammes?: () => void;
+  onPrefetchPortal?: () => void;
 }
 
 export function PublicHome({
@@ -31,12 +33,14 @@ export function PublicHome({
   onNavigatePage,
   onStartApply,
   onOpenSearch,
+  onPrefetchProgrammes,
+  onPrefetchPortal,
 }: PublicHomeProps) {
   const t = COPY[lang];
   const featuredProgrammes = PROGRAMMES.filter((p) => p.featured).slice(0, 6);
   const featuredSchools = SCHOOLS.filter((s) => s.heroPhoto).slice(0, 4);
-  const leadNews = NEWS_ARTICLES[0];
-  const secondaryNews = NEWS_ARTICLES.slice(1, 4);
+  const leadNews = HOME_NEWS_PREVIEW[0];
+  const secondaryNews = HOME_NEWS_PREVIEW.slice(1, 4);
 
   return (
     <div className="w-full">
@@ -51,7 +55,8 @@ export function PublicHome({
             decoding="sync"
             className="h-full w-full object-cover object-left sm:object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15" />
+          <div className="photo-scrim-veil pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div className="photo-scrim-overlay absolute inset-0" aria-hidden="true" />
           <div className="absolute inset-0 mx-auto flex max-w-[1280px] flex-col justify-end px-4 pb-8 sm:px-6 sm:pb-12 lg:px-8 lg:pb-14">
             <p className="text-xs font-medium tracking-wide text-white/90">
               Lot 13, Persiaran Kewajipan, USJ 1, Subang Jaya · {INSTITUTION_PROFILE.iptsRef} · MQA &amp; ISO Certified
@@ -66,6 +71,8 @@ export function PublicHome({
               <button
                 type="button"
                 onClick={() => onNavigatePage('programmes')}
+                onMouseEnter={onPrefetchProgrammes}
+                onFocus={onPrefetchProgrammes}
                 className="ds-control inline-flex items-center gap-2 bg-[var(--accent-solid)] px-6 py-2.5 text-sm font-medium text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-solid-hover)] whitespace-nowrap shrink-0"
               >
                 <span>{t.exploreProgrammes}</span>
@@ -74,7 +81,9 @@ export function PublicHome({
               <button
                 type="button"
                 onClick={() => onStartApply()}
-                className="ds-control inline-flex items-center gap-2 border border-white/70 bg-black/40 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white hover:text-neutral-950 whitespace-nowrap shrink-0"
+                onMouseEnter={onPrefetchPortal}
+                onFocus={onPrefetchPortal}
+                className="ds-control inline-flex items-center gap-2 border border-white/70 bg-[var(--scrim-photo)] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white hover:text-neutral-950 whitespace-nowrap shrink-0"
               >
                 {t.applyNow}
               </button>
@@ -353,13 +362,14 @@ export function PublicHome({
           </div>
 
           <figure className="lg:col-span-5">
-            <div className="overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-inset)] aspect-[3/4] max-w-md mx-auto lg:max-w-none">
+            <div className="relative overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-inset)] aspect-[3/4] max-w-md mx-auto lg:max-w-none">
               <img
                 src={EDITORIAL_PHOTOS.campusBuilding.src}
                 alt={EDITORIAL_PHOTOS.campusBuilding.alt}
                 loading="lazy"
-                className="h-full w-full object-cover object-top"
+                className="photo-ambient-media h-full w-full object-cover object-top"
               />
+              <div aria-hidden="true" className="photo-scrim-veil pointer-events-none absolute inset-0" />
             </div>
             <figcaption className="mt-2.5 text-xs italic text-[var(--text-secondary)]">
               {EDITORIAL_PHOTOS.campusBuilding.caption}
@@ -407,8 +417,8 @@ export function PublicHome({
           <div>
             <p className="text-xs font-medium text-[var(--accent)]">
               {lang === 'ms'
-                ? `03. Berita & Rekod Institusi (${NEWS_ARTICLES.length} Artikel)`
-                : `03. Institutional News & Archive (${NEWS_ARTICLES.length} Articles)`}
+                ? `03. Berita & Rekod Institusi (${NEWS_TOTAL_COUNT} Artikel)`
+                : `03. Institutional News & Archive (${NEWS_TOTAL_COUNT} Articles)`}
             </p>
             <h2 className="mt-1.5 font-serif text-2xl font-normal text-[var(--text-primary)] sm:text-3xl">
               {lang === 'ms' ? 'Terkini dari kampus USJ 1' : 'Latest from the USJ 1 campus'}
@@ -421,8 +431,8 @@ export function PublicHome({
           >
             <span>
               {lang === 'ms'
-                ? `Arkib penuh (${NEWS_ARTICLES.length})`
-                : `Full archive (${NEWS_ARTICLES.length})`}
+                ? `Arkib penuh (${NEWS_TOTAL_COUNT})`
+                : `Full archive (${NEWS_TOTAL_COUNT})`}
             </span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>

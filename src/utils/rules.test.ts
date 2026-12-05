@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   canTransitionApplicationStatus,
   canAcceptOffer,
@@ -29,9 +31,11 @@ import {
 } from '../data/platformData';
 import { computeDeterministicSemanticMatch, semanticMatchProgrammes } from '../server/gemini';
 import { normalizeRoutePath, resolvePublicRoute } from './routes';
+import { HOME_NEWS_PREVIEW, NEWS_TOTAL_COUNT } from '../data/homeNewsPreview';
 import {
   auditAllContrastPairs,
   getDefaultDensityForContext,
+  getThemeColorForTheme,
   resolveTheme,
 } from './theme';
 
@@ -389,5 +393,66 @@ test('design system theme & density invariants: 50/50 contrast pairs pass WCAG 2
   assert.equal(getDefaultDensityForContext({ shell: 'portal', role: 'hr', screenId: 'H01' }), 'compact');
   assert.equal(getDefaultDensityForContext({ shell: 'portal', role: 'admin', screenId: 'D01' }), 'compact');
 });
+
+test('density token guard: zero hardcoded control/cell sizes outside documented A11Y_TOUCH_FLOOR markers', () => {
+  const rootDir = process.cwd();
+  const componentsDir = path.join(rootDir, 'src', 'components');
+  const files = [
+    path.join(rootDir, 'src', 'App.tsx'),
+    ...fs
+      .readdirSync(componentsDir)
+      .filter((f) => f.endsWith('.tsx'))
+      .map((f) => path.join(componentsDir, f)),
+  ];
+
+  const forbidden = /\b(?:min-h-\[(?:36|38|40|42|44|46|48)px\]|h-\[44px\]|py-\[12px\]|px-\[16px\])\b/;
+  const violations: string[] = [];
+
+  for (const file of files) {
+    const lines = fs.readFileSync(file, 'utf8').split('\n');
+    for (let i = 0; i < lines.length; i += 1) {
+      const line = lines[i];
+      if (!forbidden.test(line)) continue;
+      const prevLine = i > 0 ? lines[i - 1] : '';
+      const hasDocFloor = line.includes('A11Y_TOUCH_FLOOR') || prevLine.includes('A11Y_TOUCH_FLOOR');
+      if (!hasDocFloor) {
+        violations.push(`${path.relative(rootDir, file)}:${i + 1}: ${line.trim()}`);
+      }
+    }
+  }
+
+  assert.deepEqual(
+    violations,
+    [],
+    `Found hardcoded control/cell sizes in token-driven components:\n${violations.join('\n')}`
+  );
+});
+
+test('browser chrome theme-color, design-system route, and split home news preview invariants', () => {
+  assert.equal(getThemeColorForTheme('light'), '#FAF9F7');
+  assert.equal(getThemeColorForTheme('dark'), '#121110');
+
+  const indexHtml = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('<meta name="color-scheme" content="light dark" />'));
+  assert.ok(indexHtml.includes('<meta name="theme-color" content="#FAF9F7" />'));
+  assert.ok(indexHtml.includes('#121110'));
+
+  const dsRes = resolvePublicRoute('/design-system');
+  assert.equal(dsRes.status, 200);
+  if (dsRes.status === 200) assert.equal(dsRes.page, 'design-system');
+
+  const foundRes = resolvePublicRoute('/foundations');
+  assert.equal(foundRes.status, 200);
+  if (foundRes.status === 200) assert.equal(foundRes.page, 'design-system');
+
+  assert.equal(NEWS_TOTAL_COUNT, NEWS_ARTICLES.length);
+  assert.equal(HOME_NEWS_PREVIEW.length, 4);
+  for (let i = 0; i < 4; i += 1) {
+    assert.equal(HOME_NEWS_PREVIEW[i].slug, NEWS_ARTICLES[i].slug);
+    assert.equal(HOME_NEWS_PREVIEW[i].title, NEWS_ARTICLES[i].title);
+    assert.equal(HOME_NEWS_PREVIEW[i].date, NEWS_ARTICLES[i].date);
+  }
+});
+
 
 

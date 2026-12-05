@@ -69,6 +69,7 @@ export function ThemeDensityControls({
                 aria-label={fullLabel}
                 title={`${fullLabel} — ${themeStateText}`}
                 onClick={() => onChangeTheme(value)}
+                /* A11Y_TOUCH_FLOOR: 44x44 minimum touch target preserved across comfortable & compact densities */
                 className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-2.5 text-xs font-medium transition-colors cursor-pointer ${
                   active
                     ? 'bg-[var(--accent-tint)] text-[var(--accent)]'
@@ -109,6 +110,7 @@ export function ThemeDensityControls({
                 aria-label={fullLabel}
                 title={`${fullLabel} — ${densityStateText}`}
                 onClick={() => onChangeDensity(value)}
+                /* A11Y_TOUCH_FLOOR: 44x44 minimum touch target preserved across comfortable & compact densities */
                 className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-2.5 text-xs font-medium transition-colors cursor-pointer ${
                   active
                     ? 'bg-[var(--accent-tint)] text-[var(--accent)]'

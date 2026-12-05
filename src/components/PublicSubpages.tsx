@@ -5,38 +5,25 @@ import {
   BookOpen,
   Building2,
   CheckCircle2,
-  ChevronRight,
   ExternalLink,
   FileText,
-  Globe,
   MapPin,
-  Search,
   ShieldCheck,
 } from 'lucide-react';
 import {
   EDITORIAL_PHOTOS,
   INSTITUTION_PROFILE,
-  LEGACY_URL_MAP,
-  NEWS_ARTICLES,
   PROGRAMMES,
   SCHOOLS,
-} from '../data/programmes';
-import { MOBILE_RATIONALES, REGISTRAR_200_STUDENTS } from '../data/platformData';
+} from '../data/catalog';
+import { MOBILE_RATIONALES } from '../data/mobileRationales';
 import {
   COPY,
   formatCurrencyMYR,
   formatCurrencyUSD,
-  formatMalaysianDate,
   type Language,
 } from '../data/i18n';
-import { persistEnquiry } from '../lib/firebase';
 import { EditorialPhoto } from './EditorialPhoto';
-import {
-  DENSITY_TOKENS,
-  THEME_TOKENS,
-  auditAllContrastPairs,
-  type ResolvedTheme,
-} from '../utils/theme';
 
 interface SubpageNavProps {
   lang: Language;
@@ -105,7 +92,7 @@ export function SchoolsIndexView({
                   <button
                     type="button"
                     onClick={() => onNavigatePage('school', school.slug)}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:text-[var(--accent-hover)]"
+                    className="inline-flex min-h-[var(--control-h)] items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:text-[var(--accent-hover)]"
                   >
                     {lang === 'ms' ? 'Lihat sekolah' : 'View school'}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -134,7 +121,7 @@ export function SchoolDetailView({
       <button
         type="button"
         onClick={() => onNavigatePage('schools')}
-        className="inline-flex min-h-[44px] items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+        className="inline-flex min-h-[var(--control-h)] items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         {lang === 'ms' ? 'Semua 8 Sekolah' : 'All 8 Schools'}
@@ -227,7 +214,7 @@ export function SchoolDetailView({
                 <button
                   type="button"
                   onClick={() => onStartApply(prog.slug)}
-                  className="inline-flex min-h-[44px] items-center border border-[var(--accent)] px-4 text-sm font-medium text-[var(--accent)] hover:bg-[var(--accent-solid)] hover:text-[var(--accent-contrast)]"
+                  className="inline-flex min-h-[var(--control-h)] items-center border border-[var(--accent)] px-4 text-sm font-medium text-[var(--accent)] hover:bg-[var(--accent-solid)] hover:text-[var(--accent-contrast)]"
                 >
                   {lang === 'ms' ? 'Mohon' : 'Apply'}
                 </button>
@@ -342,7 +329,7 @@ export function AdmissionsView({
           <button
             type="button"
             onClick={() => onStartApply()}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] lg:w-auto"
+            className="inline-flex min-h-[var(--control-h)] w-full items-center justify-center gap-2 bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] lg:w-auto"
           >
             {COPY[lang].applyNow}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -350,7 +337,7 @@ export function AdmissionsView({
           <button
             type="button"
             onClick={() => onNavigatePage('programmes')}
-            className="inline-flex min-h-[44px] w-full items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--text-primary)] lg:w-auto"
+            className="inline-flex min-h-[var(--control-h)] w-full items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--text-primary)] lg:w-auto"
           >
             {COPY[lang].exploreProgrammes}
           </button>
@@ -403,7 +390,7 @@ export function AdmissionsView({
                 type="button"
                 disabled={activeIdx === 0}
                 onClick={() => setActiveIdx((i) => Math.max(0, i - 1))}
-                className="inline-flex min-h-[44px] items-center gap-1.5 border border-[var(--border-strong)] px-4 text-sm text-[var(--text-primary)] disabled:opacity-40"
+                className="inline-flex min-h-[var(--control-h)] items-center gap-1.5 border border-[var(--border-strong)] px-4 text-sm text-[var(--text-primary)] disabled:opacity-40"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 {lang === 'ms' ? 'Sebelumnya' : 'Previous'}
@@ -412,7 +399,7 @@ export function AdmissionsView({
                 <button
                   type="button"
                   onClick={() => setActiveIdx((i) => Math.min(steps.length - 1, i + 1))}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 bg-[var(--text-primary)] px-5 text-sm font-medium text-[var(--text-inverse)] hover:opacity-90"
+                  className="inline-flex min-h-[var(--control-h)] items-center gap-1.5 bg-[var(--text-primary)] px-5 text-sm font-medium text-[var(--text-inverse)] hover:opacity-90"
                 >
                   {lang === 'ms' ? 'Langkah seterusnya' : 'Next pathway'}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -421,7 +408,7 @@ export function AdmissionsView({
                 <button
                   type="button"
                   onClick={() => onStartApply()}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+                  className="inline-flex min-h-[var(--control-h)] items-center gap-1.5 bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
                 >
                   {COPY[lang].applyNow}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -493,7 +480,7 @@ export function FeesView({
             key={item.id}
             type="button"
             onClick={() => setTab(item.id as typeof tab)}
-            className={`min-h-[44px] border px-4 text-sm font-medium ${
+            className={`min-h-[var(--control-h)] border px-4 text-sm font-medium ${
               tab === item.id
                 ? 'border-[var(--accent-solid)] bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
                 : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--text-primary)]'
@@ -585,7 +572,7 @@ export function FeesView({
             <button
               type="button"
               onClick={() => onOpenPortal('S08')}
-              className="mt-6 inline-flex min-h-[44px] items-center gap-2 bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+              className="mt-6 inline-flex min-h-[var(--control-h)] items-center gap-2 bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
             >
               Open Student Pay Now (S08)
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -638,247 +625,7 @@ export function FeesView({
   );
 }
 
-/* ==================== 4. NEWS ARCHIVE & ARTICLE READER ==================== */
-export function NewsIndexView({
-  lang,
-  onNavigatePage,
-}: Pick<SubpageNavProps, 'lang' | 'onNavigatePage'>) {
-  const [search, setSearch] = useState('');
-  const [category, setCategory] = useState<string>('All');
-  const [visibleCount, setVisibleCount] = useState(18);
-  const categories = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const article of NEWS_ARTICLES) {
-      counts.set(article.category, (counts.get(article.category) ?? 0) + 1);
-    }
-    const sorted = Array.from(counts.entries())
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .map(([cat]) => cat);
-    return ['All', ...sorted];
-  }, []);
-
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return NEWS_ARTICLES.filter((a) => {
-      if (category !== 'All' && a.category !== category) return false;
-      if (!q) return true;
-      return (
-        a.title.toLowerCase().includes(q) ||
-        a.excerpt.toLowerCase().includes(q) ||
-        a.category.toLowerCase().includes(q) ||
-        (a.author ? a.author.toLowerCase().includes(q) : false)
-      );
-    });
-  }, [search, category]);
-
-  const lead = filtered[0];
-  const rest = filtered.slice(1, visibleCount);
-  const totalArticles = NEWS_ARTICLES.length;
-
-  return (
-    <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <header className="border-b border-[var(--border-subtle)] pb-8">
-        <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
-          {lang === 'ms' ? `Arkib Rasmi · ${totalArticles} Artikel` : `Official Archive · ${totalArticles} Articles`}
-        </p>
-        <h1 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[var(--text-primary)] sm:text-5xl">
-          {lang === 'ms' ? 'Berita & Laporan Kampus' : 'Campus News & Institutional Dispatches'}
-        </h1>
-
-        <div className="mt-6 flex flex-col gap-3">
-          <div className="relative w-full max-w-md">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={
-                lang === 'ms'
-                  ? `Cari ${totalArticles} artikel berita...`
-                  : `Search all ${totalArticles} news articles...`
-              }
-              className="min-h-[44px] w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] pl-10 pr-4 text-sm text-[var(--text-primary)]"
-            />
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => {
-                  setCategory(cat);
-                  setVisibleCount(18);
-                }}
-                className={`min-h-[40px] border px-3 text-xs font-medium ${
-                  category === cat
-                    ? 'border-[var(--accent-solid)] bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
-                    : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {filtered.length === 0 ? (
-        <div className="mt-10 border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-10 text-center">
-          <p className="font-serif text-xl text-[var(--text-primary)]">No articles matched your filter</p>
-          <button
-            type="button"
-            onClick={() => {
-              setSearch('');
-              setCategory('All');
-            }}
-            className="mt-4 min-h-[44px] border border-[var(--text-primary)] px-5 text-sm font-medium text-[var(--text-primary)]"
-          >
-            Reset archive filter
-          </button>
-        </div>
-      ) : (
-        <>
-          {lead && (
-            <article className="mt-8 grid grid-cols-1 gap-6 border-b border-[var(--border-subtle)] pb-10 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <EditorialPhoto
-                  src={lead.image}
-                  alt={lead.imageAlt}
-                  caption={lead.imageCaption}
-                  ratio="16:9"
-                  priority
-                />
-              </div>
-              <div className="flex flex-col justify-between lg:col-span-5">
-                <div>
-                  <p className="text-xs font-medium text-[var(--accent)]">
-                    {lead.category} · {formatMalaysianDate(lead.date, lang)}
-                  </p>
-                  <h2 className="mt-2 font-serif text-2xl font-normal text-[var(--text-primary)] sm:text-3xl">
-                    <button
-                      type="button"
-                      onClick={() => onNavigatePage('article', lead.slug)}
-                      className="text-left hover:text-[var(--accent)]"
-                    >
-                      {lead.title}
-                    </button>
-                  </h2>
-                  <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">{lead.excerpt}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onNavigatePage('article', lead.slug)}
-                  className="mt-6 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:text-[var(--accent-hover)]"
-                >
-                  {lang === 'ms' ? 'Baca laporan penuh' : 'Read full dispatch'}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-            </article>
-          )}
-
-          <div className="mt-8 divide-y divide-[var(--border-subtle)] border-b border-[var(--border-subtle)]">
-            {rest.map((article) => (
-              <article
-                key={article.slug}
-                className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-baseline"
-              >
-                <div className="text-xs text-[var(--text-secondary)] sm:col-span-3">
-                  <span className="font-medium text-[var(--accent)]">{article.category}</span>
-                  <span className="mx-1.5">·</span>
-                  <span>{formatMalaysianDate(article.date, lang)}</span>
-                </div>
-                <div className="sm:col-span-7">
-                  <h3 className="font-serif text-lg font-normal text-[var(--text-primary)]">
-                    <button
-                      type="button"
-                      onClick={() => onNavigatePage('article', article.slug)}
-                      className="text-left hover:text-[var(--accent)]"
-                    >
-                      {article.title}
-                    </button>
-                  </h3>
-                  <p className="mt-1 text-xs text-[var(--text-secondary)] line-clamp-2">{article.excerpt}</p>
-                </div>
-                <div className="sm:col-span-2 sm:text-right">
-                  <button
-                    type="button"
-                    onClick={() => onNavigatePage('article', article.slug)}
-                    className="inline-flex min-h-[44px] items-center gap-1 text-xs font-medium text-[var(--text-primary)] hover:text-[var(--accent)]"
-                  >
-                    Read
-                    <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {visibleCount < filtered.length && (
-            <div className="mt-8 flex items-center justify-between">
-              <p className="text-xs tabular-nums text-[var(--text-secondary)]">
-                Showing {Math.min(visibleCount, filtered.length)} of {filtered.length} articles
-              </p>
-              <button
-                type="button"
-                onClick={() => setVisibleCount((c) => Math.min(filtered.length, c + 24))}
-                className="min-h-[44px] border border-[var(--text-primary)] bg-[var(--bg-surface)] px-5 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--text-inverse)] hover:opacity-90"
-              >
-                Load more archive articles
-              </button>
-            </div>
-          )}
-        </>
-      )}
-    </div>
-  );
-}
-
-export function ArticleDetailView({
-  slug,
-  lang,
-  onNavigatePage,
-}: Pick<SubpageNavProps, 'lang' | 'onNavigatePage'> & { slug: string }) {
-  const article = NEWS_ARTICLES.find((a) => a.slug === slug) ?? NEWS_ARTICLES[0];
-  return (
-    <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:py-14">
-      <button
-        type="button"
-        onClick={() => onNavigatePage('news')}
-        className="inline-flex min-h-[44px] items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-      >
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        Back to {NEWS_ARTICLES.length} News Articles
-      </button>
-      <p className="mt-6 text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
-        {article.category} · {formatMalaysianDate(article.date, lang)}
-        {article.readTime ? ` · ${article.readTime}` : ''}
-      </p>
-      <h1 className="mt-2 font-serif text-3xl font-normal leading-tight text-[var(--text-primary)] sm:text-4xl">
-        {article.title}
-      </h1>
-      {article.author && <p className="mt-2 text-xs text-[var(--text-secondary)]">By {article.author}</p>}
-
-      <div className="mt-8">
-        <EditorialPhoto
-          src={article.image}
-          alt={article.imageAlt}
-          caption={article.imageCaption}
-          ratio="16:9"
-          priority
-        />
-      </div>
-
-      <div className="mt-8 space-y-5 text-base leading-relaxed text-[var(--text-primary)]">
-        {article.body.map((para, idx) => (
-          <p key={idx}>{para}</p>
-        ))}
-      </div>
-    </article>
-  );
-}
-
-/* ==================== 5. RESEARCH, CAMPUS LIFE, PILC, ABOUT ==================== */
+/* ==================== 4. RESEARCH, CAMPUS LIFE, PILC, ABOUT ==================== */
 export function ResearchView({ lang }: { lang: Language }) {
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
@@ -927,12 +674,13 @@ export function CampusLifeView({ lang, onOpenPortal }: Pick<SubpageNavProps, 'la
       </header>
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <figure className="lg:col-span-4">
-          <div className="aspect-[3/4] overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-inset)]">
+          <div className="relative aspect-[3/4] overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-inset)]">
             <img
               src={EDITORIAL_PHOTOS.campusBuilding.src}
               alt={EDITORIAL_PHOTOS.campusBuilding.alt}
-              className="h-full w-full object-cover object-top"
+              className="photo-ambient-media h-full w-full object-cover object-top"
             />
+            <div aria-hidden="true" className="photo-scrim-veil pointer-events-none absolute inset-0" />
           </div>
           <figcaption className="mt-2 text-xs italic text-[var(--text-secondary)]">
             {EDITORIAL_PHOTOS.campusBuilding.caption}
@@ -988,7 +736,7 @@ export function CampusLifeView({ lang, onOpenPortal }: Pick<SubpageNavProps, 'la
       <button
         type="button"
         onClick={() => onOpenPortal('S15')}
-        className="mt-8 inline-flex min-h-[44px] items-center gap-2 bg-[var(--text-primary)] px-5 text-sm font-medium text-[var(--text-inverse)] hover:opacity-90"
+        className="mt-8 inline-flex min-h-[var(--control-h)] items-center gap-2 bg-[var(--text-primary)] px-5 text-sm font-medium text-[var(--text-inverse)] hover:opacity-90"
       >
         View Hostel Allocation in Student Portal (S15)
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1027,7 +775,7 @@ export function LanguageCentreView({ lang, onStartApply }: Pick<SubpageNavProps,
       <button
         type="button"
         onClick={() => onStartApply()}
-        className="mt-8 inline-flex min-h-[44px] items-center gap-2 bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+        className="mt-8 inline-flex min-h-[var(--control-h)] items-center gap-2 bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
       >
         {COPY[lang].applyNow}
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1064,12 +812,13 @@ export function AboutView({ lang, onNavigatePage }: Pick<SubpageNavProps, 'lang'
         </div>
 
         <figure className="lg:col-span-5">
-          <div className="aspect-[3/4] max-w-sm overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-inset)] lg:ml-auto">
+          <div className="relative aspect-[3/4] max-w-sm overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-inset)] lg:ml-auto">
             <img
               src={EDITORIAL_PHOTOS.campusBuilding.src}
               alt={EDITORIAL_PHOTOS.campusBuilding.alt}
-              className="h-full w-full object-cover object-top"
+              className="photo-ambient-media h-full w-full object-cover object-top"
             />
+            <div aria-hidden="true" className="photo-scrim-veil pointer-events-none absolute inset-0" />
           </div>
           <figcaption className="mt-2 text-xs italic text-[var(--text-secondary)] lg:text-right">
             {EDITORIAL_PHOTOS.campusBuilding.caption}
@@ -1194,14 +943,14 @@ export function AboutView({ lang, onNavigatePage }: Pick<SubpageNavProps, 'lang'
           <button
             type="button"
             onClick={() => onNavigatePage('url-map')}
-            className="min-h-[44px] border border-[var(--text-primary)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--text-inverse)] hover:opacity-90"
+            className="min-h-[var(--control-h)] border border-[var(--text-primary)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--text-inverse)] hover:opacity-90"
           >
             Inspect 212 Legacy URL Map
           </button>
           <button
             type="button"
             onClick={() => onNavigatePage('accessibility')}
-            className="min-h-[44px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--text-primary)]"
+            className="min-h-[var(--control-h)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--text-primary)]"
           >
             WCAG 2.2 AA &amp; Mobile Rationales
           </button>
@@ -1236,6 +985,7 @@ export function PublicAgentsView({
     setErrorMsg('');
     try {
       if (currentUid) {
+        const { persistEnquiry } = await import('../lib/firebase');
         await persistEnquiry({
           id: `agt-${Date.now()}`,
           ownerId: currentUid,
@@ -1285,7 +1035,7 @@ export function PublicAgentsView({
               value={agencyName}
               onChange={(e) => setAgencyName(e.target.value)}
               placeholder="e.g. Meridian Scholars Advisory"
-              className="mt-1 min-h-[44px] w-full border border-[var(--border-strong)] px-3 text-sm"
+              className="mt-1 min-h-[var(--control-h)] w-full border border-[var(--border-strong)] px-3 text-sm"
             />
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -1299,7 +1049,7 @@ export function PublicAgentsView({
                 value={contactName}
                 onChange={(e) => setContactName(e.target.value)}
                 placeholder="Synthetic contact name"
-                className="mt-1 min-h-[44px] w-full border border-[var(--border-strong)] px-3 text-sm"
+                className="mt-1 min-h-[var(--control-h)] w-full border border-[var(--border-strong)] px-3 text-sm"
               />
             </div>
             <div>
@@ -1309,7 +1059,7 @@ export function PublicAgentsView({
               <select
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
-                className="mt-1 min-h-[44px] w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-sm"
+                className="mt-1 min-h-[var(--control-h)] w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-sm"
               >
                 {['Nigeria', 'Bangladesh', 'China', 'Indonesia', 'Pakistan', 'Sri Lanka', 'Uzbekistan', 'Kazakhstan', 'Malaysia'].map((c) => (
                   <option key={c} value={c}>{c}</option>
@@ -1326,7 +1076,7 @@ export function PublicAgentsView({
               value={licenceNo}
               onChange={(e) => setLicenceNo(e.target.value)}
               placeholder="e.g. REG-2026-88412"
-              className="mt-1 min-h-[44px] w-full border border-[var(--border-strong)] px-3 text-sm"
+              className="mt-1 min-h-[var(--control-h)] w-full border border-[var(--border-strong)] px-3 text-sm"
             />
           </div>
           <label className="flex items-start gap-2.5 pt-2 text-xs text-[var(--text-secondary)]">
@@ -1355,7 +1105,7 @@ export function PublicAgentsView({
           <button
             type="submit"
             disabled={status === 'submitting'}
-            className="min-h-[48px] bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] disabled:opacity-60"
+            className="min-h-[var(--control-h)] bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] disabled:opacity-60"
           >
             {status === 'submitting' ? 'Submitting...' : 'Submit Representative Application'}
           </button>
@@ -1376,7 +1126,7 @@ export function PublicAgentsView({
             <button
               type="button"
               onClick={() => onOpenPortal('G02')}
-              className="mt-5 inline-flex min-h-[44px] items-center gap-2 border border-[var(--text-primary)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--text-inverse)] hover:opacity-90"
+              className="mt-5 inline-flex min-h-[var(--control-h)] items-center gap-2 border border-[var(--text-primary)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--text-inverse)] hover:opacity-90"
             >
               Open Agent Portal (G02)
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1401,6 +1151,7 @@ export function ContactView({ currentUid }: { currentUid?: string | null }) {
     e.preventDefault();
     if (!fullName.trim() || !message.trim() || !pdpaOk) return;
     if (currentUid) {
+      const { persistEnquiry } = await import('../lib/firebase');
       await persistEnquiry({
         id: `enq-${Date.now()}`,
         ownerId: currentUid,
@@ -1427,12 +1178,13 @@ export function ContactView({ currentUid }: { currentUid?: string | null }) {
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-5">
           <figure className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
-            <div className="aspect-[3/4] max-h-[380px] overflow-hidden bg-[var(--bg-inset)]">
+            <div className="relative aspect-[3/4] max-h-[380px] overflow-hidden bg-[var(--bg-inset)]">
               <img
                 src={EDITORIAL_PHOTOS.campusBuilding.src}
                 alt={EDITORIAL_PHOTOS.campusBuilding.alt}
-                className="h-full w-full object-cover object-top"
+                className="photo-ambient-media h-full w-full object-cover object-top"
               />
+              <div aria-hidden="true" className="photo-scrim-veil pointer-events-none absolute inset-0" />
             </div>
             <figcaption className="mt-2 text-xs italic text-[var(--text-secondary)]">
               {EDITORIAL_PHOTOS.campusBuilding.caption}
@@ -1483,7 +1235,7 @@ export function ContactView({ currentUid }: { currentUid?: string | null }) {
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="mt-1 min-h-[44px] w-full border border-[var(--border-strong)] px-3 text-sm"
+                className="mt-1 min-h-[var(--control-h)] w-full border border-[var(--border-strong)] px-3 text-sm"
               />
             </div>
             <div>
@@ -1491,7 +1243,7 @@ export function ContactView({ currentUid }: { currentUid?: string | null }) {
               <select
                 value={kind}
                 onChange={(e) => setKind(e.target.value as typeof kind)}
-                className="mt-1 min-h-[44px] w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-sm"
+                className="mt-1 min-h-[var(--control-h)] w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-sm"
               >
                 <option value="Prospective Student">Prospective Student</option>
                 <option value="Parent">Parent / Guardian</option>
@@ -1505,7 +1257,7 @@ export function ContactView({ currentUid }: { currentUid?: string | null }) {
               type="text"
               value={country}
               onChange={(e) => setCountry(e.target.value)}
-              className="mt-1 min-h-[44px] w-full border border-[var(--border-strong)] px-3 text-sm"
+              className="mt-1 min-h-[var(--control-h)] w-full border border-[var(--border-strong)] px-3 text-sm"
             />
           </div>
           <div>
@@ -1537,7 +1289,7 @@ export function ContactView({ currentUid }: { currentUid?: string | null }) {
           )}
           <button
             type="submit"
-            className="min-h-[48px] bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+            className="min-h-[var(--control-h)] bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
           >
             Submit Enquiry
           </button>
@@ -1571,265 +1323,58 @@ export function PrivacyNoticeView() {
   );
 }
 
-const FOUNDATIONS_SWATCH_GROUPS: Array<{
-  title: string;
-  tokens: Array<{ cssVar: string; key: keyof (typeof THEME_TOKENS)['light']; label: string }>;
-}> = [
-  {
-    title: 'Surfaces & Borders',
-    tokens: [
-      { cssVar: '--bg-page', key: 'bgPage', label: 'Page' },
-      { cssVar: '--bg-surface', key: 'bgSurface', label: 'Surface' },
-      { cssVar: '--bg-surface-alt', key: 'bgSurfaceAlt', label: 'Surface Alt' },
-      { cssVar: '--bg-inset', key: 'bgInset', label: 'Inset' },
-      { cssVar: '--border-subtle', key: 'borderSubtle', label: 'Border Subtle' },
-      { cssVar: '--border-strong', key: 'borderStrong', label: 'Border Strong' },
-    ],
-  },
-  {
-    title: 'Typography & ALFA Brand Accent',
-    tokens: [
-      { cssVar: '--text-primary', key: 'textPrimary', label: 'Text Primary' },
-      { cssVar: '--text-secondary', key: 'textSecondary', label: 'Text Secondary' },
-      { cssVar: '--text-inverse', key: 'textInverse', label: 'Text Inverse' },
-      { cssVar: '--accent', key: 'accent', label: 'Accent (Text/Link)' },
-      { cssVar: '--accent-solid', key: 'accentSolid', label: 'Accent Solid CTA' },
-      { cssVar: '--accent-tint', key: 'accentTint', label: 'Accent Tint' },
-    ],
-  },
-  {
-    title: 'Status Triples (Background · Foreground · Border)',
-    tokens: [
-      { cssVar: '--success-fg', key: 'successFg', label: 'Success FG' },
-      { cssVar: '--success-bg', key: 'successBg', label: 'Success BG' },
-      { cssVar: '--warning-fg', key: 'warningFg', label: 'Warning FG' },
-      { cssVar: '--warning-bg', key: 'warningBg', label: 'Warning BG' },
-      { cssVar: '--info-fg', key: 'infoFg', label: 'Info FG' },
-      { cssVar: '--info-bg', key: 'infoBg', label: 'Info BG' },
-      { cssVar: '--danger-fg', key: 'dangerFg', label: 'Danger FG' },
-      { cssVar: '--danger-bg', key: 'dangerBg', label: 'Danger BG' },
-    ],
-  },
-];
-
-export function AccessibilityAndMobileView() {
-  const contrastAudit = useMemo(() => auditAllContrastPairs(), []);
-  const lightChecks = contrastAudit.filter((c) => c.theme === 'light');
-  const darkCheckById = useMemo(
-    () => new Map(contrastAudit.filter((c) => c.theme === 'dark').map((c) => [c.id, c])),
-    [contrastAudit]
-  );
-  const sampleStudents = REGISTRAR_200_STUDENTS.slice(0, 5);
-
+export function AccessibilityAndMobileView({
+  onNavigatePage,
+}: {
+  onNavigatePage?: (page: string, slug?: string, tab?: string) => void;
+}) {
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+    <div className="ds-section mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
       <header className="max-w-3xl border-b border-[var(--border-subtle)] pb-8">
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
-          Design System Foundations · WCAG 2.2 AA · Theme &amp; Density
+          WCAG 2.2 AA · Mobile Composition Architecture
         </p>
         <h1 className="mt-2 font-serif text-3xl font-normal text-[var(--text-primary)] sm:text-5xl">
-          Foundations, Accessibility &amp; Mobile Architecture
+          Accessibility Statement &amp; Mobile Architecture
         </h1>
         <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
-          Every public template and platform screen shares one semantic token architecture: Light and Dark themes driven strictly by <code className="font-mono text-xs text-[var(--text-primary)]">data-theme</code>, Comfortable and Compact density driven by <code className="font-mono text-xs text-[var(--text-primary)]">data-density</code>, ≥4.5:1 body contrast, ≥44px switcher touch targets, and composed mobile layouts verified at 390px and 1440px.
+          AUC One is engineered to meet WCAG 2.2 Level AA across every public page and platform role: ≥4.5:1 body text contrast, ≥3.0:1 UI border contrast, visible keyboard focus indicators, 44×44px accessibility touch floors on theme/density switchers and mobile navigation triggers, and composed mobile layouts verified at 390px and 1440px.
         </p>
+        {onNavigatePage && (
+          <div className="mt-5 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigatePage('design-system')}
+              className="inline-flex min-h-[var(--control-h)] items-center gap-2 bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+            >
+              <span>Open Design System Reference</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        )}
       </header>
 
-      {/* SECTION 1: SIDE-BY-SIDE LIGHT & DARK SEMANTIC SWATCHES */}
-      <section className="mt-10" aria-labelledby="foundations-themes-heading">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            <h2 id="foundations-themes-heading" className="font-serif text-2xl font-normal text-[var(--text-primary)]">
-              Theme Semantic Swatches (Light vs. Dark)
-            </h2>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">
-              Confirmed ALFA crimson stays saturated on filled buttons across both themes; dark-surface text links step up in lightness to preserve ≥4.5:1 contrast without CSS filters or image inversion.
-            </p>
-          </div>
-          <span className="border border-[var(--success-border)] bg-[var(--success-bg)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--success-fg)]">
-            {contrastAudit.filter((c) => c.pass).length} / {contrastAudit.length} WCAG Pairs Pass
-          </span>
+      <section className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3" aria-label="WCAG 2.2 AA commitments">
+        <div className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+          <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">01 · Contrast &amp; Theme Parity</p>
+          <h2 className="mt-2 font-serif text-xl text-[var(--text-primary)]">50 / 50 Verified Pairs</h2>
+          <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
+            Every semantic foreground, surface, status triple, and UI border token is verified programmatically in both Light and Dark themes without CSS filters or inverted media.
+          </p>
         </div>
-
-        <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {(['light', 'dark'] as ResolvedTheme[]).map((themeKey) => (
-            <div
-              key={themeKey}
-              data-theme={themeKey}
-              className="border border-[var(--border-strong)] bg-[var(--bg-page)] p-5 text-[var(--text-primary)]"
-            >
-              <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
-                    data-theme=&quot;{themeKey}&quot;
-                  </p>
-                  <h3 className="font-serif text-xl text-[var(--text-primary)]">
-                    {themeKey === 'light' ? 'Warm Paper (Light)' : 'Warm Charcoal (Dark)'}
-                  </h3>
-                </div>
-                <span className="bg-[var(--accent-solid)] px-3 py-1.5 text-xs font-medium text-[var(--accent-contrast)]">
-                  Primary CTA
-                </span>
-              </div>
-
-              <div className="mt-4 space-y-5">
-                {FOUNDATIONS_SWATCH_GROUPS.map((group) => (
-                  <div key={group.title}>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                      {group.title}
-                    </p>
-                    <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                      {group.tokens.map((tok) => (
-                        <div
-                          key={tok.cssVar}
-                          className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5"
-                        >
-                          <div
-                            className="h-7 w-full border border-[var(--border-strong)]"
-                            style={{ backgroundColor: `var(${tok.cssVar})` }}
-                            aria-hidden="true"
-                          />
-                          <p className="mt-2 truncate text-xs font-medium text-[var(--text-primary)]">
-                            {tok.label}
-                          </p>
-                          <p className="truncate font-mono text-[11px] text-[var(--text-secondary)]">
-                            {THEME_TOKENS[themeKey][tok.key]}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
+        <div className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+          <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">02 · Keyboard &amp; Screen Readers</p>
+          <h2 className="mt-2 font-serif text-xl text-[var(--text-primary)]">Zero-Trap Landmarks</h2>
+          <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
+            Skip-to-content links, semantic headings, labeled form inputs and selects, visible 2px focus outlines, and Escape-dismissible dialogs and drawers across all 134 screens.
+          </p>
         </div>
-      </section>
-
-      {/* SECTION 2: MEASURED WCAG 2.1 CONTRAST PAIRS TABLE */}
-      <section className="mt-12 border-t border-[var(--border-subtle)] pt-10" aria-labelledby="foundations-contrast-heading">
-        <h2 id="foundations-contrast-heading" className="font-serif text-2xl font-normal text-[var(--text-primary)]">
-          Verified WCAG 2.1 Contrast Pairs (Light &amp; Dark)
-        </h2>
-        <p className="mt-1 text-xs text-[var(--text-secondary)]">
-          Computed directly from semantic token definitions in <code className="font-mono text-[var(--text-primary)]">src/utils/theme.ts</code> (≥4.5:1 for body &amp; labels, ≥3.0:1 for UI borders and large display).
-        </p>
-        <div className="mt-4 overflow-x-auto border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-          <table className="w-full min-w-[680px] border-collapse text-left text-xs">
-            <thead>
-              <tr className="ds-row border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] uppercase tracking-wider text-[var(--text-secondary)]">
-                <th className="ds-cell font-medium">Token Pair</th>
-                <th className="ds-cell font-medium">Category</th>
-                <th className="ds-cell font-medium text-right">Min Ratio</th>
-                <th className="ds-cell font-medium text-right">Light Ratio</th>
-                <th className="ds-cell font-medium text-right">Dark Ratio</th>
-                <th className="ds-cell font-medium text-right">Audit</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--border-subtle)]">
-              {lightChecks.map((lc) => {
-                const dc = darkCheckById.get(lc.id);
-                const bothPass = lc.pass && Boolean(dc?.pass);
-                return (
-                  <tr key={lc.id} className="ds-row hover:bg-[var(--bg-surface-alt)]">
-                    <td className="ds-cell font-medium text-[var(--text-primary)]">{lc.label}</td>
-                    <td className="ds-cell text-[var(--text-secondary)]">{lc.category}</td>
-                    <td className="ds-cell text-right font-mono tabular-nums text-[var(--text-secondary)]">
-                      {lc.minRatio.toFixed(1)}:1
-                    </td>
-                    <td className="ds-cell text-right font-mono tabular-nums text-[var(--text-primary)]">
-                      {lc.ratio.toFixed(2)}:1
-                    </td>
-                    <td className="ds-cell text-right font-mono tabular-nums text-[var(--text-primary)]">
-                      {dc ? `${dc.ratio.toFixed(2)}:1` : '—'}
-                    </td>
-                    <td className="ds-cell text-right">
-                      <span
-                        className={`inline-block border px-2 py-0.5 font-mono text-[11px] font-semibold ${
-                          bothPass
-                            ? 'border-[var(--success-border)] bg-[var(--success-bg)] text-[var(--success-fg)]'
-                            : 'border-[var(--danger-border)] bg-[var(--danger-bg)] text-[var(--danger-fg)]'
-                        }`}
-                      >
-                        {bothPass ? 'PASS' : 'FAIL'}
-                      </span>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* SECTION 3: DENSITY COMPARISON (COMFORTABLE VS COMPACT) */}
-      <section className="mt-12 border-t border-[var(--border-subtle)] pt-10" aria-labelledby="foundations-density-heading">
-        <h2 id="foundations-density-heading" className="font-serif text-2xl font-normal text-[var(--text-primary)]">
-          Density Comparison: Comfortable vs. Compact
-        </h2>
-        <p className="mt-1 text-xs text-[var(--text-secondary)]">
-          Compact density tightens row height ({DENSITY_TOKENS.comfortable.rowH} → {DENSITY_TOKENS.compact.rowH}) and cell padding ({DENSITY_TOKENS.comfortable.cellPy} → {DENSITY_TOKENS.compact.cellPy}) without changing any font size, removing columns, or shrinking the 44×44 theme/density switchers. Public, Student, and Applicant screens default to Comfortable; Staff and Registrar queues default to Compact.
-        </p>
-
-        <div className="mt-5 grid grid-cols-1 gap-6 xl:grid-cols-2">
-          {(['comfortable', 'compact'] as const).map((densityKey) => {
-            const spec = DENSITY_TOKENS[densityKey];
-            return (
-              <div
-                key={densityKey}
-                data-density={densityKey}
-                className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
-                      data-density=&quot;{densityKey}&quot;
-                    </p>
-                    <h3 className="font-serif text-lg text-[var(--text-primary)]">
-                      {densityKey === 'comfortable'
-                        ? 'Comfortable (Default: Public, Student, Applicant)'
-                        : 'Compact (Default: Staff & Registrar Queues)'}
-                    </h3>
-                  </div>
-                  <span className="font-mono text-[11px] text-[var(--text-secondary)]">
-                    row {spec.rowH} · cell {spec.cellPy}/{spec.cellPx}
-                  </span>
-                </div>
-                <div className="mt-3 overflow-x-auto border border-[var(--border-subtle)]">
-                  <table className="w-full min-w-[460px] border-collapse text-left text-xs">
-                    <thead>
-                      <tr className="ds-row border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] uppercase text-[var(--text-secondary)]">
-                        <th className="ds-cell font-medium">Student No</th>
-                        <th className="ds-cell font-medium">Name</th>
-                        <th className="ds-cell font-medium text-right">Att %</th>
-                        <th className="ds-cell font-medium text-right">GPA</th>
-                        <th className="ds-cell font-medium">Status</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[var(--border-subtle)]">
-                      {sampleStudents.map((st) => (
-                        <tr key={`${densityKey}-${st.studentNo}`} className="ds-row">
-                          <td className="ds-cell font-mono text-[var(--text-primary)]">{st.studentNo}</td>
-                          <td className="ds-cell font-medium text-[var(--text-primary)]">{st.passportName}</td>
-                          <td
-                            className={`ds-cell text-right tabular-nums ${
-                              st.attendancePct < 80
-                                ? 'font-semibold text-[var(--danger-fg)]'
-                                : 'text-[var(--text-primary)]'
-                            }`}
-                          >
-                            {st.attendancePct}%
-                          </td>
-                          <td className="ds-cell text-right tabular-nums text-[var(--text-primary)]">{st.gpa}</td>
-                          <td className="ds-cell text-[var(--text-secondary)]">{st.status}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            );
-          })}
+        <div className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+          <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">03 · Touch Targets &amp; Motion</p>
+          <h2 className="mt-2 font-serif text-xl text-[var(--text-primary)]">44×44px Floor &amp; Reduced Motion</h2>
+          <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
+            Global theme/density controls and mobile triggers keep a strict 44×44px touch floor even in compact mode, while <code className="font-mono text-xs">prefers-reduced-motion</code> disables transitions cleanly.
+          </p>
         </div>
       </section>
 
@@ -1867,113 +1412,6 @@ export function AccessibilityAndMobileView() {
   );
 }
 
-export function LegacyUrlMapView({
-  onNavigatePage,
-}: Pick<SubpageNavProps, 'onNavigatePage'>) {
-  const [filter, setFilter] = useState<'All' | '200 Page' | '301 Redirect' | '410 Gone'>('All');
-  const [q, setQ] = useState('');
-
-  const filtered = useMemo(() => {
-    const query = q.trim().toLowerCase();
-    return LEGACY_URL_MAP.filter((m) => {
-      if (filter !== 'All' && m.action !== filter) return false;
-      if (!query) return true;
-      return (
-        m.legacyPath.toLowerCase().includes(query) ||
-        m.canonicalPath.toLowerCase().includes(query) ||
-        m.area.toLowerCase().includes(query) ||
-        m.note.toLowerCase().includes(query)
-      );
-    });
-  }, [filter, q]);
-
-  const count200 = LEGACY_URL_MAP.filter((m) => m.action === '200 Page').length;
-  const count301 = LEGACY_URL_MAP.filter((m) => m.action === '301 Redirect').length;
-  const count410 = LEGACY_URL_MAP.filter((m) => m.action === '410 Gone').length;
-
-  return (
-    <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <header className="border-b border-[var(--border-subtle)] pb-8">
-        <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
-          Zero-Loss Migration Audit · alfa.edu.my -&gt; AUC One
-        </p>
-        <h1 className="mt-2 font-serif text-3xl font-normal text-[var(--text-primary)] sm:text-5xl">
-          Complete {LEGACY_URL_MAP.length} Legacy URL Map
-        </h1>
-        <p className="mt-3 text-sm text-[var(--text-secondary)]">
-          Every URL from the legacy WordPress site is explicitly mapped: <strong className="tabular-nums text-[var(--text-primary)]">{count200} canonical 200 pages</strong>, <strong className="tabular-nums text-[var(--text-primary)]">{count301} server-side 301 redirects</strong>, and <strong className="tabular-nums text-[var(--text-primary)]">{count410} retired 410 Gone URLs</strong>. Nothing is left unmapped.
-        </p>
-
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <input
-            type="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Filter legacy paths (e.g. /programme/, /apply-now, /news/)..."
-            className="ds-control w-full max-w-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-sm"
-          />
-          <div className="flex flex-wrap gap-2">
-            {(['All', '200 Page', '301 Redirect', '410 Gone'] as const).map((f) => (
-              <button
-                key={f}
-                type="button"
-                onClick={() => setFilter(f)}
-                className={`ds-control border px-3 text-xs font-medium ${
-                  filter === f
-                    ? 'border-[var(--accent-solid)] bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
-                    : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]'
-                }`}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      <div className="mt-6 overflow-x-auto border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-        <table className="w-full min-w-[680px] border-collapse text-left text-xs">
-          <thead>
-            <tr className="ds-row border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] uppercase tracking-wider text-[var(--text-secondary)]">
-              <th className="ds-cell font-medium">#</th>
-              <th className="ds-cell font-medium">Legacy URL</th>
-              <th className="ds-cell font-medium">HTTP Action</th>
-              <th className="ds-cell font-medium">Area</th>
-              <th className="ds-cell font-medium">Migration Note</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[var(--border-subtle)]">
-            {filtered.slice(0, 120).map((row, i) => (
-              <tr key={row.legacyPath} className="ds-row hover:bg-[var(--bg-surface-alt)]">
-                <td className="ds-cell font-mono tabular-nums text-[var(--text-secondary)]">{i + 1}</td>
-                <td className="ds-cell font-mono text-[var(--text-primary)]">{row.legacyPath}</td>
-                <td className="ds-cell font-medium text-[var(--accent)]">{row.action}</td>
-                <td className="ds-cell text-[var(--text-secondary)]">{row.area}</td>
-                <td className="ds-cell text-[var(--text-secondary)]">{row.note}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {filtered.length > 120 && (
-        <p className="mt-3 text-xs text-[var(--text-secondary)]">
-          Showing first 120 of {filtered.length} matching legacy routes. Use the search bar above to inspect any specific legacy path.
-        </p>
-      )}
-      <div className="mt-6">
-        <button
-          type="button"
-          onClick={() => onNavigatePage('home')}
-          className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[var(--accent)]"
-        >
-          <Globe className="h-4 w-4" aria-hidden="true" />
-          Return to Public Home
-        </button>
-      </div>
-    </div>
-  );
-}
-
 export function NotFoundView({ onNavigatePage }: Pick<SubpageNavProps, 'onNavigatePage'>) {
   return (
     <div className="mx-auto max-w-xl px-4 py-20 text-center">
@@ -1988,14 +1426,14 @@ export function NotFoundView({ onNavigatePage }: Pick<SubpageNavProps, 'onNaviga
         <button
           type="button"
           onClick={() => onNavigatePage('home')}
-          className="min-h-[44px] bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+          className="min-h-[var(--control-h)] bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
         >
           Go to Home
         </button>
         <button
           type="button"
           onClick={() => onNavigatePage('programmes')}
-          className="min-h-[44px] border border-[var(--text-primary)] bg-[var(--bg-surface)] px-5 text-sm font-medium text-[var(--text-primary)]"
+          className="min-h-[var(--control-h)] border border-[var(--text-primary)] bg-[var(--bg-surface)] px-5 text-sm font-medium text-[var(--text-primary)]"
         >
           Browse 62 Programmes
         </button>

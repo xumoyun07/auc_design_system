@@ -1,34 +1,30 @@
 import { useState } from 'react';
-import { Camera } from 'lucide-react';
 
 interface EditorialPhotoProps {
   src?: string;
   alt: string;
-  caption: string;
+  caption?: string;
   placeholderBrief?: string;
-  ratio?: 'hero' | 'band' | '16:9' | '4:3' | '3:2' | '1:1';
+  ratio?: 'hero' | 'band' | '16:9' | '4:3' | '3:2' | 'portrait' | '3:4';
   priority?: boolean;
+  /**
+   * Set to false ONLY for architectural / campus / interior scenes with no people/faces.
+   * Defaults to true so CSS brightness filters are never applied to portraits or faces.
+   */
+  containsPeople?: boolean;
+  /** Optional concise overlay label placed over the bottom edge using --scrim-photo */
+  overlayLabel?: string;
   className?: string;
-  captionHidden?: boolean;
 }
 
-const RATIO_CLASSES: Record<NonNullable<EditorialPhotoProps['ratio']>, string> = {
-  // Desktop 21:9 or 16:9 -> Mobile 4:5 hero crop / 16:9 band per Photo Prompt §7
+const RATIO_CLASS: Record<NonNullable<EditorialPhotoProps['ratio']>, string> = {
   hero: 'aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9]',
   band: 'aspect-[16/9] lg:aspect-[21/9]',
-  '16:9': 'aspect-[16/10] md:aspect-[16/9]',
+  '16:9': 'aspect-video',
   '4:3': 'aspect-[4/3]',
   '3:2': 'aspect-[3/2]',
-  '1:1': 'aspect-[4/5] sm:aspect-square',
-};
-
-const RATIO_LABEL: Record<NonNullable<EditorialPhotoProps['ratio']>, string> = {
-  hero: '21:9 / Mobile 4:5',
-  band: '21:9 / Mobile 16:9',
-  '16:9': '16:9 / Mobile 16:10',
-  '4:3': '4:3',
-  '3:2': '3:2',
-  '1:1': '1:1 / Mobile 4:5',
+  '3:4': 'aspect-[3/4]',
+  portrait: 'aspect-[3/4]',
 };
 
 export function EditorialPhoto({
@@ -36,60 +32,72 @@ export function EditorialPhoto({
   alt,
   caption,
   placeholderBrief,
-  ratio = '16:9',
+  ratio = '4:3',
   priority = false,
+  containsPeople = true,
+  overlayLabel,
   className = '',
-  captionHidden = false,
 }: EditorialPhotoProps) {
   const [failed, setFailed] = useState(false);
-  const ratioClass = RATIO_CLASSES[ratio];
 
-  if (!src || failed) {
-    // Section 6 of Photo Prompt: Never an empty grey box — always a labelled documentary slot
-    return (
-      <figure className={`w-full ${className}`}>
-        <div
-          className={`relative w-full ${ratioClass} overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] flex flex-col justify-between p-5 sm:p-6`}
-          role="img"
-          aria-label={alt}
-        >
-          <div className="flex items-center justify-between gap-2 text-xs font-mono text-[var(--text-secondary)]">
-            <span>[PHOTO — {RATIO_LABEL[ratio]}]</span>
-            <Camera className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
-          </div>
-          <div className="max-w-xl">
-            <p className="text-sm sm:text-base font-medium text-[var(--text-primary)] leading-snug">
-              {placeholderBrief || caption}
-            </p>
-            <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
-              Natural available light · Documentary campus shoot · Release-cleared cohort (18+)
-            </p>
-          </div>
-        </div>
-        {!captionHidden && (
-          <figcaption className="mt-2 text-xs italic text-[var(--text-secondary)] truncate">
-            {caption}
-          </figcaption>
-        )}
-      </figure>
-    );
-  }
+  const showPlaceholder = !src || failed;
+  const aspectClass = RATIO_CLASS[ratio];
 
   return (
     <figure className={`w-full ${className}`}>
-      <div className={`relative w-full ${ratioClass} overflow-hidden bg-[var(--bg-inset)]`}>
-        <img
-          src={src}
-          alt={alt}
-          referrerPolicy="no-referrer"
-          loading={priority ? 'eager' : 'lazy'}
-          decoding={priority ? 'sync' : 'async'}
-          onError={() => setFailed(true)}
-          className="h-full w-full object-cover object-center"
-        />
+      <div
+        className={`relative w-full overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] ${aspectClass}`}
+      >
+        {!showPlaceholder ? (
+          <>
+            <img
+              src={src}
+              alt={alt}
+              referrerPolicy="no-referrer"
+              loading={priority ? 'eager' : 'lazy'}
+              decoding={priority ? 'sync' : 'async'}
+              onError={() => setFailed(true)}
+              className={`h-full w-full object-cover ${
+                ratio === 'portrait' || ratio === '3:4' ? 'object-top' : 'object-center'
+              } ${containsPeople ? '' : 'photo-ambient-media'}`}
+            />
+            {/* Subtle theme-aware scrim veil; never alters faces/skin tones */}
+            <div
+              aria-hidden="true"
+              className="photo-scrim-veil pointer-events-none absolute inset-0"
+            />
+            {overlayLabel && (
+              <div className="photo-scrim-overlay pointer-events-none absolute inset-x-0 bottom-0 flex items-end px-4 pb-3 pt-10">
+                <span className="photo-scrim-badge border border-white/15 px-2.5 py-1 text-xs font-medium text-white">
+                  {overlayLabel}
+                </span>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="flex h-full w-full flex-col justify-between p-5 sm:p-7 bg-[var(--bg-surface-alt)] border border-dashed border-[var(--border-strong)]">
+            <div className="flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+              <span className="font-mono uppercase tracking-wider text-[var(--accent)]">
+                Photograph slot · {ratio.toUpperCase()}
+              </span>
+              <span className="font-mono">Awaiting verified shoot</span>
+            </div>
+            <div className="max-w-xl">
+              <p className="font-serif text-base sm:text-lg text-[var(--text-primary)] leading-snug">
+                {placeholderBrief || alt}
+              </p>
+              <p className="mt-2 text-xs text-[var(--text-secondary)]">
+                To be supplied from ALFA University College USJ 1 documentary photography brief — no stock or invented faces substituted.
+              </p>
+            </div>
+            <div className="text-[11px] font-mono text-[var(--text-secondary)]">
+              ALFA Photo Spec · Release-cleared editorial media only
+            </div>
+          </div>
+        )}
       </div>
-      {!captionHidden && (
-        <figcaption className="mt-2 text-xs italic text-[var(--text-secondary)] truncate">
+      {caption && (
+        <figcaption className="mt-2 text-xs text-[var(--text-secondary)] leading-relaxed">
           {caption}
         </figcaption>
       )}

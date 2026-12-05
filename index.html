@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FAF9F7" />
     <title>AUC One — ALFA University College, Subang Jaya</title>
     <meta
       name="description"
@@ -58,6 +60,11 @@
                 : 'light';
           document.documentElement.setAttribute('data-theme', resolvedTheme);
           document.documentElement.style.colorScheme = resolvedTheme;
+          var themeColor = resolvedTheme === 'dark' ? '#121110' : '#FAF9F7';
+          var metaThemeColor = document.querySelector('meta[name="theme-color"]');
+          if (metaThemeColor) {
+            metaThemeColor.setAttribute('content', themeColor);
+          }
 
           var savedDensity = window.localStorage.getItem('auc-density');
           var density = savedDensity === 'compact' || savedDensity === 'comfortable' ? savedDensity : 'comfortable';

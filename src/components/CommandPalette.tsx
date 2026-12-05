@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, Sparkles, X, ArrowRight, Loader2 } from 'lucide-react';
-import { PROGRAMMES, SCHOOLS, NEWS_ARTICLES } from '../data/programmes';
+import { PROGRAMMES, SCHOOLS } from '../data/catalog';
+import { NEWS_ARTICLES } from '../data/newsArchive';
 import { ALL_SCREENS_134, ROLES, type RoleId } from '../data/platformData';
 import type { Language } from '../data/i18n';
 
@@ -149,7 +150,7 @@ export function CommandPalette({
             type="button"
             onClick={onClose}
             aria-label="Close command palette"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] shrink-0"
+            className="inline-flex min-h-[var(--control-h)] min-w-[var(--control-h)] items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] shrink-0"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

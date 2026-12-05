@@ -65,6 +65,14 @@
   --text-chrome-muted: #C6C0B8;
   --border-chrome: #2C2A28;
   --scrim-photo: rgba(18, 17, 16, 0.56);
+  --scrim-photo-soft: rgba(18, 17, 16, 0.08);
+  --scrim-photo-gradient: linear-gradient(
+    to top,
+    rgba(18, 17, 16, 0.84) 0%,
+    rgba(18, 17, 16, 0.44) 48%,
+    rgba(18, 17, 16, 0.14) 100%
+  );
+  --photo-ambient-filter: none;
 }
 
 [data-theme="dark"] {
@@ -110,7 +118,16 @@
   --text-chrome: #F3F0EB;
   --text-chrome-muted: #B8B2A9;
   --border-chrome: rgba(243, 240, 235, 0.16);
-  --scrim-photo: rgba(12, 11, 10, 0.68);
+  --scrim-photo: rgba(12, 11, 10, 0.72);
+  --scrim-photo-soft: rgba(12, 11, 10, 0.22);
+  --scrim-photo-gradient: linear-gradient(
+    to top,
+    rgba(12, 11, 10, 0.90) 0%,
+    rgba(12, 11, 10, 0.54) 48%,
+    rgba(12, 11, 10, 0.24) 100%
+  );
+  /* Subtle ambient glare reduction on non-portrait campus/architectural photos only */
+  --photo-ambient-filter: brightness(0.9) contrast(1.03);
 }
 
 /* ============================================================================
@@ -200,6 +217,33 @@
 
 .ds-section {
   padding-block: var(--section-gap);
+}
+
+/* Photography dark-mode treatment:
+ * - .photo-scrim-overlay: consistent scrim whenever text/captions sit over a photo
+ * - .photo-scrim-veil: subtle dark-mode ambient edge veil (no filters on faces)
+ * - .photo-ambient-media: gentle brightness moderation strictly for architectural/campus scenes (zero filters on portraits)
+ */
+.photo-scrim-overlay {
+  background: var(--scrim-photo-gradient);
+}
+
+.photo-scrim-badge {
+  background-color: var(--scrim-photo);
+}
+
+.photo-scrim-veil {
+  background: linear-gradient(
+    to top,
+    var(--scrim-photo-soft) 0%,
+    transparent 45%,
+    var(--scrim-photo-soft) 100%
+  );
+}
+
+.photo-ambient-media {
+  filter: var(--photo-ambient-filter);
+  transition: filter 180ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import type { User } from 'firebase/auth';
 import {
   AlertTriangle,
@@ -37,7 +37,7 @@ import {
   type SeedApplication,
   type StudentRow,
 } from '../data/platformData';
-import { OFFICIAL_BRAND_ASSETS, PROGRAMMES } from '../data/programmes';
+import { OFFICIAL_BRAND_ASSETS, PROGRAMMES } from '../data/catalog';
 import { COPY, formatMalaysianDate, type Language } from '../data/i18n';
 import {
   canAcceptOffer,
@@ -49,10 +49,12 @@ import {
   type ApplicationStatus,
   type ResultStage,
 } from '../utils/rules';
-import { persistApplication, persistAttendanceSession } from '../lib/firebase';
-import { WorkspaceAiHub } from './WorkspaceAiHub';
 import { ThemeDensityControls } from './ThemeDensityControls';
 import type { ThemeDensityController } from '../utils/theme';
+
+const WorkspaceAiHub = lazy(() =>
+  import('./WorkspaceAiHub').then((m) => ({ default: m.WorkspaceAiHub }))
+);
 
 interface PlatformPortalProps {
   lang: Language;
@@ -292,6 +294,7 @@ export function PlatformPortal({
     setActiveAppId(newId);
     appendAudit('Submitted Journey F1 application', refNo);
     if (user) {
+      const { persistApplication } = await import('../lib/firebase');
       await persistApplication({
         id: newId,
         ownerId: user.uid,
@@ -373,6 +376,7 @@ export function PlatformPortal({
       return;
     }
     if (user) {
+      const { persistAttendanceSession } = await import('../lib/firebase');
       await persistAttendanceSession({
         id: payload.id,
         lecturerId: user.uid,
@@ -390,6 +394,7 @@ export function PlatformPortal({
   const handleSyncOfflineQueue = async () => {
     if (offlineQueue.length === 0) return;
     if (user) {
+      const { persistAttendanceSession } = await import('../lib/firebase');
       for (const item of offlineQueue) {
         await persistAttendanceSession({
           id: item.id,
@@ -683,7 +688,7 @@ export function PlatformPortal({
                     setShowWorkspaceHub(false);
                     setStateMode(st.id);
                   }}
-                  className={`min-h-[36px] border px-2 text-[11px] font-medium ${
+                  className={`min-h-[var(--control-h)] border px-2 text-[11px] font-medium ${
                     stateMode === st.id
                       ? 'border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--text-inverse)]'
                       : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -699,14 +704,23 @@ export function PlatformPortal({
         {/* RIGHT WORKSPACE CANVAS (First on phone, right 9 cols on desktop) */}
         <main className="order-1 min-w-0 space-y-6 lg:order-2 lg:col-span-9">
           {showWorkspaceHub ? (
-            <WorkspaceAiHub
-              lang={lang}
-              user={user}
-              workspaceToken={workspaceToken}
-              roleLabel={roleMeta.label}
-              onSignIn={onSignIn}
-              onSignOut={onSignOut}
-            />
+            <Suspense
+              fallback={
+                <div className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+                  <div className="h-5 w-48 animate-pulse bg-[var(--bg-inset)]" />
+                  <div className="mt-4 h-24 w-full animate-pulse bg-[var(--bg-surface-alt)]" />
+                </div>
+              }
+            >
+              <WorkspaceAiHub
+                lang={lang}
+                user={user}
+                workspaceToken={workspaceToken}
+                roleLabel={roleMeta.label}
+                onSignIn={onSignIn}
+                onSignOut={onSignOut}
+              />
+            </Suspense>
           ) : stateMode === 'empty' ? (
             <div className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-10 text-center">
               <p className="font-mono text-xs text-[var(--accent)]">SCREEN X05 · EMPTY STATE</p>
@@ -719,7 +733,7 @@ export function PlatformPortal({
               <button
                 type="button"
                 onClick={() => setStateMode('default')}
-                className="mt-5 min-h-[44px] bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+                className="mt-5 min-h-[var(--control-h)] bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
               >
                 Restore Active Records
               </button>
@@ -737,7 +751,7 @@ export function PlatformPortal({
               <button
                 type="button"
                 onClick={() => setStateMode('default')}
-                className="min-h-[40px] border border-[var(--text-primary)] px-4 text-xs font-medium text-[var(--text-primary)]"
+                className="min-h-[var(--control-h)] border border-[var(--text-primary)] px-4 text-xs font-medium text-[var(--text-primary)]"
               >
                 Finish Loading
               </button>
@@ -761,7 +775,7 @@ export function PlatformPortal({
                         void handleSyncOfflineQueue();
                         setStateMode('default');
                       }}
-                      className="inline-flex min-h-[44px] items-center gap-2 bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+                      className="inline-flex min-h-[var(--control-h)] items-center gap-2 bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
                     >
                       <RefreshCw className="h-4 w-4" aria-hidden="true" />
                       Reconnect &amp; Sync Queue
@@ -769,7 +783,7 @@ export function PlatformPortal({
                     <button
                       type="button"
                       onClick={() => setStateMode('default')}
-                      className="min-h-[44px] border border-[var(--border-strong)] px-4 text-sm text-[var(--text-primary)]"
+                      className="min-h-[var(--control-h)] border border-[var(--border-strong)] px-4 text-sm text-[var(--text-primary)]"
                     >
                       Return to {screenId}
                     </button>
@@ -793,14 +807,14 @@ export function PlatformPortal({
                     <button
                       type="button"
                       onClick={() => setStateMode('default')}
-                      className="min-h-[44px] bg-[var(--text-primary)] px-5 text-sm font-medium text-[var(--text-inverse)] hover:opacity-90"
+                      className="min-h-[var(--control-h)] bg-[var(--text-primary)] px-5 text-sm font-medium text-[var(--text-inverse)] hover:opacity-90"
                     >
                       Return to Permitted Screen
                     </button>
                     <button
                       type="button"
                       onClick={() => switchRoleAndScreen('admin', 'D03')}
-                      className="min-h-[44px] border border-[var(--border-strong)] px-4 text-sm text-[var(--text-primary)]"
+                      className="min-h-[var(--control-h)] border border-[var(--border-strong)] px-4 text-sm text-[var(--text-primary)]"
                     >
                       Inspect Permissions Matrix (D03)
                     </button>
@@ -993,7 +1007,7 @@ export function PlatformPortal({
                             value={f1Type === 'Malaysian' ? 'Malaysia' : f1Nationality}
                             disabled={f1Type === 'Malaysian'}
                             onChange={(e) => setF1Nationality(e.target.value)}
-                            className="mt-1 min-h-[44px] w-full border border-[var(--border-strong)] px-3 text-sm disabled:bg-[var(--bg-inset)]"
+                            className="mt-1 min-h-[var(--control-h)] w-full border border-[var(--border-strong)] px-3 text-sm disabled:bg-[var(--bg-inset)]"
                           />
                         </div>
                         <div>
@@ -1004,7 +1018,7 @@ export function PlatformPortal({
                             type="text"
                             value={f1PassportName}
                             onChange={(e) => setF1PassportName(e.target.value)}
-                            className="mt-1 min-h-[44px] w-full border border-[var(--border-strong)] px-3 text-sm"
+                            className="mt-1 min-h-[var(--control-h)] w-full border border-[var(--border-strong)] px-3 text-sm"
                           />
                         </div>
                         <div>
@@ -1015,15 +1029,15 @@ export function PlatformPortal({
                             type="text"
                             value={f1PreferredName}
                             onChange={(e) => setF1PreferredName(e.target.value)}
-                            className="mt-1 min-h-[44px] w-full border border-[var(--border-strong)] px-3 text-sm"
+                            className="mt-1 min-h-[var(--control-h)] w-full border border-[var(--border-strong)] px-3 text-sm"
                           />
                         </div>
                       </div>
                       <div className="mt-6 flex justify-between">
-                        <button type="button" onClick={() => setScreenId('A05')} className="min-h-[44px] border border-[var(--border-strong)] px-4 text-sm">
+                        <button type="button" onClick={() => setScreenId('A05')} className="min-h-[var(--control-h)] border border-[var(--border-strong)] px-4 text-sm">
                           Back
                         </button>
-                        <button type="button" onClick={() => setScreenId('A07')} className="min-h-[48px] bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]">
+                        <button type="button" onClick={() => setScreenId('A07')} className="min-h-[var(--control-h)] bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]">
                           Next: Academic History (A07)
                         </button>
                       </div>
@@ -1048,7 +1062,7 @@ export function PlatformPortal({
                             type="text"
                             value={f1English}
                             onChange={(e) => setF1English(e.target.value)}
-                            className="min-h-[44px] w-full border border-[var(--border-strong)] px-3 text-sm"
+                            className="min-h-[var(--control-h)] w-full border border-[var(--border-strong)] px-3 text-sm"
                           />
                         )}
                       </div>
@@ -1056,14 +1070,14 @@ export function PlatformPortal({
                         <button
                           type="button"
                           onClick={() => setScreenId(screenId === 'A07' ? 'A06' : 'A07')}
-                          className="min-h-[44px] border border-[var(--border-strong)] px-4 text-sm"
+                          className="min-h-[var(--control-h)] border border-[var(--border-strong)] px-4 text-sm"
                         >
                           Back
                         </button>
                         <button
                           type="button"
                           onClick={() => setScreenId(screenId === 'A07' ? 'A08' : 'A09')}
-                          className="min-h-[48px] bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+                          className="min-h-[var(--control-h)] bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
                         >
                           Continue
                         </button>
@@ -1090,7 +1104,7 @@ export function PlatformPortal({
                           return (
                             <label
                               key={docItem.key}
-                              className="flex min-h-[48px] items-center justify-between border border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 text-sm"
+                              className="flex min-h-[var(--control-h)] items-center justify-between border border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 text-sm"
                             >
                               <span>{docItem.label}</span>
                               <input
@@ -1106,10 +1120,10 @@ export function PlatformPortal({
                         })}
                       </div>
                       <div className="mt-6 flex justify-between">
-                        <button type="button" onClick={() => setScreenId('A08')} className="min-h-[44px] border border-[var(--border-strong)] px-4 text-sm">
+                        <button type="button" onClick={() => setScreenId('A08')} className="min-h-[var(--control-h)] border border-[var(--border-strong)] px-4 text-sm">
                           Back
                         </button>
-                        <button type="button" onClick={() => setScreenId('A10')} className="min-h-[48px] bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]">
+                        <button type="button" onClick={() => setScreenId('A10')} className="min-h-[var(--control-h)] bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]">
                           Review &amp; Submit (A10)
                         </button>
                       </div>
@@ -1170,14 +1184,14 @@ export function PlatformPortal({
                         </label>
                       </div>
                       <div className="mt-6 flex justify-between">
-                        <button type="button" onClick={() => setScreenId('A09')} className="min-h-[44px] border border-[var(--border-strong)] px-4 text-sm">
+                        <button type="button" onClick={() => setScreenId('A09')} className="min-h-[var(--control-h)] border border-[var(--border-strong)] px-4 text-sm">
                           Back
                         </button>
                         <button
                           type="button"
                           disabled={!f1PdpaConsent}
                           onClick={() => void handleSubmitF1Application()}
-                          className="min-h-[48px] bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] disabled:opacity-50"
+                          className="min-h-[var(--control-h)] bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] disabled:opacity-50"
                         >
                           Submit Application
                         </button>
@@ -1218,14 +1232,14 @@ export function PlatformPortal({
                         <button
                           type="button"
                           onClick={() => setScreenId('A12')}
-                          className="min-h-[44px] bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+                          className="min-h-[var(--control-h)] bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
                         >
                           View Offer &amp; Acceptance (A12)
                         </button>
                         <button
                           type="button"
                           onClick={() => switchRoleAndScreen('admissions', 'O01')}
-                          className="min-h-[44px] border border-[var(--text-primary)] px-4 text-sm font-medium text-[var(--text-primary)]"
+                          className="min-h-[var(--control-h)] border border-[var(--text-primary)] px-4 text-sm font-medium text-[var(--text-primary)]"
                         >
                           Switch to Admissions Queue (O01)
                         </button>
@@ -1272,7 +1286,7 @@ export function PlatformPortal({
                               advanceAppStatus(activeApplication.id, 'offer_accepted');
                               setScreenId('A13');
                             }}
-                            className="min-h-[48px] bg-[var(--text-primary)] px-5 text-sm font-medium text-[var(--text-inverse)] hover:opacity-90"
+                            className="min-h-[var(--control-h)] bg-[var(--text-primary)] px-5 text-sm font-medium text-[var(--text-inverse)] hover:opacity-90"
                           >
                             Accept Offer &amp; Proceed to Deposit (A13)
                           </button>
@@ -1283,7 +1297,7 @@ export function PlatformPortal({
                             setBillplzPurpose('deposit');
                             setBillplzModalOpen(true);
                           }}
-                          className="inline-flex min-h-[48px] items-center gap-2 bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+                          className="inline-flex min-h-[var(--control-h)] items-center gap-2 bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
                         >
                           Proceed to Billplz Hosted Checkout
                           <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -1328,7 +1342,7 @@ export function PlatformPortal({
                             <button
                               type="button"
                               onClick={() => switchRoleAndScreen('student', 'S01')}
-                              className="inline-flex min-h-[44px] items-center gap-2 bg-[var(--text-primary)] px-5 text-sm font-medium text-[var(--text-inverse)] hover:opacity-90"
+                              className="inline-flex min-h-[var(--control-h)] items-center gap-2 bg-[var(--text-primary)] px-5 text-sm font-medium text-[var(--text-inverse)] hover:opacity-90"
                             >
                               Complete Enrolment -&gt; Open Student Dashboard (S01)
                               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1425,7 +1439,7 @@ export function PlatformPortal({
                         value={agentStudentName}
                         onChange={(e) => setAgentStudentName(e.target.value)}
                         placeholder="Student passport full name (synthetic)"
-                        className="min-h-[44px] w-full border border-[var(--border-strong)] px-3 text-sm"
+                        className="min-h-[var(--control-h)] w-full border border-[var(--border-strong)] px-3 text-sm"
                       />
                       <select
                         aria-label="Referred student country"
@@ -1454,7 +1468,7 @@ export function PlatformPortal({
                       )}
                       <button
                         type="submit"
-                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 bg-[var(--accent-solid)] px-4 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+                        className="inline-flex min-h-[var(--control-h)] w-full items-center justify-center gap-2 bg-[var(--accent-solid)] px-4 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
                       >
                         <UserPlus className="h-4 w-4" aria-hidden="true" />
                         Submit Referred Applicant
@@ -1573,7 +1587,7 @@ export function PlatformPortal({
                                   onClick={() =>
                                     setRegisteredModules((prev) => prev.filter((c) => c !== mod.code))
                                   }
-                                  className="min-h-[40px] border border-[var(--text-primary)] px-3 text-xs font-medium text-[var(--text-primary)]"
+                                  className="min-h-[var(--control-h)] border border-[var(--text-primary)] px-3 text-xs font-medium text-[var(--text-primary)]"
                                 >
                                   Drop Module
                                 </button>
@@ -1581,7 +1595,7 @@ export function PlatformPortal({
                                 <button
                                   type="button"
                                   onClick={() => setRegisteredModules((prev) => [...prev, mod.code])}
-                                  className="min-h-[40px] bg-[var(--accent-solid)] px-3 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+                                  className="min-h-[var(--control-h)] bg-[var(--accent-solid)] px-3 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
                                 >
                                   Add Module
                                 </button>
@@ -1589,7 +1603,7 @@ export function PlatformPortal({
                                 <button
                                   type="button"
                                   onClick={() => setOverrideRequested(true)}
-                                  className="min-h-[40px] border border-[var(--accent)] px-3 text-xs font-medium text-[var(--accent)]"
+                                  className="min-h-[var(--control-h)] border border-[var(--accent)] px-3 text-xs font-medium text-[var(--accent)]"
                                 >
                                   {overrideRequested ? 'Override Requested' : 'Request Registrar Override'}
                                 </button>
@@ -1658,7 +1672,7 @@ export function PlatformPortal({
                           ]);
                           appendAudit('Submitted APEL (C) claim', 'AUC-2026-00417');
                         }}
-                        className="mt-4 min-h-[44px] border border-[var(--text-primary)] px-4 text-xs font-medium text-[var(--text-primary)]"
+                        className="mt-4 min-h-[var(--control-h)] border border-[var(--text-primary)] px-4 text-xs font-medium text-[var(--text-primary)]"
                       >
                         + Submit APEL / Transcript Request
                       </button>
@@ -1684,7 +1698,7 @@ export function PlatformPortal({
                         <button
                           type="button"
                           onClick={() => setOfflineMode((v) => !v)}
-                          className={`inline-flex min-h-[42px] items-center gap-1.5 border px-3 text-xs font-medium ${
+                          className={`inline-flex min-h-[var(--control-h)] items-center gap-1.5 border px-3 text-xs font-medium ${
                             offlineMode
                               ? 'border-[var(--accent)] bg-[var(--accent-tint)] text-[var(--accent)]'
                               : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]'
@@ -1697,7 +1711,7 @@ export function PlatformPortal({
                           <button
                             type="button"
                             onClick={() => void handleSyncOfflineQueue()}
-                            className="min-h-[42px] bg-[var(--text-primary)] px-3 text-xs font-medium text-[var(--text-inverse)] hover:opacity-90"
+                            className="min-h-[var(--control-h)] bg-[var(--text-primary)] px-3 text-xs font-medium text-[var(--text-inverse)] hover:opacity-90"
                           >
                             Sync {offlineQueue.length} Queued Batch(es)
                           </button>
@@ -1734,7 +1748,7 @@ export function PlatformPortal({
                                   )
                                 )
                               }
-                              className={`min-h-[44px] min-w-[96px] border px-3 text-xs font-semibold ${
+                              className={`min-h-[var(--control-h)] min-w-[96px] border px-3 text-xs font-semibold ${
                                 st.present
                                   ? 'border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--text-inverse)]'
                                   : 'border-[var(--accent)] bg-[var(--accent-tint)] text-[var(--accent)]'
@@ -1754,7 +1768,7 @@ export function PlatformPortal({
                       <button
                         type="button"
                         onClick={() => void handleSaveAttendance()}
-                        className="min-h-[46px] bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+                        className="min-h-[var(--control-h)] bg-[var(--accent-solid)] px-6 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
                       >
                         {offlineMode ? 'Save to Offline Queue (X06)' : 'Submit Attendance'}
                       </button>
@@ -1865,7 +1879,7 @@ export function PlatformPortal({
                               <button
                                 type="button"
                                 onClick={() => handleAdvanceResultBatch(b.id)}
-                                className="min-h-[40px] bg-[var(--accent-solid)] px-3 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+                                className="min-h-[var(--control-h)] bg-[var(--accent-solid)] px-3 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
                               >
                                 Advance Stage
                               </button>
@@ -1890,7 +1904,7 @@ export function PlatformPortal({
                           setRegistrarOverrideApproved((v) => !v);
                           appendAudit('Toggled registration override approval', 'AUC-2026-00417');
                         }}
-                        className="mt-4 min-h-[44px] w-full border border-[var(--text-primary)] bg-[var(--bg-page)] px-4 text-xs font-medium text-[var(--text-primary)]"
+                        className="mt-4 min-h-[var(--control-h)] w-full border border-[var(--text-primary)] bg-[var(--bg-page)] px-4 text-xs font-medium text-[var(--text-primary)]"
                       >
                         {registrarOverrideApproved
                           ? 'Override Approved (Click to Revoke)'
@@ -1960,14 +1974,14 @@ export function PlatformPortal({
                       >
                         <thead>
                           <tr className="ds-row border-b border-[var(--border-subtle)] bg-[var(--bg-page)] uppercase text-[var(--text-secondary)]">
-                            <th className="ds-cell">Student No</th>
-                            <th className="ds-cell">Name</th>
-                            <th className="ds-cell">Country</th>
-                            <th className="ds-cell">Programme</th>
-                            <th className="ds-cell text-right">Att %</th>
-                            <th className="ds-cell text-right">GPA</th>
-                            <th className="ds-cell text-right">Balance</th>
-                            <th className="ds-cell">Status</th>
+                            <th className="ds-cell whitespace-nowrap">Student No</th>
+                            <th className="ds-cell whitespace-nowrap">Name</th>
+                            <th className="ds-cell whitespace-nowrap">Country</th>
+                            <th className="ds-cell whitespace-nowrap">Programme</th>
+                            <th className="ds-cell whitespace-nowrap text-right">Att %</th>
+                            <th className="ds-cell whitespace-nowrap text-right">GPA</th>
+                            <th className="ds-cell whitespace-nowrap text-right">Balance</th>
+                            <th className="ds-cell whitespace-nowrap">Status</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[var(--border-subtle)]">
@@ -1979,16 +1993,16 @@ export function PlatformPortal({
                                 selectedStudent.studentNo === st.studentNo ? 'bg-[var(--accent-tint)]' : ''
                               }`}
                             >
-                              <td className="ds-cell font-mono">{st.studentNo}</td>
-                              <td className="ds-cell font-medium text-[var(--text-primary)]">{st.passportName}</td>
-                              <td className="ds-cell text-[var(--text-secondary)]">{st.nationality}</td>
-                              <td className="ds-cell text-[var(--text-secondary)]">{st.programme}</td>
-                              <td className={`ds-cell text-right tabular-nums ${st.attendancePct < 80 ? 'font-semibold text-[var(--danger-fg)]' : ''}`}>
+                              <td className="ds-cell whitespace-nowrap font-mono">{st.studentNo}</td>
+                              <td className="ds-cell whitespace-nowrap font-medium text-[var(--text-primary)]">{st.passportName}</td>
+                              <td className="ds-cell whitespace-nowrap text-[var(--text-secondary)]">{st.nationality}</td>
+                              <td className="ds-cell whitespace-nowrap text-[var(--text-secondary)]">{st.programme}</td>
+                              <td className={`ds-cell whitespace-nowrap text-right tabular-nums ${st.attendancePct < 80 ? 'font-semibold text-[var(--danger-fg)]' : ''}`}>
                                 {st.attendancePct}%
                               </td>
-                              <td className="ds-cell text-right tabular-nums">{st.gpa}</td>
-                              <td className="ds-cell text-right tabular-nums">{st.balanceLabel}</td>
-                              <td className="ds-cell">{st.status}</td>
+                              <td className="ds-cell whitespace-nowrap text-right tabular-nums">{st.gpa}</td>
+                              <td className="ds-cell whitespace-nowrap text-right tabular-nums">{st.balanceLabel}</td>
+                              <td className="ds-cell whitespace-nowrap">{st.status}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -2083,7 +2097,7 @@ export function PlatformPortal({
                             refunds.map((r) => [r.id, r.student, r.amount, r.evidence, r.status])
                           )
                         }
-                        className="inline-flex min-h-[42px] items-center gap-1.5 border border-[var(--text-primary)] px-4 text-xs font-medium text-[var(--text-primary)]"
+                        className="inline-flex min-h-[var(--control-h)] items-center gap-1.5 border border-[var(--text-primary)] px-4 text-xs font-medium text-[var(--text-primary)]"
                       >
                         <Download className="h-3.5 w-3.5" aria-hidden="true" />
                         Export GL Journal CSV
@@ -2107,7 +2121,7 @@ export function PlatformPortal({
                                 );
                                 appendAudit('Approved student refund with gateway evidence', r.id);
                               }}
-                              className="min-h-[40px] bg-[var(--accent-solid)] px-4 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+                              className="min-h-[var(--control-h)] bg-[var(--accent-solid)] px-4 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
                             >
                               Approve Refund
                             </button>
@@ -2166,7 +2180,7 @@ export function PlatformPortal({
                                   );
                                   appendAudit('Approved staff leave request', lv.id);
                                 }}
-                                className="min-h-[40px] bg-[var(--text-primary)] px-3 text-xs font-medium text-[var(--text-inverse)] hover:opacity-90"
+                                className="min-h-[var(--control-h)] bg-[var(--text-primary)] px-3 text-xs font-medium text-[var(--text-inverse)] hover:opacity-90"
                               >
                                 Approve
                               </button>
@@ -2177,7 +2191,7 @@ export function PlatformPortal({
                                     prev.map((x) => (x.id === lv.id ? { ...x, status: 'Rejected' } : x))
                                   )
                                 }
-                                className="min-h-[40px] border border-[var(--accent)] px-3 text-xs font-medium text-[var(--accent)]"
+                                className="min-h-[var(--control-h)] border border-[var(--accent)] px-3 text-xs font-medium text-[var(--accent)]"
                               >
                                 Decline
                               </button>
@@ -2238,7 +2252,7 @@ export function PlatformPortal({
                             ]
                           )
                         }
-                        className="mt-2 inline-flex min-h-[38px] items-center gap-1.5 bg-[var(--text-primary)] px-3 text-xs font-medium text-[var(--text-inverse)] hover:opacity-90"
+                        className="mt-2 inline-flex min-h-[var(--control-h)] items-center gap-1.5 bg-[var(--text-primary)] px-3 text-xs font-medium text-[var(--text-inverse)] hover:opacity-90"
                       >
                         <Download className="h-3.5 w-3.5" aria-hidden="true" />
                         Export CSV
@@ -2253,7 +2267,7 @@ export function PlatformPortal({
                     <button
                       type="button"
                       onClick={() => setStateMode('denied')}
-                      className="min-h-[40px] border border-[var(--accent)] px-3 text-xs font-medium text-[var(--accent)]"
+                      className="min-h-[var(--control-h)] border border-[var(--accent)] px-3 text-xs font-medium text-[var(--accent)]"
                     >
                       Test Write Guard (Triggers X07)
                     </button>
@@ -2312,7 +2326,7 @@ export function PlatformPortal({
                           auditLog.map((a) => [a.id, a.actor, a.role, a.action, a.target, a.at, a.ip])
                         )
                       }
-                      className="inline-flex min-h-[40px] items-center gap-1.5 border border-[var(--text-primary)] px-3 text-xs font-medium text-[var(--text-primary)]"
+                      className="inline-flex min-h-[var(--control-h)] items-center gap-1.5 border border-[var(--text-primary)] px-3 text-xs font-medium text-[var(--text-primary)]"
                     >
                       <Download className="h-3.5 w-3.5" aria-hidden="true" />
                       Export MQA / PDPA Audit CSV
@@ -2379,14 +2393,14 @@ export function PlatformPortal({
               <button
                 type="button"
                 onClick={() => setBillplzModalOpen(false)}
-                className="min-h-[44px] border border-[var(--border-strong)] px-4 text-sm text-[var(--text-primary)]"
+                className="min-h-[var(--control-h)] border border-[var(--border-strong)] px-4 text-sm text-[var(--text-primary)]"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleBillplzConfirm}
-                className="min-h-[44px] bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+                className="min-h-[var(--control-h)] bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
               >
                 Simulate Billplz Paid Webhook
               </button>
@@ -2414,7 +2428,7 @@ export function PlatformPortal({
               <button
                 type="button"
                 onClick={() => setShowCoverageDrawer(false)}
-                className="min-h-[44px] min-w-[44px] border border-[var(--border-strong)] flex items-center justify-center"
+                className="min-h-[var(--control-h)] min-w-[var(--control-h)] border border-[var(--border-strong)] flex items-center justify-center"
                 aria-label="Close drawer"
               >
                 <X className="h-5 w-5" />

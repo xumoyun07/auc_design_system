@@ -572,6 +572,34 @@ export function getSystemPrefersDark(): boolean {
   return window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
+export function getThemeColorForTheme(theme: ResolvedTheme): string {
+  return THEME_TOKENS[theme].bgPage;
+}
+
+export function syncBrowserChromeTheme(theme: ResolvedTheme): void {
+  if (typeof document === 'undefined') return;
+  const themeColor = getThemeColorForTheme(theme);
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.colorScheme = theme;
+
+  let metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (!metaTheme) {
+    metaTheme = document.createElement('meta');
+    metaTheme.name = 'theme-color';
+    document.head.appendChild(metaTheme);
+  }
+  metaTheme.setAttribute('content', themeColor);
+
+  // Inform host frame / kiosk wrapper when embedded in an iframe
+  try {
+    if (typeof window !== 'undefined' && window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'auc-theme-change', theme, themeColor }, '*');
+    }
+  } catch {
+    // ignore cross-origin frame restrictions
+  }
+}
+
 export interface ThemeDensityController {
   themeChoice: ThemeChoice;
   resolvedTheme: ResolvedTheme;
@@ -604,11 +632,9 @@ export function useThemeAndDensity(context: {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Apply data-theme attribute to <html>
+  // Apply data-theme attribute, color-scheme, and meta[name="theme-color"] to browser chrome
   useEffect(() => {
-    if (typeof document === 'undefined') return;
-    document.documentElement.setAttribute('data-theme', resolvedTheme);
-    document.documentElement.style.colorScheme = resolvedTheme;
+    syncBrowserChromeTheme(resolvedTheme);
   }, [resolvedTheme]);
 
   // Apply data-density attribute to <html>

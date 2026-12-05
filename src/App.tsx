@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { Menu, Search, X } from 'lucide-react';
 import {
@@ -11,45 +11,86 @@ import {
   INSTITUTION_PROFILE,
   OFFICIAL_BRAND_ASSETS,
   PROGRAMMES,
-} from './data/programmes';
-import { ALL_SCREENS_134, type RoleId } from './data/platformData';
-import { resolvePublicRoute } from './utils/routes';
-import {
-  initAuthListener,
-  loadShortlist,
-  persistShortlist,
-  persistUserPreferences,
-  signInWithGoogleWorkspace,
-  signOutAccount,
-  testFirestoreConnection,
-} from './lib/firebase';
+} from './data/catalog';
+import type { RoleId } from './data/platformData';
+import { inferRoleFromScreenId, resolveClientPathname } from './utils/clientRoute';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { CommandPalette } from './components/CommandPalette';
 import { PublicHome } from './components/PublicHome';
-import { ProgrammeDetail, ProgrammesIndex } from './components/ProgrammesView';
-import {
-  AboutView,
-  AccessibilityAndMobileView,
-  AdmissionsView,
-  ArticleDetailView,
-  CampusLifeView,
-  ContactView,
-  FeesView,
-  LanguageCentreView,
-  LegacyUrlMapView,
-  NewsIndexView,
-  NotFoundView,
-  PrivacyNoticeView,
-  PublicAgentsView,
-  ResearchView,
-  SchoolDetailView,
-  SchoolsIndexView,
-} from './components/PublicSubpages';
-import { PlatformPortal } from './components/PlatformPortal';
 import { ThemeDensityControls } from './components/ThemeDensityControls';
 import { useThemeAndDensity } from './utils/theme';
 
+// Route-level lazy chunks + explicit prefetch-on-intent loaders
+const loadPlatformPortal = () =>
+  import('./components/PlatformPortal').then((m) => ({ default: m.PlatformPortal }));
+const loadProgrammesView = () => import('./components/ProgrammesView');
+const loadPublicSubpages = () => import('./components/PublicSubpages');
+const loadNewsViews = () => import('./components/NewsViews');
+const loadLegacyUrlMapView = () =>
+  import('./components/LegacyUrlMapView').then((m) => ({ default: m.LegacyUrlMapView }));
+const loadDesignSystemView = () =>
+  import('./components/DesignSystemView').then((m) => ({ default: m.DesignSystemView }));
+const loadCommandPalette = () =>
+  import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette }));
+
+const PlatformPortal = lazy(loadPlatformPortal);
+const ProgrammesIndex = lazy(() =>
+  loadProgrammesView().then((m) => ({ default: m.ProgrammesIndex }))
+);
+const ProgrammeDetail = lazy(() =>
+  loadProgrammesView().then((m) => ({ default: m.ProgrammeDetail }))
+);
+const SchoolsIndexView = lazy(() =>
+  loadPublicSubpages().then((m) => ({ default: m.SchoolsIndexView }))
+);
+const SchoolDetailView = lazy(() =>
+  loadPublicSubpages().then((m) => ({ default: m.SchoolDetailView }))
+);
+const AdmissionsView = lazy(() =>
+  loadPublicSubpages().then((m) => ({ default: m.AdmissionsView }))
+);
+const FeesView = lazy(() => loadPublicSubpages().then((m) => ({ default: m.FeesView })));
+const ResearchView = lazy(() => loadPublicSubpages().then((m) => ({ default: m.ResearchView })));
+const CampusLifeView = lazy(() =>
+  loadPublicSubpages().then((m) => ({ default: m.CampusLifeView }))
+);
+const LanguageCentreView = lazy(() =>
+  loadPublicSubpages().then((m) => ({ default: m.LanguageCentreView }))
+);
+const AboutView = lazy(() => loadPublicSubpages().then((m) => ({ default: m.AboutView })));
+const PublicAgentsView = lazy(() =>
+  loadPublicSubpages().then((m) => ({ default: m.PublicAgentsView }))
+);
+const ContactView = lazy(() => loadPublicSubpages().then((m) => ({ default: m.ContactView })));
+const PrivacyNoticeView = lazy(() =>
+  loadPublicSubpages().then((m) => ({ default: m.PrivacyNoticeView }))
+);
+const AccessibilityAndMobileView = lazy(() =>
+  loadPublicSubpages().then((m) => ({ default: m.AccessibilityAndMobileView }))
+);
+const NotFoundView = lazy(() => loadPublicSubpages().then((m) => ({ default: m.NotFoundView })));
+const NewsIndexView = lazy(() => loadNewsViews().then((m) => ({ default: m.NewsIndexView })));
+const ArticleDetailView = lazy(() =>
+  loadNewsViews().then((m) => ({ default: m.ArticleDetailView }))
+);
+const LegacyUrlMapView = lazy(loadLegacyUrlMapView);
+const DesignSystemView = lazy(loadDesignSystemView);
+const CommandPalette = lazy(loadCommandPalette);
+
 type AppMode = 'public' | 'portal';
+
+function RouteSkeleton() {
+  return (
+    <div className="ds-section mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8" aria-busy="true" aria-label="Loading view">
+      <div className="h-4 w-40 animate-pulse bg-[var(--bg-inset)]" />
+      <div className="mt-3 h-10 w-2/3 max-w-xl animate-pulse bg-[var(--bg-surface-alt)]" />
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="h-32 animate-pulse border border-[var(--border-subtle)] bg-[var(--bg-surface)]" />
+        <div className="h-32 animate-pulse border border-[var(--border-subtle)] bg-[var(--bg-surface)]" />
+        <div className="h-32 animate-pulse border border-[var(--border-subtle)] bg-[var(--bg-surface)]" />
+      </div>
+    </div>
+  );
+}
 
 function readInitialRoute(): {
   mode: AppMode;
@@ -70,27 +111,32 @@ function readInitialRoute(): {
   const tab = params.get('tab') || undefined;
 
   if (view === 'portal') {
-    const spec = ALL_SCREENS_134.find((s) => s.id === screen);
-    const portalRole: RoleId = spec && spec.role !== 'shared' ? spec.role : 'applicant';
+    const portalRole = inferRoleFromScreenId(screen);
     return { mode: 'portal', page: 'home', portalRole, portalScreen: screen };
   }
   if (queryPage) {
-    return { mode: 'public', page: queryPage, slug, tab, portalRole: 'applicant', portalScreen: 'A05' };
+    // Normalize legacy ?page=foundations alias to ?page=design-system
+    const normalizedPage = queryPage === 'foundations' ? 'design-system' : queryPage;
+    return {
+      mode: 'public',
+      page: normalizedPage,
+      slug,
+      tab,
+      portalRole: 'applicant',
+      portalScreen: 'A05',
+    };
   }
   const pathname = window.location.pathname;
   if (pathname && pathname !== '/') {
-    const resolved = resolvePublicRoute(pathname);
-    if (resolved.status === 200) {
-      return {
-        mode: 'public',
-        page: resolved.page,
-        slug: resolved.slug,
-        tab: resolved.tab,
-        portalRole: 'applicant',
-        portalScreen: 'A05',
-      };
-    }
-    return { mode: 'public', page: 'not-found', portalRole: 'applicant', portalScreen: 'A05' };
+    const resolved = resolveClientPathname(pathname);
+    return {
+      mode: 'public',
+      page: resolved.page,
+      slug: resolved.slug,
+      tab: resolved.tab,
+      portalRole: 'applicant',
+      portalScreen: 'A05',
+    };
   }
   return { mode: 'public', page: 'home', slug, tab, portalRole: 'applicant', portalScreen: 'A05' };
 }
@@ -132,6 +178,14 @@ export default function App() {
 
   const t = COPY[lang];
 
+  // Prefetch-on-intent triggers for heaviest user journeys
+  const prefetchPortal = useCallback(() => {
+    void loadPlatformPortal();
+  }, []);
+  const prefetchProgrammes = useCallback(() => {
+    void loadProgrammesView();
+  }, []);
+
   // Sync URL query params cleanly without page reload
   const pushUrl = useCallback((next: Record<string, string | undefined>) => {
     if (typeof window === 'undefined') return;
@@ -143,23 +197,43 @@ export default function App() {
     window.history.replaceState({}, '', qs ? `/?${qs}` : '/');
   }, []);
 
-  // Auth & Firestore initialization
+  // Deferred Firebase Auth & Firestore initialization (excluded from initial critical JS chunk)
   useEffect(() => {
-    void testFirestoreConnection();
-    const unsub = initAuthListener((authUser, token) => {
-      setUser(authUser);
-      setWorkspaceToken(token);
-      if (authUser) {
-        loadShortlist(authUser.uid)
-          .then((saved) => {
-            if (saved.length > 0) setShortlist(saved);
-          })
-          .catch(() => {
-            // fallback to local shortlist cleanly
-          });
+    let active = true;
+    let unsub: (() => void) | undefined;
+
+    const bootFirebase = async () => {
+      try {
+        const fb = await import('./lib/firebase');
+        if (!active) return;
+        void fb.testFirestoreConnection();
+        unsub = fb.initAuthListener((authUser, token) => {
+          setUser(authUser);
+          setWorkspaceToken(token);
+          if (authUser) {
+            fb.loadShortlist(authUser.uid)
+              .then((saved) => {
+                if (saved.length > 0) setShortlist(saved);
+              })
+              .catch(() => {
+                // fallback to local shortlist cleanly
+              });
+          }
+        });
+      } catch {
+        // non-blocking offline/guest fallback
       }
-    });
-    return () => unsub();
+    };
+
+    const timer = window.setTimeout(() => {
+      void bootFirebase();
+    }, 600);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+      unsub?.();
+    };
   }, []);
 
   // Global Cmd+K / Ctrl+K shortcut
@@ -182,12 +256,16 @@ export default function App() {
       // ignore
     }
     if (user) {
-      void persistUserPreferences({
-        uid: user.uid,
-        displayName: user.displayName || user.email || 'AUC User',
-        language: nextLang,
-        marketingConsent: false,
-      }).catch(() => {});
+      void import('./lib/firebase')
+        .then((fb) =>
+          fb.persistUserPreferences({
+            uid: user.uid,
+            displayName: user.displayName || user.email || 'AUC User',
+            language: nextLang,
+            marketingConsent: false,
+          })
+        )
+        .catch(() => {});
     }
   };
 
@@ -202,20 +280,23 @@ export default function App() {
         // ignore
       }
       if (user) {
-        void persistShortlist(user.uid, next).catch(() => {});
+        void import('./lib/firebase')
+          .then((fb) => fb.persistShortlist(user.uid, next))
+          .catch(() => {});
       }
       return next;
     });
   };
 
   const navigatePublic = (nextPage: string, nextSlug?: string, nextTab?: string) => {
+    const resolvedPage = nextPage === 'foundations' ? 'design-system' : nextPage;
     setMode('public');
-    setPage(nextPage);
+    setPage(resolvedPage);
     setSlug(nextSlug);
     setTab(nextTab);
     setMobileMenuOpen(false);
     pushUrl({
-      page: nextPage === 'home' ? undefined : nextPage,
+      page: resolvedPage === 'home' ? undefined : resolvedPage,
       slug: nextSlug,
       tab: nextTab,
       lang: lang === 'ms' ? 'ms' : undefined,
@@ -224,9 +305,7 @@ export default function App() {
   };
 
   const openPortal = (targetScreen = 'A02', targetRole?: RoleId, progSlug?: string) => {
-    const spec = ALL_SCREENS_134.find((s) => s.id === targetScreen);
-    const resolvedRole: RoleId =
-      targetRole || (spec && spec.role !== 'shared' ? spec.role : 'applicant');
+    const resolvedRole: RoleId = targetRole || inferRoleFromScreenId(targetScreen);
     setPortalRole(resolvedRole);
     setPortalScreen(targetScreen);
     setActivePortalContext({ role: resolvedRole, screenId: targetScreen });
@@ -238,12 +317,14 @@ export default function App() {
   };
 
   const handleSignIn = async () => {
+    const { signInWithGoogleWorkspace } = await import('./lib/firebase');
     const { user: signedUser, accessToken } = await signInWithGoogleWorkspace();
     setUser(signedUser);
     setWorkspaceToken(accessToken);
   };
 
   const handleSignOut = async () => {
+    const { signOutAccount } = await import('./lib/firebase');
     await signOutAccount();
     setUser(null);
     setWorkspaceToken(null);
@@ -273,27 +354,29 @@ export default function App() {
 
         {mode === 'portal' ? (
           <div id="main-content">
-            <PlatformPortal
-              key={`${portalRole}-${portalScreen}-${applyProgSlug || ''}`}
-              lang={lang}
-              initialRole={portalRole}
-              initialScreen={portalScreen}
-              initialProgrammeSlug={applyProgSlug}
-              user={user}
-              workspaceToken={workspaceToken}
-              themeController={themeController}
-              onContextChange={handlePortalContextChange}
-              onSignIn={handleSignIn}
-              onSignOut={handleSignOut}
-              onExitToPublic={() => navigatePublic('home')}
-              onOpenCommandPalette={() => setCmdOpen(true)}
-            />
+            <Suspense fallback={<RouteSkeleton />}>
+              <PlatformPortal
+                key={`${portalRole}-${portalScreen}-${applyProgSlug || ''}`}
+                lang={lang}
+                initialRole={portalRole}
+                initialScreen={portalScreen}
+                initialProgrammeSlug={applyProgSlug}
+                user={user}
+                workspaceToken={workspaceToken}
+                themeController={themeController}
+                onContextChange={handlePortalContextChange}
+                onSignIn={handleSignIn}
+                onSignOut={handleSignOut}
+                onExitToPublic={() => navigatePublic('home')}
+                onOpenCommandPalette={() => setCmdOpen(true)}
+              />
+            </Suspense>
           </div>
         ) : (
           <>
             {/* DESKTOP QUIET INSTITUTIONAL UTILITY STRIP (hidden on mobile to keep sticky header <15%) */}
             <div className="hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] lg:block">
-              <div className="mx-auto flex min-h-[48px] max-w-[1280px] items-center justify-between gap-4 px-8 py-1 text-xs text-[var(--text-secondary)]">
+              <div className="mx-auto flex min-h-[var(--control-h)] max-w-[1280px] items-center justify-between gap-4 px-8 py-1 text-xs text-[var(--text-secondary)]">
                 <div className="flex items-center gap-5">
                   <button type="button" onClick={() => navigatePublic('research')} className="hover:text-[var(--text-primary)]">
                     {t.subNav.research}
@@ -313,8 +396,8 @@ export default function App() {
                   <button type="button" onClick={() => navigatePublic('contact')} className="hover:text-[var(--text-primary)]">
                     {t.subNav.contact}
                   </button>
-                  <button type="button" onClick={() => navigatePublic('accessibility')} className="hover:text-[var(--text-primary)]">
-                    Foundations
+                  <button type="button" onClick={() => navigatePublic('design-system')} className="hover:text-[var(--text-primary)]">
+                    Design System
                   </button>
                 </div>
 
@@ -322,7 +405,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setCmdOpen(true)}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    className="inline-flex min-h-[var(--control-h)] items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   >
                     <Search className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t.subNav.search} (⌘K)</span>
@@ -402,6 +485,8 @@ export default function App() {
                         key={item.id}
                         type="button"
                         onClick={() => navigatePublic(item.id)}
+                        onMouseEnter={item.id === 'programmes' ? prefetchProgrammes : undefined}
+                        onFocus={item.id === 'programmes' ? prefetchProgrammes : undefined}
                         className={`shrink-0 whitespace-nowrap py-2 text-sm transition-colors ${
                           active
                             ? 'border-b-2 border-[var(--accent)] font-medium text-[var(--accent)]'
@@ -419,6 +504,8 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => openPortal('A02', 'applicant')}
+                    onMouseEnter={prefetchPortal}
+                    onFocus={prefetchPortal}
                     className="ds-control inline-flex shrink-0 whitespace-nowrap items-center bg-[var(--accent-solid)] px-3 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] sm:px-4 sm:text-sm"
                   >
                     <span className="sm:hidden">AUC One</span>
@@ -429,6 +516,7 @@ export default function App() {
                     onClick={() => setMobileMenuOpen((v) => !v)}
                     aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                     aria-expanded={mobileMenuOpen}
+                    /* A11Y_TOUCH_FLOOR: 44x44 minimum mobile touch target (WCAG 2.5.8) */
                     className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] lg:hidden"
                   >
                     {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -446,7 +534,7 @@ export default function App() {
                         setMobileMenuOpen(false);
                         setCmdOpen(true);
                       }}
-                      className="inline-flex min-h-[44px] flex-1 items-center gap-2 border border-[var(--border-strong)] px-3 text-sm text-[var(--text-secondary)]"
+                      className="inline-flex min-h-[var(--control-h)] flex-1 items-center gap-2 border border-[var(--border-strong)] px-3 text-sm text-[var(--text-secondary)]"
                     >
                       <Search className="h-4 w-4" aria-hidden="true" />
                       <span>{t.subNav.search}</span>
@@ -455,7 +543,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => handleLanguageChange('en')}
-                        className={`min-h-[44px] px-3 text-xs font-medium ${
+                        className={`min-h-[var(--control-h)] px-3 text-xs font-medium ${
                           lang === 'en'
                             ? 'bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
                             : 'text-[var(--text-primary)]'
@@ -466,7 +554,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => handleLanguageChange('ms')}
-                        className={`min-h-[44px] px-3 text-xs font-medium ${
+                        className={`min-h-[var(--control-h)] px-3 text-xs font-medium ${
                           lang === 'ms'
                             ? 'bg-[var(--accent-solid)] text-[var(--accent-contrast)]'
                             : 'text-[var(--text-primary)]'
@@ -502,14 +590,15 @@ export default function App() {
                       { id: 'about', label: t.subNav.about },
                       { id: 'agents', label: t.subNav.agents },
                       { id: 'contact', label: t.subNav.contact },
-                      { id: 'accessibility', label: 'Foundations' },
+                      { id: 'design-system', label: 'Design System' },
+                      { id: 'accessibility', label: 'Accessibility' },
                       { id: 'url-map', label: t.subNav.urlMap },
                     ].map((link) => (
                       <button
                         key={link.id}
                         type="button"
                         onClick={() => navigatePublic(link.id)}
-                        className="min-h-[44px] border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-left text-sm font-medium text-[var(--text-primary)]"
+                        className="min-h-[var(--control-h)] border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-left text-sm font-medium text-[var(--text-primary)]"
                       >
                         {link.label}
                       </button>
@@ -521,7 +610,7 @@ export default function App() {
 
             {/* MAIN PUBLIC CONTENT ROUTER */}
             <main id="main-content" className="min-h-[70vh]">
-              {page === 'home' && (
+              {page === 'home' ? (
                 <PublicHome
                   lang={lang}
                   shortlist={shortlist}
@@ -529,123 +618,138 @@ export default function App() {
                   onNavigatePage={(p, s) => navigatePublic(p, s)}
                   onStartApply={(progSlug) => openPortal('A05', 'applicant', progSlug)}
                   onOpenSearch={() => setCmdOpen(true)}
+                  onPrefetchProgrammes={prefetchProgrammes}
+                  onPrefetchPortal={prefetchPortal}
                 />
+              ) : (
+                <Suspense fallback={<RouteSkeleton />}>
+                  {page === 'programmes' && (
+                    <ProgrammesIndex
+                      lang={lang}
+                      shortlist={shortlist}
+                      onToggleShortlist={handleToggleShortlist}
+                      onSelectProgramme={(s) => navigatePublic('programme', s)}
+                      onStartApply={(s) => openPortal('A05', 'applicant', s)}
+                    />
+                  )}
+                  {page === 'programme' && (
+                    <ProgrammeDetail
+                      programme={selectedProgramme}
+                      lang={lang}
+                      isShortlisted={shortlist.includes(selectedProgramme.slug)}
+                      onToggleShortlist={handleToggleShortlist}
+                      onBack={() => navigatePublic('programmes')}
+                      onSelectSchool={(s) => navigatePublic('school', s)}
+                      onStartApply={(s) => openPortal('A05', 'applicant', s)}
+                    />
+                  )}
+                  {page === 'schools' && (
+                    <SchoolsIndexView lang={lang} onNavigatePage={navigatePublic} />
+                  )}
+                  {page === 'school' && (
+                    <SchoolDetailView
+                      slug={slug || 'visual-communication'}
+                      lang={lang}
+                      onNavigatePage={navigatePublic}
+                      onStartApply={(s) => openPortal('A05', 'applicant', s)}
+                    />
+                  )}
+                  {page === 'admissions' && (
+                    <AdmissionsView
+                      lang={lang}
+                      initialTab={tab}
+                      onStartApply={(s) => openPortal('A05', 'applicant', s)}
+                      onNavigatePage={navigatePublic}
+                    />
+                  )}
+                  {page === 'fees' && (
+                    <FeesView
+                      lang={lang}
+                      initialTab={tab}
+                      onOpenPortal={(scr) => openPortal(scr || 'S08', 'student')}
+                      onNavigatePage={navigatePublic}
+                    />
+                  )}
+                  {page === 'news' && (
+                    <NewsIndexView lang={lang} onNavigatePage={navigatePublic} />
+                  )}
+                  {page === 'article' && (
+                    <ArticleDetailView
+                      slug={slug || 'auc-one-unified-platform-launch-2026'}
+                      lang={lang}
+                      onNavigatePage={navigatePublic}
+                    />
+                  )}
+                  {page === 'research' && <ResearchView lang={lang} />}
+                  {page === 'campus-life' && (
+                    <CampusLifeView
+                      lang={lang}
+                      onOpenPortal={(scr) => openPortal(scr || 'S15', 'student')}
+                    />
+                  )}
+                  {page === 'language-centre' && (
+                    <LanguageCentreView
+                      lang={lang}
+                      onStartApply={(s) => openPortal('A05', 'applicant', s)}
+                    />
+                  )}
+                  {page === 'about' && (
+                    <AboutView lang={lang} onNavigatePage={navigatePublic} />
+                  )}
+                  {page === 'agents' && (
+                    <PublicAgentsView
+                      lang={lang}
+                      currentUid={user?.uid}
+                      onOpenPortal={(scr) => openPortal(scr || 'G02', 'agent')}
+                    />
+                  )}
+                  {page === 'contact' && <ContactView currentUid={user?.uid} />}
+                  {page === 'privacy' && <PrivacyNoticeView />}
+                  {page === 'accessibility' && (
+                    <AccessibilityAndMobileView onNavigatePage={navigatePublic} />
+                  )}
+                  {(page === 'design-system' || page === 'foundations') && (
+                    <DesignSystemView
+                      activeTheme={themeController.resolvedTheme}
+                      activeDensity={themeController.density}
+                      onNavigatePage={navigatePublic}
+                    />
+                  )}
+                  {page === 'url-map' && <LegacyUrlMapView onNavigatePage={navigatePublic} />}
+                  {page === 'search' && (
+                    <ProgrammesIndex
+                      lang={lang}
+                      shortlist={shortlist}
+                      onToggleShortlist={handleToggleShortlist}
+                      onSelectProgramme={(s) => navigatePublic('programme', s)}
+                      onStartApply={(s) => openPortal('A05', 'applicant', s)}
+                    />
+                  )}
+                  {![
+                    'home',
+                    'programmes',
+                    'programme',
+                    'schools',
+                    'school',
+                    'admissions',
+                    'fees',
+                    'news',
+                    'article',
+                    'research',
+                    'campus-life',
+                    'language-centre',
+                    'about',
+                    'agents',
+                    'contact',
+                    'privacy',
+                    'accessibility',
+                    'design-system',
+                    'foundations',
+                    'url-map',
+                    'search',
+                  ].includes(page) && <NotFoundView onNavigatePage={navigatePublic} />}
+                </Suspense>
               )}
-              {page === 'programmes' && (
-                <ProgrammesIndex
-                  lang={lang}
-                  shortlist={shortlist}
-                  onToggleShortlist={handleToggleShortlist}
-                  onSelectProgramme={(s) => navigatePublic('programme', s)}
-                  onStartApply={(s) => openPortal('A05', 'applicant', s)}
-                />
-              )}
-              {page === 'programme' && (
-                <ProgrammeDetail
-                  programme={selectedProgramme}
-                  lang={lang}
-                  isShortlisted={shortlist.includes(selectedProgramme.slug)}
-                  onToggleShortlist={handleToggleShortlist}
-                  onBack={() => navigatePublic('programmes')}
-                  onSelectSchool={(s) => navigatePublic('school', s)}
-                  onStartApply={(s) => openPortal('A05', 'applicant', s)}
-                />
-              )}
-              {page === 'schools' && (
-                <SchoolsIndexView lang={lang} onNavigatePage={navigatePublic} />
-              )}
-              {page === 'school' && (
-                <SchoolDetailView
-                  slug={slug || 'visual-communication'}
-                  lang={lang}
-                  onNavigatePage={navigatePublic}
-                  onStartApply={(s) => openPortal('A05', 'applicant', s)}
-                />
-              )}
-              {page === 'admissions' && (
-                <AdmissionsView
-                  lang={lang}
-                  initialTab={tab}
-                  onStartApply={(s) => openPortal('A05', 'applicant', s)}
-                  onNavigatePage={navigatePublic}
-                />
-              )}
-              {page === 'fees' && (
-                <FeesView
-                  lang={lang}
-                  initialTab={tab}
-                  onOpenPortal={(scr) => openPortal(scr || 'S08', 'student')}
-                  onNavigatePage={navigatePublic}
-                />
-              )}
-              {page === 'news' && (
-                <NewsIndexView lang={lang} onNavigatePage={navigatePublic} />
-              )}
-              {page === 'article' && (
-                <ArticleDetailView
-                  slug={slug || 'auc-one-unified-platform-launch-2026'}
-                  lang={lang}
-                  onNavigatePage={navigatePublic}
-                />
-              )}
-              {page === 'research' && <ResearchView lang={lang} />}
-              {page === 'campus-life' && (
-                <CampusLifeView
-                  lang={lang}
-                  onOpenPortal={(scr) => openPortal(scr || 'S15', 'student')}
-                />
-              )}
-              {page === 'language-centre' && (
-                <LanguageCentreView
-                  lang={lang}
-                  onStartApply={(s) => openPortal('A05', 'applicant', s)}
-                />
-              )}
-              {page === 'about' && (
-                <AboutView lang={lang} onNavigatePage={navigatePublic} />
-              )}
-              {page === 'agents' && (
-                <PublicAgentsView
-                  lang={lang}
-                  currentUid={user?.uid}
-                  onOpenPortal={(scr) => openPortal(scr || 'G02', 'agent')}
-                />
-              )}
-              {page === 'contact' && <ContactView currentUid={user?.uid} />}
-              {page === 'privacy' && <PrivacyNoticeView />}
-              {(page === 'accessibility' || page === 'foundations') && <AccessibilityAndMobileView />}
-              {page === 'url-map' && <LegacyUrlMapView onNavigatePage={navigatePublic} />}
-              {page === 'search' && (
-                <ProgrammesIndex
-                  lang={lang}
-                  shortlist={shortlist}
-                  onToggleShortlist={handleToggleShortlist}
-                  onSelectProgramme={(s) => navigatePublic('programme', s)}
-                  onStartApply={(s) => openPortal('A05', 'applicant', s)}
-                />
-              )}
-              {![
-                'home',
-                'programmes',
-                'programme',
-                'schools',
-                'school',
-                'admissions',
-                'fees',
-                'news',
-                'article',
-                'research',
-                'campus-life',
-                'language-centre',
-                'about',
-                'agents',
-                'contact',
-                'privacy',
-                'accessibility',
-                'foundations',
-                'url-map',
-                'search',
-              ].includes(page) && <NotFoundView onNavigatePage={navigatePublic} />}
             </main>
 
             {/* INSTITUTIONAL FOOTER */}
@@ -679,7 +783,17 @@ export default function App() {
                     Study at ALFA
                   </h3>
                   <ul className="mt-3 space-y-2 text-xs text-[var(--text-chrome-muted)]">
-                    <li><button type="button" onClick={() => navigatePublic('programmes')} className="hover:text-[var(--text-chrome)]">All 62 Programmes</button></li>
+                    <li>
+                      <button
+                        type="button"
+                        onClick={() => navigatePublic('programmes')}
+                        onMouseEnter={prefetchProgrammes}
+                        onFocus={prefetchProgrammes}
+                        className="hover:text-[var(--text-chrome)]"
+                      >
+                        All 62 Programmes
+                      </button>
+                    </li>
                     <li><button type="button" onClick={() => navigatePublic('schools')} className="hover:text-[var(--text-chrome)]">8 Specialist Schools</button></li>
                     <li><button type="button" onClick={() => navigatePublic('admissions')} className="hover:text-[var(--text-chrome)]">Local &amp; International Admissions</button></li>
                     <li><button type="button" onClick={() => navigatePublic('fees')} className="hover:text-[var(--text-chrome)]">Fees &amp; Billplz Guide</button></li>
@@ -705,11 +819,32 @@ export default function App() {
                     AUC One Platform &amp; Compliance
                   </h3>
                   <ul className="mt-3 space-y-2 text-xs text-[var(--text-chrome-muted)]">
-                    <li><button type="button" onClick={() => openPortal('A05', 'applicant')} className="hover:text-[var(--text-chrome)]">Applicant Portal (Journey F1)</button></li>
-                    <li><button type="button" onClick={() => openPortal('S01', 'student')} className="hover:text-[var(--text-chrome)]">Student &amp; Staff Portal (11 Roles)</button></li>
+                    <li>
+                      <button
+                        type="button"
+                        onClick={() => openPortal('A05', 'applicant')}
+                        onMouseEnter={prefetchPortal}
+                        onFocus={prefetchPortal}
+                        className="hover:text-[var(--text-chrome)]"
+                      >
+                        Applicant Portal (Journey F1)
+                      </button>
+                    </li>
+                    <li>
+                      <button
+                        type="button"
+                        onClick={() => openPortal('S01', 'student')}
+                        onMouseEnter={prefetchPortal}
+                        onFocus={prefetchPortal}
+                        className="hover:text-[var(--text-chrome)]"
+                      >
+                        Student &amp; Staff Portal (11 Roles)
+                      </button>
+                    </li>
                     <li><button type="button" onClick={() => navigatePublic('url-map')} className="hover:text-[var(--text-chrome)]">212 Legacy URL Migration Map</button></li>
                     <li><button type="button" onClick={() => navigatePublic('privacy')} className="hover:text-[var(--text-chrome)]">PDPA 2010 Privacy Notice</button></li>
-                    <li><button type="button" onClick={() => navigatePublic('accessibility')} className="hover:text-[var(--text-chrome)]">Foundations, WCAG 2.2 AA &amp; Mobile</button></li>
+                    <li><button type="button" onClick={() => navigatePublic('accessibility')} className="hover:text-[var(--text-chrome)]">WCAG 2.2 AA &amp; Mobile Architecture</button></li>
+                    <li><button type="button" onClick={() => navigatePublic('design-system')} className="hover:text-[var(--text-chrome)]">Design system reference</button></li>
                   </ul>
                 </div>
               </div>
@@ -723,28 +858,32 @@ export default function App() {
           </>
         )}
 
-        {/* GLOBAL COMMAND PALETTE (⌘K) */}
-        <CommandPalette
-          open={cmdOpen}
-          onClose={() => setCmdOpen(false)}
-          lang={lang}
-          onSelectProgramme={(s) => {
-            setCmdOpen(false);
-            navigatePublic('programme', s);
-          }}
-          onSelectSchool={(s) => {
-            setCmdOpen(false);
-            navigatePublic('school', s);
-          }}
-          onSelectArticle={(s) => {
-            setCmdOpen(false);
-            navigatePublic('article', s);
-          }}
-          onSelectPortalScreen={(r, scr) => {
-            setCmdOpen(false);
-            openPortal(scr, r);
-          }}
-        />
+        {/* GLOBAL COMMAND PALETTE (⌘K) — Lazy-loaded only when opened */}
+        {cmdOpen && (
+          <Suspense fallback={null}>
+            <CommandPalette
+              open={cmdOpen}
+              onClose={() => setCmdOpen(false)}
+              lang={lang}
+              onSelectProgramme={(s) => {
+                setCmdOpen(false);
+                navigatePublic('programme', s);
+              }}
+              onSelectSchool={(s) => {
+                setCmdOpen(false);
+                navigatePublic('school', s);
+              }}
+              onSelectArticle={(s) => {
+                setCmdOpen(false);
+                navigatePublic('article', s);
+              }}
+              onSelectPortalScreen={(r, scr) => {
+                setCmdOpen(false);
+                openPortal(scr, r);
+              }}
+            />
+          </Suspense>
+        )}
       </div>
     </ErrorBoundary>
   );

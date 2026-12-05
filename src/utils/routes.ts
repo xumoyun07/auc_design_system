@@ -591,6 +591,22 @@ const STATIC_SECTIONS: Record<string, StaticSectionSpec> = {
       'AUC One is engineered to meet WCAG 2.2 Level AA contrast, keyboard navigation, and mobile touch-target standards.',
     ],
   },
+  '/design-system': {
+    page: 'design-system',
+    heading: 'AUC One Design System Reference',
+    description: 'Semantic colour tokens, typography scale, density controls, component library, and interactive institutional patterns across Light and Dark themes.',
+    paragraphs: [
+      'Complete reference for ALFA University College foundations, components, institutional patterns, and live theme/density tokens.',
+    ],
+  },
+  '/foundations': {
+    page: 'design-system',
+    heading: 'AUC One Design System Reference',
+    description: 'Semantic colour tokens, typography scale, density controls, component library, and interactive institutional patterns across Light and Dark themes.',
+    paragraphs: [
+      'Complete reference for ALFA University College foundations, components, institutional patterns, and live theme/density tokens.',
+    ],
+  },
   '/legacy-map': {
     page: 'legacy-map',
     heading: `Complete ${LEGACY_URL_MAP.length} Legacy URL Map`,

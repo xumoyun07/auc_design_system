@@ -17,7 +17,7 @@ import {
   type Programme,
   type StudyLevel,
   type StudyMode,
-} from '../data/programmes';
+} from '../data/catalog';
 import {
   COPY,
   formatCurrencyMYR,
@@ -237,7 +237,7 @@ export function ProgrammesIndex({
               type="button"
               onClick={() => setCompareOpen(false)}
               aria-label="Close comparison table"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              className="inline-flex min-h-[var(--control-h)] min-w-[var(--control-h)] items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
