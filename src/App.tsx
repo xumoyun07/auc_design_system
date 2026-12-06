@@ -13,8 +13,17 @@ import {
   PROGRAMMES,
 } from './data/catalog';
 import type { RoleId } from './data/platformData';
-import { inferRoleFromScreenId, resolveClientPathname } from './utils/clientRoute';
+import { buildPublicPath, inferRoleFromScreenId, resolveClientPathname } from './utils/clientRoute';
+import { stripBase, withBase } from './utils/basePath';
+import type { HomeNewsData, NewsIndexData } from './utils/newsMap';
+import type { NewsArticle, Programme } from './data/catalog';
+import type { SchoolDetailData } from './utils/catalogMap';
+import type { CatalogIndexData } from './server/publicCatalog';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { PageFigure } from './components/PageFigure';
+import { PortalLogin } from './components/PortalLogin';
+import { NavWedgeLines } from './components/NavWedgeLines';
+import { NavMobileAccents } from './components/NavMobileAccents';
 import { PublicHome } from './components/PublicHome';
 import { ThemeDensityControls } from './components/ThemeDensityControls';
 import { useThemeAndDensity } from './utils/theme';
@@ -92,7 +101,7 @@ function RouteSkeleton() {
   );
 }
 
-function readInitialRoute(): {
+function readInitialRoute(rawUrl?: string): {
   mode: AppMode;
   page: string;
   slug?: string;
@@ -100,10 +109,11 @@ function readInitialRoute(): {
   portalRole: RoleId;
   portalScreen: string;
 } {
-  if (typeof window === 'undefined') {
+  if (typeof window === 'undefined' && !rawUrl) {
     return { mode: 'public', page: 'home', portalRole: 'applicant', portalScreen: 'A05' };
   }
-  const params = new URLSearchParams(window.location.search);
+  const source = rawUrl ? new URL(rawUrl, 'http://ssr.local') : new URL(window.location.href);
+  const params = new URLSearchParams(source.search);
   const view = params.get('view');
   const screen = params.get('screen') || 'A05';
   const queryPage = params.get('page');
@@ -126,7 +136,7 @@ function readInitialRoute(): {
       portalScreen: 'A05',
     };
   }
-  const pathname = window.location.pathname;
+  const pathname = stripBase(source.pathname).replace(/^\/(en|ms)(?=\/|$)/i, '') || '/';
   if (pathname && pathname !== '/') {
     const resolved = resolveClientPathname(pathname);
     return {
@@ -141,9 +151,31 @@ function readInitialRoute(): {
   return { mode: 'public', page: 'home', slug, tab, portalRole: 'applicant', portalScreen: 'A05' };
 }
 
-export default function App() {
-  const initial = readInitialRoute();
-  const [lang, setLang] = useState<Language>(getInitialLanguage);
+export default function App({
+  initialUrl,
+  initialLang,
+  initialThemeChoice,
+  initialDensity,
+  homeNews,
+  newsIndex,
+  newsArticle,
+  programmeDetail,
+  schoolDetail,
+  catalogIndex,
+}: {
+  initialUrl?: string;
+  initialLang?: Language;
+  initialThemeChoice?: 'light' | 'dark' | 'system' | null;
+  initialDensity?: 'comfortable' | 'compact' | null;
+  homeNews?: HomeNewsData | null;
+  newsIndex?: NewsIndexData | null;
+  newsArticle?: NewsArticle | null;
+  programmeDetail?: Programme | null;
+  schoolDetail?: SchoolDetailData | null;
+  catalogIndex?: CatalogIndexData | null;
+} = {}) {
+  const initial = readInitialRoute(initialUrl);
+  const [lang, setLang] = useState<Language>(initialLang ?? getInitialLanguage);
   const [mode, setMode] = useState<AppMode>(initial.mode);
   const [page, setPage] = useState<string>(initial.page);
   const [slug, setSlug] = useState<string | undefined>(initial.slug);
@@ -156,18 +188,23 @@ export default function App() {
   });
   const [applyProgSlug, setApplyProgSlug] = useState<string | undefined>(undefined);
 
-  const themeController = useThemeAndDensity({
-    shell: mode,
-    role: activePortalContext.role,
-    screenId: activePortalContext.screenId,
-  });
+  const themeController = useThemeAndDensity(
+    {
+      shell: mode,
+      role: activePortalContext.role,
+      screenId: activePortalContext.screenId,
+    },
+    { themeChoice: initialThemeChoice, density: initialDensity }
+  );
 
   const [shortlist, setShortlist] = useState<string[]>(() => {
+    const fallback = ['diploma-in-pharmacy', 'bachelor-of-software-engineering-hons'];
+    if (typeof window === 'undefined') return fallback;
     try {
       const saved = window.localStorage.getItem('auc_one_shortlist');
-      return saved ? JSON.parse(saved) : ['diploma-in-pharmacy', 'bachelor-of-software-engineering-hons'];
+      return saved ? JSON.parse(saved) : fallback;
     } catch {
-      return ['diploma-in-pharmacy', 'bachelor-of-software-engineering-hons'];
+      return fallback;
     }
   });
 
@@ -196,8 +233,17 @@ export default function App() {
       if (v) params.set(k, v);
     }
     const qs = params.toString();
-    window.history.replaceState({}, '', qs ? `/?${qs}` : '/');
-  }, []);
+    const base = withBase(lang === 'ms' ? '/ms' : '/en');
+    window.history.replaceState({}, '', qs ? `${base}/?${qs}` : base);
+  }, [lang]);
+
+  // Language switch rewrites the locale prefix without losing the current view.
+  const syncLocalePrefix = (nextLang: Language) => {
+    if (typeof window === 'undefined') return;
+    const base = withBase(nextLang === 'ms' ? '/ms' : '/en');
+    const bare = stripBase(window.location.pathname).replace(/^\/(en|ms)(?=\/|$)/i, '') || '/';
+    window.history.replaceState({}, '', base + (bare === '/' ? '' : bare) + (window.location.search || ''));
+  };
 
   // On-demand Firebase Auth listener — NEVER loaded on public pages or initial render.
   // Invoked only when the user opens Workspace & AI Hub or triggers Google Sign-In.
@@ -246,6 +292,7 @@ export default function App() {
 
   const handleLanguageChange = (nextLang: Language) => {
     setLang(nextLang);
+    syncLocalePrefix(nextLang);
     try {
       window.localStorage.setItem(LANG_STORAGE_KEY, nextLang);
     } catch {
@@ -291,12 +338,11 @@ export default function App() {
     setSlug(nextSlug);
     setTab(nextTab);
     setMobileMenuOpen(false);
-    pushUrl({
-      page: resolvedPage === 'home' ? undefined : resolvedPage,
-      slug: nextSlug,
-      tab: nextTab,
-      lang: lang === 'ms' ? 'ms' : undefined,
-    });
+    if (typeof window !== 'undefined') {
+      const targetPath = buildPublicPath(resolvedPage, nextSlug, nextTab);
+      const base = withBase(lang === 'ms' ? '/ms' : '/en');
+      window.history.replaceState({}, '', base + (targetPath === '/' ? '' : targetPath));
+    }
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
@@ -349,9 +395,42 @@ export default function App() {
     );
   }, []);
 
-  const selectedProgramme = slug
-    ? PROGRAMMES.find((p) => p.slug === slug) ?? PROGRAMMES[0]
-    : PROGRAMMES[0];
+  const [clientProgramme, setClientProgramme] = useState<Programme | null>(null);
+  const [clientSchool, setClientSchool] = useState<SchoolDetailData | null>(null);
+
+  useEffect(() => {
+    if (mode !== 'public' || page !== 'programme' || !slug || programmeDetail) return;
+    let cancelled = false;
+    fetch('/api/public/programme/' + encodeURIComponent(slug))
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: Programme | null) => {
+        if (!cancelled && data && data.slug === slug) setClientProgramme(data);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [mode, page, slug, programmeDetail]);
+
+  useEffect(() => {
+    if (mode !== 'public' || page !== 'school' || !slug || schoolDetail) return;
+    let cancelled = false;
+    fetch('/api/public/school/' + encodeURIComponent(slug))
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: SchoolDetailData | null) => {
+        if (!cancelled && data && data.school?.slug === slug) setClientSchool(data);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [mode, page, slug, schoolDetail]);
+
+  const selectedProgramme =
+    (clientProgramme && clientProgramme.slug === slug ? clientProgramme : programmeDetail) ??
+    (slug ? PROGRAMMES.find((p) => p.slug === slug) ?? PROGRAMMES[0] : PROGRAMMES[0]);
+  const effectiveSchoolDetail =
+    clientSchool && clientSchool.school?.slug === slug ? clientSchool : schoolDetail;
 
   return (
     <ErrorBoundary onReset={() => navigatePublic('home')}>
@@ -364,6 +443,7 @@ export default function App() {
         </a>
 
         {mode === 'portal' ? (
+          user ? (
           <div id="main-content">
             <Suspense fallback={<RouteSkeleton />}>
               <PlatformPortal
@@ -386,11 +466,27 @@ export default function App() {
               />
             </Suspense>
           </div>
+          ) : (
+            <PortalLogin
+              resolvedTheme={themeController.resolvedTheme}
+              onGoogleSignIn={handleSignIn}
+              onExitToPublic={() => navigatePublic('home')}
+              onChooseAudience={(audience) => {
+                if (audience === 'student') {
+                  setPortalRole('student');
+                  setPortalScreen('S01');
+                } else {
+                  setPortalRole('lecturer');
+                  setPortalScreen('L01');
+                }
+              }}
+            />
+          )
         ) : (
           <>
             {/* DESKTOP QUIET INSTITUTIONAL UTILITY STRIP (hidden on mobile to keep sticky header <15%) */}
-            <div className="hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] lg:block">
-              <div className="mx-auto flex min-h-[var(--control-h)] max-w-[1280px] items-center justify-between gap-4 px-8 py-1 text-xs text-[var(--text-secondary)]">
+            <div className="hidden border-b border-[var(--border-subtle)] bg-[var(--bg-page)] lg:block">
+              <div className="mx-auto flex h-6 max-w-[1280px] items-center justify-between gap-4 px-8 text-[12px] font-normal text-[var(--text-secondary)]">
                 <div className="flex items-center gap-5">
                   <button type="button" onClick={() => navigatePublic('research')} className="hover:text-[var(--text-primary)]">
                     {t.subNav.research}
@@ -407,24 +503,12 @@ export default function App() {
                   <button type="button" onClick={() => navigatePublic('agents')} className="hover:text-[var(--text-primary)]">
                     {t.subNav.agents}
                   </button>
-                  <button type="button" onClick={() => navigatePublic('contact')} className="hover:text-[var(--text-primary)]">
-                    {t.subNav.contact}
-                  </button>
                   <button type="button" onClick={() => navigatePublic('design-system')} className="hover:text-[var(--text-primary)]">
                     Design System
                   </button>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setCmdOpen(true)}
-                    className="inline-flex min-h-[var(--control-h)] items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                  >
-                    <Search className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{t.subNav.search} (⌘K)</span>
-                  </button>
-                  <span aria-hidden="true" className="text-[var(--border-strong)]">|</span>
                   <div role="group" aria-label="Language" className="flex items-center gap-1.5">
                     <button
                       type="button"
@@ -449,30 +533,50 @@ export default function App() {
                     onChangeTheme={themeController.setThemeChoice}
                     density={themeController.density}
                     onChangeDensity={themeController.setDensity}
+                    compact
                   />
                 </div>
               </div>
             </div>
 
             {/* STRICT 3-ZONE TOP HEADER BAR (Brand — 5 Primary Links — Single Portal CTA) */}
-            <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]">
-              <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:gap-8 lg:px-8">
+            <header className="relative sticky top-0 z-30 overflow-hidden border-2 border-[var(--accent)] bg-[var(--bg-surface)]">
+              {/* Crimson end blocks: original shape, size and colour, no lines inside */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 z-0 hidden w-16 lg:block"
+                style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)', background: 'var(--accent-solid)' }}
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-16 lg:block"
+                style={{ clipPath: 'polygon(100% 100%, 100% 0, 0 100%)', background: 'var(--accent-solid)' }}
+              />
+              {/* Mobile-only compact corner accents (desktop blocks are hidden below lg) */}
+              <NavMobileAccents />
+              {/* Separate decorative lines on the white surface, flush to the diagonal cut */}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-0 hidden w-[150px] overflow-hidden lg:block">
+                <NavWedgeLines side="left" />
+              </div>
+              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[150px] overflow-hidden lg:block">
+                <NavWedgeLines side="right" />
+              </div>
+              <div className="relative z-10 mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:gap-8 lg:pl-[160px] lg:pr-[160px]">
                 {/* Zone 1: Official ALFA University College Brand Mark */}
                 <button
                   type="button"
                   onClick={() => navigatePublic('home')}
                   className="flex min-w-0 shrink-0 items-center gap-2.5 whitespace-nowrap text-left"
                 >
-                  <span className="inline-flex shrink-0 items-center bg-[var(--bg-chrome)] px-2.5 py-1.5">
-                    <img
-                      src={OFFICIAL_BRAND_ASSETS.logoWhiteWeb}
-                      alt="ALFA University College"
-                      className="h-7 w-auto sm:h-8"
-                    />
-                  </span>
-                  <span className="hidden border-l border-[var(--border-strong)] pl-2.5 text-xs font-medium tracking-wide text-[var(--text-secondary)] xl:inline">
-                    {INSTITUTION_PROFILE.motto}
-                  </span>
+                  <img
+                    src={
+                      themeController.resolvedTheme === 'dark'
+                        ? OFFICIAL_BRAND_ASSETS.logoWhite
+                        : OFFICIAL_BRAND_ASSETS.logoBlack
+                    }
+                    alt="ALFA University College"
+                    className="h-8 w-auto shrink-0 sm:h-9"
+                  />
                 </button>
 
                 {/* Zone 2: 5 Primary Editorial Links (Desktop) */}
@@ -482,13 +586,15 @@ export default function App() {
                 >
                   {(
                     [
+                      { id: 'home', label: t.nav.home },
                       { id: 'programmes', label: t.nav.programmes },
                       { id: 'schools', label: t.nav.schools },
                       { id: 'admissions', label: t.nav.admissions },
                       { id: 'fees', label: t.nav.fees },
                       { id: 'news', label: t.nav.news },
+                      { id: 'contact', label: t.subNav.contact },
                     ] as const
-                  ).map((item) => {
+                  ).map((item, index) => {
                     const active =
                       page === item.id ||
                       (item.id === 'programmes' && page === 'programme') ||
@@ -501,9 +607,13 @@ export default function App() {
                         onClick={() => navigatePublic(item.id)}
                         onMouseEnter={item.id === 'programmes' ? prefetchProgrammes : undefined}
                         onFocus={item.id === 'programmes' ? prefetchProgrammes : undefined}
-                        className={`shrink-0 whitespace-nowrap py-2 text-sm transition-colors ${
+                        className={`relative shrink-0 whitespace-nowrap py-2 text-[15px] font-medium tracking-[-0.01em] transition-colors ${
+                          index > 0
+                            ? "before:absolute before:-left-3.5 before:top-1/2 before:h-5 before:w-px before:-translate-y-1/2 before:bg-[var(--accent)]/40 before:content-['']"
+                            : ''
+                        } ${
                           active
-                            ? 'border-b-2 border-[var(--accent)] font-medium text-[var(--accent)]'
+                            ? 'border-b-2 border-[var(--accent)] text-[var(--accent)]'
                             : 'text-[var(--text-primary)] hover:text-[var(--accent)]'
                         }`}
                       >
@@ -515,6 +625,15 @@ export default function App() {
 
                 {/* Zone 3: Single Primary Portal CTA + Mobile Drawer Trigger */}
                 <div className="flex shrink-0 items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setCmdOpen(true)}
+                    aria-label={t.subNav.search}
+                    title={t.subNav.search + ' (⌘K)'}
+                    className="ds-control hidden h-[var(--control-h)] w-[var(--control-h)] shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-alt)] lg:inline-flex"
+                  >
+                    <Search className="h-4 w-4" aria-hidden="true" />
+                  </button>
                   <button
                     type="button"
                     onClick={() => openPortal('A02', 'applicant')}
@@ -593,6 +712,7 @@ export default function App() {
                   </div>
                   <nav aria-label="Mobile navigation" className="mt-4 grid grid-cols-2 gap-2">
                     {[
+                      { id: 'home', label: t.nav.home },
                       { id: 'programmes', label: t.nav.programmes },
                       { id: 'schools', label: t.nav.schools },
                       { id: 'admissions', label: t.nav.admissions },
@@ -631,7 +751,7 @@ export default function App() {
                   onToggleShortlist={handleToggleShortlist}
                   onNavigatePage={(p, s) => navigatePublic(p, s)}
                   onStartApply={(progSlug) => openPortal('A05', 'applicant', progSlug)}
-                  onOpenSearch={() => setCmdOpen(true)}
+                  news={homeNews}
                   onPrefetchProgrammes={prefetchProgrammes}
                   onPrefetchPortal={prefetchPortal}
                 />
@@ -640,6 +760,8 @@ export default function App() {
                   {page === 'programmes' && (
                     <ProgrammesIndex
                       lang={lang}
+                      programmes={catalogIndex?.programmes}
+                      schools={catalogIndex?.schools}
                       shortlist={shortlist}
                       onToggleShortlist={handleToggleShortlist}
                       onSelectProgramme={(s) => navigatePublic('programme', s)}
@@ -658,7 +780,12 @@ export default function App() {
                     />
                   )}
                   {page === 'schools' && (
-                    <SchoolsIndexView lang={lang} onNavigatePage={navigatePublic} />
+                    <SchoolsIndexView
+                      lang={lang}
+                      onNavigatePage={navigatePublic}
+                      programmes={catalogIndex?.programmes}
+                      schools={catalogIndex?.schools}
+                    />
                   )}
                   {page === 'school' && (
                     <SchoolDetailView
@@ -666,6 +793,7 @@ export default function App() {
                       lang={lang}
                       onNavigatePage={navigatePublic}
                       onStartApply={(s) => openPortal('A05', 'applicant', s)}
+                      detail={effectiveSchoolDetail}
                     />
                   )}
                   {page === 'admissions' && (
@@ -685,7 +813,7 @@ export default function App() {
                     />
                   )}
                   {page === 'news' && (
-                    <NewsIndexView lang={lang} onNavigatePage={navigatePublic} />
+                    <NewsIndexView lang={lang} onNavigatePage={navigatePublic} articles={newsIndex?.items} />
                   )}
                   {page === 'article' && (
                     <ArticleDetailView
@@ -764,6 +892,9 @@ export default function App() {
                   ].includes(page) && <NotFoundView onNavigatePage={navigatePublic} />}
                 </Suspense>
               )}
+              {page !== 'not-found' && page !== 'design-system' && page !== 'foundations' && (
+                <PageFigure page={page} />
+              )}
             </main>
 
             {/* INSTITUTIONAL FOOTER */}
@@ -771,7 +902,7 @@ export default function App() {
               <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-4 py-12 sm:px-6 md:grid-cols-4 lg:px-8">
                 <div>
                   <img
-                    src={OFFICIAL_BRAND_ASSETS.logoWhiteWeb}
+                    src={OFFICIAL_BRAND_ASSETS.logoWhite}
                     alt="ALFA University College"
                     className="h-11 w-auto"
                   />

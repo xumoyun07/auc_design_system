@@ -31,6 +31,11 @@ import {
 } from '../data/platformData';
 import { computeDeterministicSemanticMatch, semanticMatchProgrammes } from '../server/gemini';
 import { normalizeRoutePath, resolvePublicRoute } from './routes';
+import { pickLocale, splitLocalePath, stripLocaleFromUrl, withLocale } from './locale';
+import { buildPublicPath, resolveClientPathname } from './clientRoute';
+import { toNewsArticle, type PublicNewsRow } from './newsMap';
+import { toProgramme, toSchool, type ProgrammeRow, type SchoolRow } from './catalogMap';
+import { paginate } from './pagination';
 import { HOME_NEWS_PREVIEW, NEWS_TOTAL_COUNT } from '../data/homeNewsPreview';
 import {
   auditAllContrastPairs,
@@ -476,6 +481,224 @@ test('browser chrome theme-color, design-system route, and split home news previ
     !dsSrc.includes('platformData'),
     'DesignSystemView.tsx must not import platformData'
   );
+});
+test('locale routing: /en and /ms prefixes are split without touching lookalike paths', () => {
+  assert.deepEqual(splitLocalePath('/en/programmes'), { lang: 'en', path: '/programmes' });
+  assert.deepEqual(splitLocalePath('/ms'), { lang: 'ms', path: '/' });
+  assert.deepEqual(splitLocalePath('/ms/'), { lang: 'ms', path: '/' });
+  assert.deepEqual(splitLocalePath('/english'), { lang: null, path: '/english' });
+  assert.deepEqual(splitLocalePath('/EN/news/hari'), { lang: 'en', path: '/news/hari' });
+});
+
+test('locale negotiation prefers cookie, then Accept-Language, then English', () => {
+  assert.equal(pickLocale('ms', 'en-US'), 'ms');
+  assert.equal(pickLocale(undefined, 'ms-MY,ms;q=0.9,en;q=0.8'), 'ms');
+  assert.equal(pickLocale(undefined, 'en-GB,en;q=0.9'), 'en');
+  assert.equal(pickLocale(undefined, undefined), 'en');
+  assert.equal(pickLocale('en', 'ms-MY'), 'en');
+});
+
+test('pagination clamps pages and reports the visible range', () => {
+  assert.deepEqual(paginate(0, 1, 10), { page: 1, pageSize: 10, totalPages: 1, start: 0, from: 0, to: 0 });
+  assert.deepEqual(paginate(7, 1, 10), { page: 1, pageSize: 10, totalPages: 1, start: 0, from: 1, to: 7 });
+  const exact = paginate(10, 1, 10);
+  assert.equal(exact.totalPages, 1);
+  assert.equal(exact.to, 10);
+
+  const first = paginate(200, 1, 10);
+  assert.equal(first.page, 1);
+  assert.equal(first.totalPages, 20);
+  assert.equal(first.from, 1);
+  assert.equal(first.to, 10);
+
+  const middle = paginate(200, 7, 10);
+  assert.equal(middle.start, 60);
+  assert.equal(middle.from, 61);
+  assert.equal(middle.to, 70);
+
+  const overflow = paginate(62, 99, 10);
+  assert.equal(overflow.page, 7);
+  assert.equal(overflow.from, 61);
+  assert.equal(overflow.to, 62);
+
+  const resized = paginate(62, 4, 25);
+  assert.equal(resized.totalPages, 3);
+  assert.equal(resized.page, 3);
+  assert.equal(resized.from, 51);
+  assert.equal(resized.to, 62);
+
+  const guarded = paginate(5, 0, 0);
+  assert.equal(guarded.pageSize, 1);
+  assert.equal(guarded.page, 1);
+});
+test('catalogue rows map to the programme and school shapes used by templates', () => {
+  const programmeRow: ProgrammeRow = {
+    slug: 'diploma-in-graphic-design',
+    title: 'Diploma in Graphic Design',
+    school_slug: 'visual-communication',
+    level: 'Diploma',
+    duration: '2.5 Years (7 Semesters)',
+    credits: 90,
+    modes: ['On Campus'],
+    intakes: ['January'],
+    mqa_code: 'A5775',
+    fee_myr_per_year: 19800,
+    fee_usd_per_year: 3600,
+    deposit_myr: 3000,
+    english_requirement: 'IELTS 5.0',
+    entry_routes: ['SPM'],
+    semesters: [{ semester: 'Semester 1', modules: ['Drawing'] }],
+    careers: ['Designer'],
+    featured: true,
+    photo_slot: null,
+    photo_caption: 'Caption',
+    photo_placeholder: 'Brief',
+  };
+  const programme = toProgramme(programmeRow);
+  assert.equal(programme.slug, 'diploma-in-graphic-design');
+  assert.equal(programme.level, 'Diploma');
+  assert.deepEqual(programme.modes, ['On Campus']);
+  assert.deepEqual(programme.semesters[0].modules, ['Drawing']);
+  assert.equal(programme.photoSlot, undefined);
+  assert.equal(programme.feeUsdPerYear, 3600);
+
+  const unknownLevel = toProgramme({ ...programmeRow, level: 'Not a level' });
+  assert.equal(unknownLevel.level, 'Diploma');
+
+  const schoolRow: SchoolRow = {
+    slug: 'healthcare',
+    name: 'School of Healthcare',
+    name_ms: null,
+    summary: 'Summary',
+    summary_ms: null,
+    short_name: 'Healthcare',
+    dean: 'Prof. Dr. Rosnah',
+    dean_role: 'Dean',
+    hero_photo: null,
+    hero_caption: 'Caption',
+    hero_alt: 'Alt',
+    facilities: ['Pharmacy Lab'],
+    faculty: null,
+  };
+  const school = toSchool(schoolRow);
+  assert.equal(school.slug, 'healthcare');
+  assert.equal(school.nameMs, 'School of Healthcare');
+  assert.equal(school.summaryMs, 'Summary');
+  assert.deepEqual(school.facultyMembers, []);
+  assert.equal(school.heroPhoto, undefined);
+});
+test('published news rows map to the template article shape', () => {
+  const row: PublicNewsRow = {
+    slug: 'example-article',
+    source_slug: null,
+    source: null,
+    category: 'Highlights',
+    published_at: '2026-11-08',
+    author: null,
+    read_time: null,
+    image: null,
+    image_caption: null,
+    image_alt: null,
+    title: 'Example article title',
+    title_short: null,
+    excerpt: 'Example excerpt',
+    body: null,
+  };
+  const article = toNewsArticle(row);
+  assert.equal(article.slug, 'example-article');
+  assert.equal(article.sourceSlug, 'example-article');
+  assert.equal(article.source, 'alfa.edu.my WordPress archive');
+  assert.equal(article.title, 'Example article title');
+  assert.equal(article.titleShort, undefined);
+  assert.equal(article.date, '2026-11-08');
+  assert.deepEqual(article.body, []);
+  assert.equal(article.imageCaption, '');
+  assert.equal(article.imageAlt, '');
+
+  const full = toNewsArticle({
+    ...row,
+    source_slug: 'source-slug',
+    source: 'Source',
+    author: 'Author',
+    read_time: '6 min read',
+    image: '/img.jpg',
+    image_caption: 'Caption',
+    image_alt: 'Alt',
+    title_short: 'Short',
+    body: ['p1', 'p2'],
+  });
+  assert.equal(full.titleShort, 'Short');
+  assert.deepEqual(full.body, ['p1', 'p2']);
+  assert.equal(full.image, '/img.jpg');
+});
+test('212-URL legacy map resolves 192/15/5 and survives both locale prefixes', () => {
+  // 194 canonical keep pages minus the 2 news slugs that legacy-news-slugs.json merges = 192 live pages,
+  // 13 canonical merges + 2 news merges = 15 redirects, 5 retired = 410.
+  const newsRedirectSet = new Set(legacyNewsSlugsData.redirects.map((r) => normalizeRoutePath(r.legacyPath)));
+  let ok200 = 0;
+  let redirect301 = 0;
+  let gone410 = 0;
+  for (const entry of LEGACY_URL_MAP) {
+    const bare = resolvePublicRoute(entry.legacyPath);
+    const prefixedEn = resolvePublicRoute(splitLocalePath('/en' + entry.legacyPath).path);
+    const prefixedMs = resolvePublicRoute(splitLocalePath('/ms' + entry.legacyPath).path);
+    const expected = entry.action === '410 Gone' ? 410 : entry.action === '301 Redirect' ? 301 : (newsRedirectSet.has(normalizeRoutePath(entry.legacyPath)) ? 301 : 200);
+    assert.equal(bare.status, expected, 'status mismatch for ' + entry.legacyPath);
+    if (bare.status === 200) ok200 += 1;
+    else if (bare.status === 301) redirect301 += 1;
+    else if (bare.status === 410) gone410 += 1;
+    assert.equal(prefixedEn.status, bare.status, 'en prefix changed status for ' + entry.legacyPath);
+    assert.equal(prefixedMs.status, bare.status, 'ms prefix changed status for ' + entry.legacyPath);
+    if (bare.status === 301) {
+      const target = withLocale(bare.location, 'ms');
+      assert.ok(target.startsWith('/ms') || target.startsWith('/?'), 'unlocalised redirect target ' + target);
+    }
+  }
+  assert.equal(ok200, 192);
+  assert.equal(redirect301, 15);
+  assert.equal(gone410, 5);
+});
+test('clean paths round-trip through the client router', () => {
+  assert.equal(buildPublicPath('home'), '/');
+  assert.equal(buildPublicPath('programmes'), '/programmes');
+  assert.equal(buildPublicPath('programme', 'diploma-in-pharmacy'), '/programme/diploma-in-pharmacy');
+  assert.equal(buildPublicPath('school', 'healthcare'), '/school/healthcare');
+  assert.equal(buildPublicPath('article', 'hari-pelajar-bersama-sama-alfa-2021'), '/news/hari-pelajar-bersama-sama-alfa-2021');
+  assert.equal(buildPublicPath('fees', undefined, 'scholarships'), '/fees/scholarships');
+  assert.equal(buildPublicPath('admissions', undefined, 'local'), '/admissions/local');
+
+  const pages: Array<[string, string | undefined, string | undefined, string]> = [
+    ['home', undefined, undefined, 'home'],
+    ['programmes', undefined, undefined, 'programmes'],
+    ['programme', 'diploma-in-pharmacy', undefined, 'programme'],
+    ['school', 'healthcare', undefined, 'school'],
+    ['article', 'hari-pelajar-bersama-sama-alfa-2021', undefined, 'article'],
+    ['fees', undefined, 'scholarships', 'fees'],
+    ['admissions', undefined, 'local', 'admissions'],
+    ['contact', undefined, undefined, 'contact'],
+    ['privacy', undefined, undefined, 'privacy'],
+  ];
+  for (const [page, slug, tab, expected] of pages) {
+    const resolved = resolveClientPathname(buildPublicPath(page, slug, tab));
+    assert.equal(resolved.page, expected, 'round-trip failed for ' + page);
+  }
+});
+test('localised paths keep a single prefix and resolve to the same canonical route', () => {
+  assert.equal(withLocale('/programmes', 'ms'), '/ms/programmes');
+  assert.equal(withLocale('/', 'en'), '/en');
+  assert.equal(withLocale('/en/programmes', 'ms'), '/en/programmes');
+  assert.equal(withLocale('https://example.com/x', 'en'), 'https://example.com/x');
+  assert.equal(stripLocaleFromUrl('/ms/programmes?tab=all'), '/programmes?tab=all');
+
+  const bare = resolvePublicRoute('/programme/diploma-in-pharmacy');
+  assert.equal(bare.status, 200);
+  if (bare.status === 200) assert.equal(bare.page, 'programme');
+
+  const prefixed = splitLocalePath('/ms/programme/diploma-in-pharmacy');
+  const resolved = resolvePublicRoute(prefixed.path);
+  assert.equal(resolved.status, 200);
+  if (resolved.status === 200) assert.equal(resolved.page, 'programme');
+  assert.equal(prefixed.lang, 'ms');
 });
 
 

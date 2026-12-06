@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export type ThemeChoice = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
@@ -6,6 +6,19 @@ export type DensityMode = 'comfortable' | 'compact';
 
 export const THEME_STORAGE_KEY = 'auc-theme';
 export const DENSITY_STORAGE_KEY = 'auc-density';
+export const THEME_COOKIE = 'auc_theme_choice';
+export const DENSITY_COOKIE = 'auc_density_choice';
+
+function readCookie(name: string): string | null {
+  if (typeof document === 'undefined') return null;
+  const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+function writeCookie(name: string, value: string): void {
+  if (typeof document === 'undefined') return;
+  document.cookie = name + '=' + encodeURIComponent(value) + '; path=/; max-age=31536000; SameSite=Lax';
+}
 
 export interface ThemePalette {
   bgPage: string;
@@ -549,6 +562,8 @@ export function getDefaultDensityForContext(params: {
 
 export function readStoredTheme(): ThemeChoice {
   if (typeof window === 'undefined') return 'system';
+  const cookieValue = readCookie(THEME_COOKIE);
+  if (isValidThemeChoice(cookieValue)) return cookieValue;
   try {
     const raw = window.localStorage.getItem(THEME_STORAGE_KEY);
     return isValidThemeChoice(raw) ? raw : 'system';
@@ -559,6 +574,8 @@ export function readStoredTheme(): ThemeChoice {
 
 export function readStoredDensity(): DensityMode | null {
   if (typeof window === 'undefined') return null;
+  const cookieValue = readCookie(DENSITY_COOKIE);
+  if (isValidDensityMode(cookieValue)) return cookieValue;
   try {
     const raw = window.localStorage.getItem(DENSITY_STORAGE_KEY);
     return isValidDensityMode(raw) ? raw : null;
@@ -609,17 +626,42 @@ export interface ThemeDensityController {
   setDensity: (next: DensityMode) => void;
 }
 
-export function useThemeAndDensity(context: {
-  shell: 'public' | 'portal';
-  role?: string;
-  screenId?: string;
-}): ThemeDensityController {
-  const [themeChoice, setThemeChoiceState] = useState<ThemeChoice>(() => readStoredTheme());
-  const [prefersDark, setPrefersDark] = useState<boolean>(() => getSystemPrefersDark());
-  const [explicitDensity, setExplicitDensity] = useState<DensityMode | null>(() => readStoredDensity());
+export function useThemeAndDensity(
+  context: {
+    shell: 'public' | 'portal';
+    role?: string;
+    screenId?: string;
+  },
+  initial?: { themeChoice?: ThemeChoice | null; density?: DensityMode | null }
+): ThemeDensityController {
+  const [themeChoice, setThemeChoiceState] = useState<ThemeChoice>(() =>
+    initial?.themeChoice === null ? 'system' : initial?.themeChoice ?? readStoredTheme()
+  );
+  // Starts false so the first client render matches the server (which has no
+  // media query); the effect below applies the real OS preference immediately.
+  const [prefersDark, setPrefersDark] = useState<boolean>(false);
+  const [explicitDensity, setExplicitDensity] = useState<DensityMode | null>(() =>
+    initial?.density === undefined ? readStoredDensity() : initial.density
+  );
 
   const resolvedTheme = resolveTheme(themeChoice, prefersDark);
   const contextualDefault = getDefaultDensityForContext(context);
+
+  // After hydration, adopt a preference that exists only in localStorage
+  // (first visit without a cookie). Runs once; SSR props stay authoritative.
+  const reconciledRef = useRef(false);
+  useEffect(() => {
+    if (reconciledRef.current) return;
+    reconciledRef.current = true;
+    if (initial?.themeChoice === null) {
+      const stored = readStoredTheme();
+      if (stored !== 'system') setThemeChoiceState(stored);
+    }
+    if (initial?.density === null) {
+      const storedDensity = readStoredDensity();
+      if (storedDensity) setExplicitDensity(storedDensity);
+    }
+  }, [initial?.themeChoice, initial?.density]);
   const density: DensityMode = explicitDensity ?? contextualDefault;
 
   // Listen for live OS theme preference changes
@@ -662,6 +704,7 @@ export function useThemeAndDensity(context: {
     setThemeChoiceState(next);
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, next);
+      writeCookie(THEME_COOKIE, next);
     } catch {
       // ignore storage restrictions
     }
@@ -671,6 +714,7 @@ export function useThemeAndDensity(context: {
     setExplicitDensity(next);
     try {
       window.localStorage.setItem(DENSITY_STORAGE_KEY, next);
+      writeCookie(DENSITY_COOKIE, next);
     } catch {
       // ignore storage restrictions
     }

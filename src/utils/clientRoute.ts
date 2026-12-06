@@ -102,6 +102,26 @@ function normalizePath(rawPath: string): string {
  * the 881 kB news.json archive or 56 kB legacy-url-map-canonical.json.
  * The Express server continues to use full src/utils/routes.ts for exact SSR, 301, and 410 handling.
  */
+
+/** Canonical path for a page, used so client navigation writes clean URLs. */
+const PATH_BY_ROUTE = new Map<string, string>();
+for (const [path, route] of Object.entries(STATIC_PATH_MAP)) {
+  const key = route.page + '|' + (route.tab ?? '');
+  if (!PATH_BY_ROUTE.has(key)) PATH_BY_ROUTE.set(key, path);
+}
+
+export function buildPublicPath(page: string, slug?: string, tab?: string): string {
+  if (page === 'home') return '/';
+  if (page === 'programme' && slug) return '/programme/' + slug;
+  if (page === 'school' && slug) return '/school/' + slug;
+  if (page === 'article' && slug) return '/news/' + slug;
+  const withTab = PATH_BY_ROUTE.get(page + '|' + (tab ?? ''));
+  if (withTab) return withTab;
+  const bare = PATH_BY_ROUTE.get(page + '|');
+  if (bare) return bare;
+  return '/' + page;
+}
+
 export function resolveClientPathname(rawPath: string): ClientRouteMatch {
   const norm = normalizePath(rawPath);
   const direct = STATIC_PATH_MAP[norm];

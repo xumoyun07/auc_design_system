@@ -49,12 +49,19 @@
     </script>
     <script>
       (function () {
+        function cookieValue(name) {
+          var match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+          return match ? decodeURIComponent(match[1]) : null;
+        }
         try {
-          var savedTheme = window.localStorage.getItem('auc-theme');
+          var storedTheme = cookieValue('auc_theme_choice');
+          if (storedTheme !== 'light' && storedTheme !== 'dark' && storedTheme !== 'system') {
+            storedTheme = window.localStorage.getItem('auc-theme');
+          }
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
           var resolvedTheme =
-            savedTheme === 'light' || savedTheme === 'dark'
-              ? savedTheme
+            storedTheme === 'light' || storedTheme === 'dark'
+              ? storedTheme
               : prefersDark
                 ? 'dark'
                 : 'light';
@@ -66,8 +73,11 @@
             metaThemeColor.setAttribute('content', themeColor);
           }
 
-          var savedDensity = window.localStorage.getItem('auc-density');
-          var density = savedDensity === 'compact' || savedDensity === 'comfortable' ? savedDensity : 'comfortable';
+          var storedDensity = cookieValue('auc_density_choice');
+          if (storedDensity !== 'compact' && storedDensity !== 'comfortable') {
+            storedDensity = window.localStorage.getItem('auc-density');
+          }
+          var density = storedDensity === 'compact' || storedDensity === 'comfortable' ? storedDensity : 'comfortable';
           document.documentElement.setAttribute('data-density', density);
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'light');
@@ -77,7 +87,8 @@
     </script>
   </head>
   <body class="bg-[var(--bg-page)] text-[var(--text-primary)] antialiased selection:bg-[var(--accent-solid)] selection:text-[var(--accent-contrast)]">
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
+    <!--app-state-->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

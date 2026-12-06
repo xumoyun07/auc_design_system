@@ -1,22 +1,24 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, ChevronRight, Search } from 'lucide-react';
 import { NEWS_ARTICLES } from '../data/newsArchive';
+import type { NewsArticle } from '../data/catalog';
 import { formatMalaysianDate, type Language } from '../data/i18n';
 import { EditorialPhoto } from './EditorialPhoto';
+import { HeaderFigure } from './HeaderFigure';
+import { ListToolbar, useListPager } from './ListLimit';
 
 interface NewsViewsProps {
   lang: Language;
   onNavigatePage: (page: string, slug?: string, tab?: string) => void;
 }
 
-export function NewsIndexView({ lang, onNavigatePage }: NewsViewsProps) {
+export function NewsIndexView({ lang, onNavigatePage, articles }: NewsViewsProps & { articles?: NewsArticle[] }) {
+  const source = articles && articles.length > 0 ? articles : NEWS_ARTICLES;
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<string>('All');
-  const [visibleCount, setVisibleCount] = useState(18);
-
   const categories = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const article of NEWS_ARTICLES) {
+    for (const article of source) {
       counts.set(article.category, (counts.get(article.category) ?? 0) + 1);
     }
     const sorted = Array.from(counts.entries())
@@ -27,7 +29,7 @@ export function NewsIndexView({ lang, onNavigatePage }: NewsViewsProps) {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return NEWS_ARTICLES.filter((a) => {
+    return source.filter((a) => {
       if (category !== 'All' && a.category !== category) return false;
       if (!q) return true;
       return (
@@ -39,13 +41,17 @@ export function NewsIndexView({ lang, onNavigatePage }: NewsViewsProps) {
     });
   }, [search, category]);
 
-  const lead = filtered[0];
-  const rest = filtered.slice(1, visibleCount);
-  const totalArticles = NEWS_ARTICLES.length;
+  // Standard list pager (D14); the lead story stays on page one.
+  const pager = useListPager(filtered, [search, category]);
+  const lead = pager.page === 1 ? pager.items[0] : undefined;
+  const rest = pager.page === 1 ? pager.items.slice(1) : pager.items;
+
+  const totalArticles = source.length;
 
   return (
     <div className="ds-section mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-      <header className="border-b border-[var(--border-subtle)] pb-8">
+      <header className="relative border-b border-[var(--border-subtle)] pb-8">
+        <HeaderFigure desktop="hub" mobile="format" />
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
           {lang === 'ms' ? `Arkib Rasmi · ${totalArticles} Artikel` : `Official Archive · ${totalArticles} Articles`}
         </p>
@@ -76,7 +82,6 @@ export function NewsIndexView({ lang, onNavigatePage }: NewsViewsProps) {
                 type="button"
                 onClick={() => {
                   setCategory(cat);
-                  setVisibleCount(18);
                 }}
                 className={`min-h-[var(--control-h)] border px-[var(--cell-px)] text-xs font-medium ${
                   category === cat
@@ -146,7 +151,7 @@ export function NewsIndexView({ lang, onNavigatePage }: NewsViewsProps) {
             </article>
           )}
 
-          <div className="mt-8 divide-y divide-[var(--border-subtle)] border-b border-[var(--border-subtle)]">
+          <div id="news-results" className="mt-8 divide-y divide-[var(--border-subtle)] border-b border-[var(--border-subtle)]">
             {rest.map((article) => (
               <article
                 key={article.slug}
@@ -183,19 +188,20 @@ export function NewsIndexView({ lang, onNavigatePage }: NewsViewsProps) {
             ))}
           </div>
 
-          {visibleCount < filtered.length && (
-            <div className="mt-8 flex items-center justify-between">
-              <p className="text-xs tabular-nums text-[var(--text-secondary)]">
-                Showing {Math.min(visibleCount, filtered.length)} of {filtered.length} articles
-              </p>
-              <button
-                type="button"
-                onClick={() => setVisibleCount((c) => Math.min(filtered.length, c + 24))}
-                className="min-h-[var(--control-h)] border border-[var(--text-primary)] bg-[var(--bg-surface)] px-5 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--text-inverse)] hover:opacity-90"
-              >
-                Load more archive articles
-              </button>
-            </div>
+          {filtered.length > 0 && (
+            <ListToolbar
+              lang={lang}
+              scrollTargetId="news-results"
+              from={pager.from}
+              to={pager.to}
+              total={pager.total}
+              page={pager.page}
+              totalPages={pager.totalPages}
+              pageSize={pager.pageSize}
+              onPageSizeChange={pager.setPageSize}
+              onPrev={pager.prev}
+              onNext={pager.next}
+            />
           )}
         </>
       )}
@@ -207,10 +213,12 @@ export function ArticleDetailView({
   slug,
   lang,
   onNavigatePage,
-}: NewsViewsProps & { slug: string }) {
-  const article = NEWS_ARTICLES.find((a) => a.slug === slug) ?? NEWS_ARTICLES[0];
+  article: articleOverride,
+}: NewsViewsProps & { slug: string; article?: NewsArticle | null }) {
+  const article = articleOverride ?? NEWS_ARTICLES.find((a) => a.slug === slug) ?? NEWS_ARTICLES[0];
   return (
-    <article className="ds-section mx-auto max-w-3xl px-4 sm:px-6">
+    <article className="ds-section relative mx-auto max-w-3xl px-4 sm:px-6">
+      <HeaderFigure desktop="format" mobile="format" />
       <button
         type="button"
         onClick={() => onNavigatePage('news')}

@@ -49,6 +49,7 @@ export const COPY = {
     brandName: 'ALFA University College',
     brandShort: 'ALFA UC',
     nav: {
+      home: 'Home',
       programmes: 'Programmes',
       schools: 'Schools',
       admissions: 'Admissions',
@@ -85,6 +86,7 @@ export const COPY = {
     brandName: 'Kolej Universiti ALFA',
     brandShort: 'ALFA UC',
     nav: {
+      home: 'Utama',
       programmes: 'Program',
       schools: 'Sekolah',
       admissions: 'Kemasukan',

@@ -15,6 +15,8 @@ import {
   INSTITUTION_PROFILE,
   PROGRAMMES,
   SCHOOLS,
+  type Programme,
+  type School,
 } from '../data/catalog';
 import { MOBILE_RATIONALES } from '../data/mobileRationales';
 import {
@@ -24,6 +26,11 @@ import {
   type Language,
 } from '../data/i18n';
 import { EditorialPhoto } from './EditorialPhoto';
+import { HairlineFigure } from './HairlineFigure';
+import { HeaderFigure } from './HeaderFigure';
+import { InlineFigure } from './InlineFigure';
+import type { SchoolDetailData } from '../utils/catalogMap';
+import { ListToolbar, useListPager } from './ListLimit';
 
 interface SubpageNavProps {
   lang: Language;
@@ -37,10 +44,15 @@ interface SubpageNavProps {
 export function SchoolsIndexView({
   lang,
   onNavigatePage,
-}: Pick<SubpageNavProps, 'lang' | 'onNavigatePage'>) {
+  programmes,
+  schools,
+}: Pick<SubpageNavProps, 'lang' | 'onNavigatePage'> & { programmes?: Programme[]; schools?: School[] }) {
+  const schoolList = schools && schools.length > 0 ? schools : SCHOOLS;
+  const programmeList = programmes && programmes.length > 0 ? programmes : PROGRAMMES;
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <header className="max-w-3xl border-b border-[var(--border-subtle)] pb-8">
+      <header className="relative max-w-3xl border-b border-[var(--border-subtle)] pb-8">
+        <HeaderFigure desktop="lockers" mobile="riffle" />
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
           {lang === 'ms' ? 'Struktur Akademik' : 'Academic Structure'}
         </p>
@@ -55,8 +67,8 @@ export function SchoolsIndexView({
       </header>
 
       <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
-        {SCHOOLS.map((school) => {
-          const count = PROGRAMMES.filter((p) => p.schoolSlug === school.slug).length;
+        {schoolList.map((school) => {
+          const count = programmeList.filter((p) => p.schoolSlug === school.slug).length;
           return (
             <article
               key={school.slug}
@@ -112,12 +124,17 @@ export function SchoolDetailView({
   lang,
   onNavigatePage,
   onStartApply,
-}: Pick<SubpageNavProps, 'lang' | 'onNavigatePage' | 'onStartApply'> & { slug: string }) {
-  const school = SCHOOLS.find((s) => s.slug === slug) ?? SCHOOLS[0];
-  const schoolProgrammes = PROGRAMMES.filter((p) => p.schoolSlug === school.slug);
+  detail,
+}: Pick<SubpageNavProps, 'lang' | 'onNavigatePage' | 'onStartApply'> & { slug: string; detail?: SchoolDetailData | null }) {
+  const school = detail?.school ?? SCHOOLS.find((s) => s.slug === slug) ?? SCHOOLS[0];
+  const schoolProgrammes =
+    detail?.programmes && detail.programmes.length > 0
+      ? detail.programmes
+      : PROGRAMMES.filter((p) => p.schoolSlug === school.slug);
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <div className="relative mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+      <HeaderFigure desktop="rail" mobile="drawer" />
       <button
         type="button"
         onClick={() => onNavigatePage('schools')}
@@ -326,6 +343,7 @@ export function AdmissionsView({
           </p>
         </div>
         <div className="flex flex-col justify-end gap-3 lg:col-span-4 lg:items-end">
+          <InlineFigure desktop="elevator" mobile="stack" className="self-end" />
           <button
             type="button"
             onClick={() => onStartApply()}
@@ -452,10 +470,25 @@ export function FeesView({
         : PROGRAMMES.filter((p) => p.level === levelFilter),
     [levelFilter]
   );
+  const pager = useListPager(rows, [levelFilter]);
+  const [hiddenColumns, setHiddenColumns] = useState<string[]>([]);
+  const feeColumns = [
+    { id: 'programme', label: 'Programme' },
+    { id: 'level', label: 'Level' },
+    { id: 'duration', label: 'Duration' },
+    { id: 'myr', label: 'Malaysian / yr' },
+    { id: 'usd', label: 'International / yr' },
+  ];
+  const columnVisible = (id: string) => !hiddenColumns.includes(id);
+  const toggleColumn = (id: string) =>
+    setHiddenColumns((current) =>
+      current.includes(id) ? current.filter((value) => value !== id) : [...current, id]
+    );
 
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <header className="border-b border-[var(--border-subtle)] pb-8">
+      <header className="flex items-start justify-between gap-6 border-b border-[var(--border-subtle)] pb-8">
+        <div>
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
           {lang === 'ms' ? 'Yuran & Pembiayaan' : 'Tuition & Financial Aid'}
         </p>
@@ -467,6 +500,8 @@ export function FeesView({
         <p className="mt-3 max-w-3xl text-base text-[var(--text-secondary)]">
           {COPY[lang].billplzNotice}
         </p>
+        </div>
+        <InlineFigure desktop="plot" mobile="sieve" className="hidden lg:block" />
       </header>
 
       <div className="mt-6 flex flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-4">
@@ -515,42 +550,95 @@ export function FeesView({
             </p>
           </div>
 
-          <div className="mt-4 overflow-x-auto border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          <div id="fees-table" className="mt-4 border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+            <ul className="divide-y divide-[var(--border-subtle)] md:hidden">
+              {pager.items.map((p) => (
+                <li key={p.slug} className="p-4">
+                  <button
+                    type="button"
+                    onClick={() => onNavigatePage('programme', p.slug)}
+                    className="text-left font-medium text-[var(--text-primary)]"
+                  >
+                    {p.title}
+                  </button>
+                  <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                    {p.level} · {p.duration}
+                  </p>
+                  <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
+                    <div>
+                      <dt className="text-[var(--text-secondary)]">Malaysian / yr</dt>
+                      <dd className="mt-0.5 tabular-nums text-[var(--text-primary)]">{formatCurrencyMYR(p.feeMyrPerYear, lang)}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[var(--text-secondary)]">International / yr</dt>
+                      <dd className="mt-0.5 tabular-nums text-[var(--text-primary)]">{formatCurrencyUSD(p.feeUsdPerYear, lang)}</dd>
+                    </div>
+                  </dl>
+                </li>
+              ))}
+            </ul>
+            <div className="hidden overflow-x-auto md:block">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <thead>
                 <tr className="ds-row border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] text-xs uppercase tracking-wider text-[var(--text-secondary)]">
-                  <th className="ds-cell font-medium">Programme</th>
-                  <th className="ds-cell font-medium">Level</th>
-                  <th className="ds-cell font-medium">Duration</th>
-                  <th className="ds-cell font-medium text-right">Malaysian / yr</th>
-                  <th className="ds-cell font-medium text-right">International / yr</th>
+                  {columnVisible('programme') && <th className="ds-cell font-medium">Programme</th>}
+                  {columnVisible('level') && <th className="ds-cell font-medium">Level</th>}
+                  {columnVisible('duration') && <th className="ds-cell font-medium">Duration</th>}
+                  {columnVisible('myr') && <th className="ds-cell font-medium text-right">Malaysian / yr</th>}
+                  {columnVisible('usd') && <th className="ds-cell font-medium text-right">International / yr</th>}
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border-subtle)]">
-                {rows.map((p) => (
+                {pager.items.map((p) => (
                   <tr key={p.slug} className="ds-row hover:bg-[var(--bg-surface-alt)]">
-                    <td className="ds-cell">
-                      <button
-                        type="button"
-                        onClick={() => onNavigatePage('programme', p.slug)}
-                        className="text-left font-medium text-[var(--text-primary)] hover:text-[var(--accent)]"
-                      >
-                        {p.title}
-                      </button>
-                    </td>
-                    <td className="ds-cell text-[var(--text-secondary)]">{p.level}</td>
-                    <td className="ds-cell text-[var(--text-secondary)]">{p.duration}</td>
-                    <td className="ds-cell text-right tabular-nums text-[var(--text-primary)]">
-                      {formatCurrencyMYR(p.feeMyrPerYear, lang)}
-                    </td>
-                    <td className="ds-cell text-right tabular-nums text-[var(--text-primary)]">
-                      {formatCurrencyUSD(p.feeUsdPerYear, lang)}
-                    </td>
+                    {columnVisible('programme') && (
+                      <td className="ds-cell">
+                        <button
+                          type="button"
+                          onClick={() => onNavigatePage('programme', p.slug)}
+                          className="text-left font-medium text-[var(--text-primary)] hover:text-[var(--accent)]"
+                        >
+                          {p.title}
+                        </button>
+                      </td>
+                    )}
+                    {columnVisible('level') && <td className="ds-cell text-[var(--text-secondary)]">{p.level}</td>}
+                    {columnVisible('duration') && <td className="ds-cell text-[var(--text-secondary)]">{p.duration}</td>}
+                    {columnVisible('myr') && (
+                      <td className="ds-cell text-right tabular-nums text-[var(--text-primary)]">
+                        {formatCurrencyMYR(p.feeMyrPerYear, lang)}
+                      </td>
+                    )}
+                    {columnVisible('usd') && (
+                      <td className="ds-cell text-right tabular-nums text-[var(--text-primary)]">
+                        {formatCurrencyUSD(p.feeUsdPerYear, lang)}
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
+          <ListToolbar
+            lang={lang}
+            scrollTargetId="fees-table"
+            showColumnsOnMobile={false}
+            from={pager.from}
+            to={pager.to}
+            total={pager.total}
+            page={pager.page}
+            totalPages={pager.totalPages}
+            pageSize={pager.pageSize}
+            onPageSizeChange={pager.setPageSize}
+            onPrev={pager.prev}
+            onNext={pager.next}
+            columns={feeColumns.map((column) => ({
+              ...column,
+              visible: columnVisible(column.id),
+              onToggle: () => toggleColumn(column.id),
+            }))}
+          />
         </section>
       )}
 
@@ -629,7 +717,8 @@ export function FeesView({
 export function ResearchView({ lang }: { lang: Language }) {
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <header className="max-w-3xl border-b border-[var(--border-subtle)] pb-8">
+      <header className="relative max-w-3xl border-b border-[var(--border-subtle)] pb-8">
+        <HeaderFigure desktop="branches" mobile="relay" />
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
           {lang === 'ms' ? 'Pusat Pengurusan Penyelidikan (RMC) & Pascasiswazah' : 'Research Management Centre (RMC) & Postgraduate Studies'}
         </p>
@@ -661,7 +750,8 @@ export function ResearchView({ lang }: { lang: Language }) {
 export function CampusLifeView({ lang, onOpenPortal }: Pick<SubpageNavProps, 'lang' | 'onOpenPortal'>) {
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <header className="max-w-3xl border-b border-[var(--border-subtle)] pb-8">
+      <header className="relative max-w-3xl border-b border-[var(--border-subtle)] pb-8">
+        <HeaderFigure desktop="turntable" mobile="riffle" />
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
           Lot 13, Persiaran Kewajipan, USJ 1, Subang Jaya
         </p>
@@ -748,7 +838,8 @@ export function CampusLifeView({ lang, onOpenPortal }: Pick<SubpageNavProps, 'la
 export function LanguageCentreView({ lang, onStartApply }: Pick<SubpageNavProps, 'lang' | 'onStartApply'>) {
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <header className="max-w-3xl border-b border-[var(--border-subtle)] pb-8">
+      <header className="relative max-w-3xl border-b border-[var(--border-subtle)] pb-8">
+        <HeaderFigure desktop="query" mobile="query" />
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
           PILC · Pusat Bahasa
         </p>
@@ -860,9 +951,12 @@ export function AboutView({ lang, onNavigatePage }: Pick<SubpageNavProps, 'lang'
 
       {/* Official Executive Leadership & Board of Governors */}
       <section className="mt-12 border-t border-[var(--border-subtle)] pt-10">
-        <h2 className="font-serif text-2xl font-normal text-[var(--text-primary)] sm:text-3xl">
-          Executive Leadership &amp; Governance
-        </h2>
+        <div className="flex items-end justify-between gap-6">
+          <h2 className="font-serif text-2xl font-normal text-[var(--text-primary)] sm:text-3xl">
+            Executive Leadership &amp; Governance
+          </h2>
+          <InlineFigure desktop="vault" mobile="relay" />
+        </div>
         <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
           {INSTITUTION_PROFILE.leadership.map((leader) => (
             <div key={leader.name} className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
@@ -1005,7 +1099,8 @@ export function PublicAgentsView({
 
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <header className="max-w-3xl border-b border-[var(--border-subtle)] pb-8">
+      <header className="relative max-w-3xl border-b border-[var(--border-subtle)] pb-8">
+        <HeaderFigure desktop="padlock" mobile="padlock" />
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
           International Recruitment Representatives
         </p>
@@ -1166,7 +1261,8 @@ export function ContactView({ currentUid }: { currentUid?: string | null }) {
 
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <header className="max-w-3xl border-b border-[var(--border-subtle)] pb-8">
+      <header className="relative max-w-3xl border-b border-[var(--border-subtle)] pb-8 md:pr-28">
+        <HeaderFigure desktop="plug" mobile="plug" />
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
           USJ 1, Subang Jaya · Selangor
         </p>
@@ -1301,7 +1397,8 @@ export function ContactView({ currentUid }: { currentUid?: string | null }) {
 
 export function PrivacyNoticeView() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:py-14">
+    <div className="relative mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:py-14">
+      <HeaderFigure desktop="padlock" mobile="padlock" />
       <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
         PDPA 2010 · Cookie-Free Public Site
       </p>
@@ -1330,7 +1427,8 @@ export function AccessibilityAndMobileView({
 }) {
   return (
     <div className="ds-section mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-      <header className="max-w-3xl border-b border-[var(--border-subtle)] pb-8">
+      <header className="relative max-w-3xl border-b border-[var(--border-subtle)] pb-8">
+        <HeaderFigure desktop="keyboard" mobile="sieve" />
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
           WCAG 2.2 AA · Mobile Composition Architecture
         </p>
@@ -1415,6 +1513,13 @@ export function AccessibilityAndMobileView({
 export function NotFoundView({ onNavigatePage }: Pick<SubpageNavProps, 'onNavigatePage'>) {
   return (
     <div className="mx-auto max-w-xl px-4 py-20 text-center">
+      <HairlineFigure
+        desktop="loupe"
+        mobile="query"
+        intensity={0.55}
+        label="A magnifying glass over a ruled page"
+        className="mx-auto mb-8 max-w-md"
+      />
       <p className="font-mono text-xs text-[var(--accent)]">404 · PAGE NOT FOUND</p>
       <h1 className="mt-3 font-serif text-3xl text-[var(--text-primary)]">
         This institutional page has moved or does not exist

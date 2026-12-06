@@ -1,4 +1,4 @@
-import { ArrowRight, Bookmark, BookmarkCheck, Search } from 'lucide-react';
+import { ArrowRight, Bookmark, BookmarkCheck } from 'lucide-react';
 import {
   EDITORIAL_PHOTOS,
   INSTITUTION_PROFILE,
@@ -14,6 +14,8 @@ import {
   type Language,
 } from '../data/i18n';
 import { EditorialPhoto } from './EditorialPhoto';
+import { InlineFigure } from './InlineFigure';
+import type { HomeNewsData } from '../utils/newsMap';
 
 interface PublicHomeProps {
   lang: Language;
@@ -21,7 +23,7 @@ interface PublicHomeProps {
   onToggleShortlist: (slug: string) => void;
   onNavigatePage: (page: string, slug?: string) => void;
   onStartApply: (programmeSlug?: string) => void;
-  onOpenSearch: () => void;
+  news?: HomeNewsData | null;
   onPrefetchProgrammes?: () => void;
   onPrefetchPortal?: () => void;
 }
@@ -32,15 +34,17 @@ export function PublicHome({
   onToggleShortlist,
   onNavigatePage,
   onStartApply,
-  onOpenSearch,
+  news,
   onPrefetchProgrammes,
   onPrefetchPortal,
 }: PublicHomeProps) {
   const t = COPY[lang];
   const featuredProgrammes = PROGRAMMES.filter((p) => p.featured).slice(0, 6);
   const featuredSchools = SCHOOLS.filter((s) => s.heroPhoto).slice(0, 4);
-  const leadNews = HOME_NEWS_PREVIEW[0];
-  const secondaryNews = HOME_NEWS_PREVIEW.slice(1, 4);
+  const previewNews = news?.items?.length ? news.items : HOME_NEWS_PREVIEW;
+  const newsTotal = news?.total ?? NEWS_TOTAL_COUNT;
+  const leadNews = previewNews[0];
+  const secondaryNews = previewNews.slice(1, 4);
 
   return (
     <div className="w-full">
@@ -53,10 +57,10 @@ export function PublicHome({
             referrerPolicy="no-referrer"
             loading="eager"
             decoding="sync"
-            className="h-full w-full object-cover object-left sm:object-center"
+            className="h-full w-full object-cover object-[45%_50%] sm:object-center"
           />
           <div className="photo-scrim-veil pointer-events-none absolute inset-0" aria-hidden="true" />
-          <div className="photo-scrim-overlay absolute inset-0" aria-hidden="true" />
+          <div className="hero-scrim-crimson pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="absolute inset-0 mx-auto flex max-w-[1280px] flex-col justify-end px-4 pb-8 sm:px-6 sm:pb-12 lg:px-8 lg:pb-14">
             <p className="text-xs font-medium tracking-wide text-white/90">
               Lot 13, Persiaran Kewajipan, USJ 1, Subang Jaya · {INSTITUTION_PROFILE.iptsRef} · MQA &amp; ISO Certified
@@ -86,14 +90,6 @@ export function PublicHome({
                 className="ds-control inline-flex items-center gap-2 border border-white/70 bg-[var(--scrim-photo)] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white hover:text-neutral-950 whitespace-nowrap shrink-0"
               >
                 {t.applyNow}
-              </button>
-              <button
-                type="button"
-                onClick={onOpenSearch}
-                className="ds-control hidden sm:inline-flex items-center gap-2 px-3 py-2 text-sm text-white/90 hover:text-white whitespace-nowrap shrink-0"
-              >
-                <Search className="h-4 w-4" aria-hidden="true" />
-                <span>{lang === 'ms' ? 'Carian pantas (⌘K)' : 'Quick search (⌘K)'}</span>
               </button>
             </div>
           </div>
@@ -245,14 +241,17 @@ export function PublicHome({
               {lang === 'ms' ? 'Studio sebenar, dapur latihan dan makmal klinikal.' : 'Working studios, training kitchens, and clinical benches.'}
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigatePage('schools')}
-            className="ds-control inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:underline whitespace-nowrap shrink-0 self-start sm:self-auto"
-          >
-            <span>{lang === 'ms' ? 'Semua 8 sekolah' : 'All 8 schools'}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-4 self-start sm:self-auto">
+            <InlineFigure desktop="riffle" mobile="basket" />
+            <button
+              type="button"
+              onClick={() => onNavigatePage('schools')}
+              className="ds-control inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:underline whitespace-nowrap shrink-0"
+            >
+              <span>{lang === 'ms' ? 'Semua 8 sekolah' : 'All 8 schools'}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
@@ -417,25 +416,28 @@ export function PublicHome({
           <div>
             <p className="text-xs font-medium text-[var(--accent)]">
               {lang === 'ms'
-                ? `03. Berita & Rekod Institusi (${NEWS_TOTAL_COUNT} Artikel)`
-                : `03. Institutional News & Archive (${NEWS_TOTAL_COUNT} Articles)`}
+                ? `03. Berita & Rekod Institusi (${newsTotal} Artikel)`
+                : `03. Institutional News & Archive (${newsTotal} Articles)`}
             </p>
             <h2 className="mt-1.5 font-serif text-2xl font-normal text-[var(--text-primary)] sm:text-3xl">
               {lang === 'ms' ? 'Terkini dari kampus USJ 1' : 'Latest from the USJ 1 campus'}
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigatePage('news')}
-            className="ds-control inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:underline whitespace-nowrap shrink-0 self-start sm:self-auto"
-          >
+          <div className="flex items-center gap-4 self-start sm:self-auto">
+            <InlineFigure desktop="hub" mobile="format" />
+            <button
+              type="button"
+              onClick={() => onNavigatePage('news')}
+              className="ds-control inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:underline whitespace-nowrap shrink-0"
+            >
             <span>
               {lang === 'ms'
-                ? `Arkib penuh (${NEWS_TOTAL_COUNT})`
-                : `Full archive (${NEWS_TOTAL_COUNT})`}
+                ? `Arkib penuh (${newsTotal})`
+                : `Full archive (${newsTotal})`}
             </span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">

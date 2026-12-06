@@ -1,8 +1,19 @@
 @import "tailwindcss";
 
+/* Normal ampersand everywhere: a single-glyph Plus Jakarta Sans face takes over
+   U+0026, so Fraunces headings stop rendering its decorative ampersand. */
+@font-face {
+  font-family: "Ampersand Normal";
+  src: url("/fonts/ampersand.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  unicode-range: U+0026;
+  font-display: swap;
+}
+
 @theme {
-  --font-serif: "Fraunces", Georgia, Cambria, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Ampersand Normal", "Fraunces", Georgia, Cambria, serif;
+  --font-sans: "Ampersand Normal", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Existing ALFA token aliases preserved for backwards compatibility */
@@ -66,6 +77,12 @@
   --border-chrome: #2C2A28;
   --scrim-photo: rgba(18, 17, 16, 0.56);
   --scrim-photo-soft: rgba(18, 17, 16, 0.08);
+  --hero-scrim-crimson: linear-gradient(
+    to top,
+    rgba(127, 21, 40, 0.85) 0%,
+    rgba(158, 27, 50, 0.5) 48%,
+    rgba(158, 27, 50, 0.22) 100%
+  );
   --scrim-photo-gradient: linear-gradient(
     to top,
     rgba(18, 17, 16, 0.84) 0%,
@@ -73,6 +90,14 @@
     rgba(18, 17, 16, 0.14) 100%
   );
   --photo-ambient-filter: none;
+
+  /* Hairline figure palette (library tokens mapped to the AUC system) */
+  --hairline-plate: var(--bg-surface);
+  --hairline-hi: var(--accent);
+  --hairline-edge: color-mix(in srgb, var(--accent) 55%, var(--text-secondary));
+  --hairline-mid: var(--border-strong);
+  --hairline-lo: var(--border-subtle);
+  --hairline-stroke: 0.9;
 }
 
 [data-theme="dark"] {
@@ -120,6 +145,12 @@
   --border-chrome: rgba(243, 240, 235, 0.16);
   --scrim-photo: rgba(12, 11, 10, 0.72);
   --scrim-photo-soft: rgba(12, 11, 10, 0.22);
+  --hero-scrim-crimson: linear-gradient(
+    to top,
+    rgba(96, 16, 31, 0.9) 0%,
+    rgba(158, 27, 50, 0.56) 48%,
+    rgba(158, 27, 50, 0.28) 100%
+  );
   --scrim-photo-gradient: linear-gradient(
     to top,
     rgba(12, 11, 10, 0.90) 0%,
@@ -202,7 +233,7 @@
 }
 
 .ds-row {
-  height: var(--row-h);
+  height: auto;
   min-height: var(--row-h);
 }
 
@@ -226,6 +257,12 @@
  */
 .photo-scrim-overlay {
   background: var(--scrim-photo-gradient);
+}
+
+/* Crimson hero wash: keeps the editorial photo visible while lifting contrast
+   for the headline and supporting copy that sit on top of it. */
+.hero-scrim-crimson {
+  background: var(--hero-scrim-crimson);
 }
 
 .photo-scrim-badge {

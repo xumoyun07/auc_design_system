@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: auc-db-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: auc
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-auc_dev_password}
+      POSTGRES_DB: auc
+    ports:
+      - "127.0.0.1:5544:5432"
+    volumes:
+      - auc-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U auc -d auc"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  auc-db-data:

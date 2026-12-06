@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { ListToolbar } from './ListLimit';
 import type { AuthUser } from '../types/auth';
 import {
   AlertTriangle,
@@ -204,6 +205,23 @@ export function PlatformPortal({
   const [regNationality, setRegNationality] = useState('All');
   const [regStatus, setRegStatus] = useState('All');
   const [regPage, setRegPage] = useState(1);
+  const [regPageSize, setRegPageSize] = useState(25);
+  const [hiddenRegColumns, setHiddenRegColumns] = useState<string[]>([]);
+  const regColumns = [
+    { id: 'studentNo', label: 'Student No' },
+    { id: 'name', label: 'Name' },
+    { id: 'country', label: 'Country' },
+    { id: 'programme', label: 'Programme' },
+    { id: 'att', label: 'Att %' },
+    { id: 'gpa', label: 'GPA' },
+    { id: 'balance', label: 'Balance' },
+    { id: 'status', label: 'Status' },
+  ];
+  const regColumnVisible = (id: string) => !hiddenRegColumns.includes(id);
+  const toggleRegColumn = (id: string) =>
+    setHiddenRegColumns((current) =>
+      current.includes(id) ? current.filter((value) => value !== id) : [...current, id]
+    );
   const [selectedStudent, setSelectedStudent] = useState<StudentRow>(REGISTRAR_200_STUDENTS[0]);
 
   // HR Leave requests (H04)
@@ -460,7 +478,7 @@ export function PlatformPortal({
     });
   }, [regSearch, regNationality, regStatus]);
 
-  const pageSize = 25;
+  const pageSize = regPageSize;
   const totalRegPages = Math.max(1, Math.ceil(filteredStudents.length / pageSize));
   const pagedStudents = filteredStudents.slice((regPage - 1) * pageSize, regPage * pageSize);
 
@@ -487,9 +505,13 @@ export function PlatformPortal({
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Public Site</span>
             </button>
-            <span className="hidden shrink-0 items-center bg-[var(--bg-chrome)] px-2 py-1 sm:inline-flex">
+            <span className="hidden shrink-0 items-center sm:inline-flex">
               <img
-                src={OFFICIAL_BRAND_ASSETS.logoWhiteWeb}
+                src={
+                  themeController.resolvedTheme === 'dark'
+                    ? OFFICIAL_BRAND_ASSETS.logoWhite
+                    : OFFICIAL_BRAND_ASSETS.logoBlack
+                }
                 alt="ALFA University College"
                 className="h-6 w-auto"
               />
@@ -1376,7 +1398,24 @@ export function PlatformPortal({
                       <h2 className="font-serif text-xl text-[var(--text-primary)]">
                         Immutable Student Referral Log (G03 / G07)
                       </h2>
-                      <div className="mt-4 overflow-x-auto">
+                      <div className="mt-4">
+                        <ul className="space-y-2 md:hidden">
+                          {applications
+                            .filter((a) => a.referringAgentCode)
+                            .map((a) => (
+                              <li key={a.id} className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="font-mono text-[11px] text-[var(--text-secondary)]">{a.referenceNo}</span>
+                                  <span className="font-medium capitalize text-[var(--accent)]">{a.status.replace(/_/g, ' ')}</span>
+                                </div>
+                                <p className="mt-1 font-medium text-[var(--text-primary)]">{a.applicantName}</p>
+                                <p className="mt-0.5 text-[var(--text-secondary)]">
+                                  {a.nationality} · {a.referringAgentCode}
+                                </p>
+                              </li>
+                            ))}
+                        </ul>
+                        <div className="hidden overflow-x-auto md:block">
                         <table className="w-full min-w-[460px] border-collapse text-left text-xs">
                           <thead>
                             <tr className="ds-row border-b border-[var(--border-subtle)] bg-[var(--bg-page)] uppercase text-[var(--text-secondary)]">
@@ -1401,6 +1440,7 @@ export function PlatformPortal({
                               ))}
                           </tbody>
                         </table>
+                        </div>
                       </div>
                     </div>
 
@@ -1796,7 +1836,47 @@ export function PlatformPortal({
                       {applications.length} active files · Forward-only transitions enforced
                     </span>
                   </div>
-                  <div className="mt-4 overflow-x-auto">
+                  <div className="mt-4">
+                    <ul className="space-y-2 md:hidden">
+                      {applications.map((app) => {
+                        const nextStage: ApplicationStatus | null =
+                          app.status === 'submitted'
+                            ? 'under_review'
+                            : app.status === 'under_review' || app.status === 'documents_requested'
+                            ? 'offer_issued'
+                            : app.status === 'deposit_paid'
+                            ? 'visa_in_progress'
+                            : app.status === 'visa_in_progress'
+                            ? 'enrolled'
+                            : null;
+                        return (
+                          <li key={app.id} className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-mono text-[11px] text-[var(--text-secondary)]">{app.referenceNo}</span>
+                              <span className="font-medium capitalize text-[var(--accent)]">{app.status.replace(/_/g, ' ')}</span>
+                            </div>
+                            <p className="mt-1 font-medium text-[var(--text-primary)]">{app.applicantName}</p>
+                            <p className="mt-0.5 text-[var(--text-secondary)]">{app.nationality}</p>
+                            <p className="mt-1 text-[var(--text-primary)]">{app.programmeTitle}</p>
+                            <p className="text-[11px] text-[var(--text-secondary)]">
+                              {app.intake} · {app.referringAgentCode || 'Direct'}
+                            </p>
+                            {nextStage ? (
+                              <button
+                                type="button"
+                                onClick={() => advanceAppStatus(app.id, nextStage)}
+                                className="ds-control mt-2 w-full border border-[var(--text-primary)] px-3 text-xs font-medium text-[var(--text-primary)]"
+                              >
+                                Move to {nextStage.replace(/_/g, ' ')}
+                              </button>
+                            ) : (
+                              <p className="mt-2 text-[var(--text-secondary)]">Awaiting applicant / Billplz</p>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <div className="hidden overflow-x-auto md:block">
                     <table className="w-full min-w-[680px] border-collapse text-left text-xs">
                       <thead>
                         <tr className="ds-row border-b border-[var(--border-subtle)] bg-[var(--bg-page)] uppercase text-[var(--text-secondary)]">
@@ -1855,6 +1935,7 @@ export function PlatformPortal({
                         })}
                       </tbody>
                     </table>
+                    </div>
                   </div>
                 </section>
               )}
@@ -1975,21 +2056,58 @@ export function PlatformPortal({
                       </div>
                     </div>
 
-                    <div className="mt-4 overflow-x-auto">
+                    <div id="registrar-table" className="mt-4">
+                      <ul className="space-y-2 md:hidden">
+                        {pagedStudents.map((st) => (
+                          <li key={st.studentNo}>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedStudent(st)}
+                              className={`w-full border p-3 text-left text-xs ${
+                                selectedStudent.studentNo === st.studentNo
+                                  ? 'border-[var(--accent-solid)] bg-[var(--accent-tint)]'
+                                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)]'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-mono text-[11px] text-[var(--text-secondary)]">{st.studentNo}</span>
+                                <span className="font-medium text-[var(--accent)]">{st.status}</span>
+                              </div>
+                              <p className="mt-1 font-medium text-[var(--text-primary)]">{st.passportName}</p>
+                              <p className="mt-0.5 text-[var(--text-secondary)]">{st.programme}</p>
+                              <dl className="mt-2 grid grid-cols-3 gap-2 tabular-nums">
+                                <div>
+                                  <dt className="text-[10px] uppercase tracking-wide text-[var(--text-secondary)]">Att %</dt>
+                                  <dd className={st.attendancePct < 80 ? 'font-semibold text-[var(--danger-fg)]' : 'text-[var(--text-primary)]'}>{st.attendancePct}%</dd>
+                                </div>
+                                <div>
+                                  <dt className="text-[10px] uppercase tracking-wide text-[var(--text-secondary)]">GPA</dt>
+                                  <dd className="text-[var(--text-primary)]">{st.gpa}</dd>
+                                </div>
+                                <div>
+                                  <dt className="text-[10px] uppercase tracking-wide text-[var(--text-secondary)]">Balance</dt>
+                                  <dd className="text-[var(--text-primary)]">{st.balanceLabel}</dd>
+                                </div>
+                              </dl>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="hidden overflow-x-auto md:block">
                       <table
                         data-testid="registrar-student-table"
                         className="w-full min-w-[740px] border-collapse text-left text-xs"
                       >
                         <thead>
                           <tr className="ds-row border-b border-[var(--border-subtle)] bg-[var(--bg-page)] uppercase text-[var(--text-secondary)]">
-                            <th className="ds-cell whitespace-nowrap">Student No</th>
-                            <th className="ds-cell whitespace-nowrap">Name</th>
-                            <th className="ds-cell whitespace-nowrap">Country</th>
-                            <th className="ds-cell whitespace-nowrap">Programme</th>
-                            <th className="ds-cell whitespace-nowrap text-right">Att %</th>
-                            <th className="ds-cell whitespace-nowrap text-right">GPA</th>
-                            <th className="ds-cell whitespace-nowrap text-right">Balance</th>
-                            <th className="ds-cell whitespace-nowrap">Status</th>
+                            {regColumnVisible('studentNo') && <th className="ds-cell whitespace-nowrap">Student No</th>}
+                            {regColumnVisible('name') && <th className="ds-cell whitespace-nowrap">Name</th>}
+                            {regColumnVisible('country') && <th className="ds-cell whitespace-nowrap">Country</th>}
+                            {regColumnVisible('programme') && <th className="ds-cell whitespace-nowrap">Programme</th>}
+                            {regColumnVisible('att') && <th className="ds-cell whitespace-nowrap text-right">Att %</th>}
+                            {regColumnVisible('gpa') && <th className="ds-cell whitespace-nowrap text-right">GPA</th>}
+                            {regColumnVisible('balance') && <th className="ds-cell whitespace-nowrap text-right">Balance</th>}
+                            {regColumnVisible('status') && <th className="ds-cell whitespace-nowrap">Status</th>}
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[var(--border-subtle)]">
@@ -2001,45 +2119,46 @@ export function PlatformPortal({
                                 selectedStudent.studentNo === st.studentNo ? 'bg-[var(--accent-tint)]' : ''
                               }`}
                             >
-                              <td className="ds-cell whitespace-nowrap font-mono">{st.studentNo}</td>
-                              <td className="ds-cell whitespace-nowrap font-medium text-[var(--text-primary)]">{st.passportName}</td>
-                              <td className="ds-cell whitespace-nowrap text-[var(--text-secondary)]">{st.nationality}</td>
-                              <td className="ds-cell whitespace-nowrap text-[var(--text-secondary)]">{st.programme}</td>
-                              <td className={`ds-cell whitespace-nowrap text-right tabular-nums ${st.attendancePct < 80 ? 'font-semibold text-[var(--danger-fg)]' : ''}`}>
-                                {st.attendancePct}%
-                              </td>
-                              <td className="ds-cell whitespace-nowrap text-right tabular-nums">{st.gpa}</td>
-                              <td className="ds-cell whitespace-nowrap text-right tabular-nums">{st.balanceLabel}</td>
-                              <td className="ds-cell whitespace-nowrap">{st.status}</td>
+                              {regColumnVisible('studentNo') && <td className="ds-cell whitespace-nowrap font-mono">{st.studentNo}</td>}
+                              {regColumnVisible('name') && <td className="ds-cell whitespace-nowrap font-medium text-[var(--text-primary)]">{st.passportName}</td>}
+                              {regColumnVisible('country') && <td className="ds-cell whitespace-nowrap text-[var(--text-secondary)]">{st.nationality}</td>}
+                              {regColumnVisible('programme') && <td className="ds-cell whitespace-nowrap text-[var(--text-secondary)]">{st.programme}</td>}
+                              {regColumnVisible('att') && (
+                                <td className={`ds-cell whitespace-nowrap text-right tabular-nums ${st.attendancePct < 80 ? 'font-semibold text-[var(--danger-fg)]' : ''}`}>
+                                  {st.attendancePct}%
+                                </td>
+                              )}
+                              {regColumnVisible('gpa') && <td className="ds-cell whitespace-nowrap text-right tabular-nums">{st.gpa}</td>}
+                              {regColumnVisible('balance') && <td className="ds-cell whitespace-nowrap text-right tabular-nums">{st.balanceLabel}</td>}
+                              {regColumnVisible('status') && <td className="ds-cell whitespace-nowrap">{st.status}</td>}
                             </tr>
                           ))}
                         </tbody>
                       </table>
-                    </div>
-
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs">
-                      <span className="tabular-nums text-[var(--text-secondary)]">
-                        Showing {(regPage - 1) * pageSize + 1}–{Math.min(regPage * pageSize, filteredStudents.length)} of {filteredStudents.length} records
-                      </span>
-                      <div className="flex gap-2">
-                        <button
-                          type="button"
-                          disabled={regPage <= 1}
-                          onClick={() => setRegPage((p) => Math.max(1, p - 1))}
-                          className="ds-control border border-[var(--border-strong)] px-3 disabled:opacity-40"
-                        >
-                          Prev
-                        </button>
-                        <button
-                          type="button"
-                          disabled={regPage >= totalRegPages}
-                          onClick={() => setRegPage((p) => Math.min(totalRegPages, p + 1))}
-                          className="ds-control border border-[var(--border-strong)] px-3 disabled:opacity-40"
-                        >
-                          Next
-                        </button>
                       </div>
                     </div>
+
+                    <ListToolbar
+                      scrollTargetId="registrar-table"
+                      showColumnsOnMobile={false}
+                      from={(regPage - 1) * pageSize + 1}
+                      to={Math.min(regPage * pageSize, filteredStudents.length)}
+                      total={filteredStudents.length}
+                      page={regPage}
+                      totalPages={totalRegPages}
+                      pageSize={pageSize}
+                      onPageSizeChange={(size) => {
+                        setRegPageSize(size);
+                        setRegPage(1);
+                      }}
+                      onPrev={() => setRegPage((p) => Math.max(1, p - 1))}
+                      onNext={() => setRegPage((p) => Math.min(totalRegPages, p + 1))}
+                      columns={regColumns.map((column) => ({
+                        ...column,
+                        visible: regColumnVisible(column.id),
+                        onToggle: () => toggleRegColumn(column.id),
+                      }))}
+                    />
 
                     {/* Selected Student 360 Summary (R03) */}
                     <div className="mt-5 border-t border-[var(--border-subtle)] pt-4">
@@ -2340,7 +2459,23 @@ export function PlatformPortal({
                       Export MQA / PDPA Audit CSV
                     </button>
                   </div>
-                  <div className="mt-4 overflow-x-auto">
+                  <div className="mt-4">
+                    <ul className="space-y-2 md:hidden">
+                      {auditLog.map((row) => (
+                        <li key={row.id} className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono text-[11px] text-[var(--text-secondary)]">{row.at}</span>
+                            <span className="font-mono text-[11px] text-[var(--accent)]">{row.ip}</span>
+                          </div>
+                          <p className="mt-1 font-medium text-[var(--text-primary)]">
+                            {row.actor} ({row.role})
+                          </p>
+                          <p className="mt-0.5 text-[var(--text-primary)]">{row.action}</p>
+                          <p className="mt-0.5 break-all font-mono text-[11px] text-[var(--text-secondary)]">{row.target}</p>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="hidden overflow-x-auto md:block">
                     <table className="w-full min-w-[600px] border-collapse text-left text-xs">
                       <thead>
                         <tr className="ds-row border-b border-[var(--border-subtle)] bg-[var(--bg-page)] uppercase text-[var(--text-secondary)]">
@@ -2363,6 +2498,7 @@ export function PlatformPortal({
                         ))}
                       </tbody>
                     </table>
+                    </div>
                   </div>
                 </section>
               )}

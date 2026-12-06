@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,9 +12,10 @@ import {
 } from 'lucide-react';
 import {
   EDITORIAL_PHOTOS,
-  PROGRAMMES,
-  SCHOOLS,
+  PROGRAMMES as STATIC_PROGRAMMES,
+  SCHOOLS as STATIC_SCHOOLS,
   type Programme,
+  type School,
   type StudyLevel,
   type StudyMode,
 } from '../data/catalog';
@@ -25,6 +26,9 @@ import {
   type Language,
 } from '../data/i18n';
 import { EditorialPhoto } from './EditorialPhoto';
+import { HeaderFigure } from './HeaderFigure';
+import { ListToolbar, useListPager } from './ListLimit';
+import { InlineFigure } from './InlineFigure';
 
 interface ProgrammesIndexProps {
   lang: Language;
@@ -33,6 +37,8 @@ interface ProgrammesIndexProps {
   onToggleShortlist: (slug: string) => void;
   onSelectProgramme: (slug: string) => void;
   onStartApply: (programmeSlug: string) => void;
+  programmes?: Programme[];
+  schools?: School[];
 }
 
 const LEVELS: StudyLevel[] = ['Foundation', 'Certificate', 'Diploma', "Bachelor's", "Master's", 'PhD'];
@@ -45,7 +51,11 @@ export function ProgrammesIndex({
   onToggleShortlist,
   onSelectProgramme,
   onStartApply,
+  programmes,
+  schools,
 }: ProgrammesIndexProps) {
+  const PROGRAMMES = programmes && programmes.length > 0 ? programmes : STATIC_PROGRAMMES;
+  const SCHOOLS = schools && schools.length > 0 ? schools : STATIC_SCHOOLS;
   const t = COPY[lang];
   const [schoolFilter, setSchoolFilter] = useState<string>(initialSchool);
   const [levelFilter, setLevelFilter] = useState<string>('all');
@@ -88,6 +98,9 @@ export function ProgrammesIndex({
     }
     return list;
   }, [schoolFilter, levelFilter, modeFilter, searchText, semanticScores]);
+
+  // Standard list pager (D14): ten rows, reset on any filter/search/semantic change.
+  const pager = useListPager(filtered, [schoolFilter, levelFilter, modeFilter, searchText, semanticScores]);
 
   const shortlistedProgrammes = useMemo(
     () => PROGRAMMES.filter((p) => shortlist.includes(p.slug)),
@@ -158,7 +171,8 @@ export function ProgrammesIndex({
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-3 shrink-0">
+          <InlineFigure desktop="plot" mobile="sieve" />
           <button
             type="button"
             onClick={() => setCompareOpen((v) => !v)}
@@ -242,7 +256,44 @@ export function ProgrammesIndex({
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
-          <div className="mt-4 overflow-x-auto">
+          <div className="mt-4">
+            <ul className="space-y-3 md:hidden">
+              {shortlistedProgrammes.slice(0, 4).map((p) => (
+                <li key={p.slug} className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs">
+                  <p className="font-serif text-base text-[var(--text-primary)]">{p.title}</p>
+                  <dl className="mt-2 space-y-1.5">
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-[var(--text-secondary)]">Level &amp; Duration</dt>
+                      <dd className="text-right text-[var(--text-primary)]">{p.level} · {p.duration}</dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-[var(--text-secondary)]">Malaysian Fee / yr</dt>
+                      <dd className="text-right font-mono tabular-nums text-[var(--text-primary)]">{formatCurrencyMYR(p.feeMyrPerYear, lang)}</dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-[var(--text-secondary)]">International Fee / yr</dt>
+                      <dd className="text-right font-mono tabular-nums text-[var(--text-primary)]">{formatCurrencyUSD(p.feeUsdPerYear, lang)}</dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-[var(--text-secondary)]">MQA Reference</dt>
+                      <dd className="text-right font-mono text-[var(--text-primary)]">{p.mqaCode ?? t.tbc}</dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-[var(--text-secondary)]">English Requirement</dt>
+                      <dd className="text-right text-[var(--text-primary)]">{p.englishRequirement}</dd>
+                    </div>
+                  </dl>
+                  <button
+                    type="button"
+                    onClick={() => onStartApply(p.slug)}
+                    className="ds-control mt-2 w-full bg-[var(--accent-solid)] px-3 text-xs font-medium text-[var(--accent-contrast)]"
+                  >
+                    {t.applyNow}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <div className="hidden overflow-x-auto md:block">
             <table className="w-full min-w-[600px] border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-[var(--border-subtle)] text-[var(--text-secondary)]">
@@ -307,6 +358,7 @@ export function ProgrammesIndex({
                 </tr>
               </tbody>
             </table>
+            </div>
           </div>
         </div>
       )}
@@ -422,7 +474,7 @@ export function ProgrammesIndex({
       {/* Results Count Bar */}
       <div className="mt-6 flex items-center justify-between border-b border-[var(--border-strong)] pb-2 text-xs text-[var(--text-secondary)]">
         <span className="font-mono tabular-nums">
-          Showing {filtered.length} of {PROGRAMMES.length} programmes
+          Showing {pager.from}–{pager.to} of {filtered.length} programmes
         </span>
         <span className="hidden sm:inline">
           Intakes: January · May · September · Deposit RM 3,000
@@ -448,9 +500,9 @@ export function ProgrammesIndex({
         </div>
       ) : (
         /* Single scannable rows on mobile, structured tabular rows on desktop */
-        <div className="divide-y divide-[var(--border-subtle)] bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]">
-          {filtered.map((p) => {
-            const school = SCHOOLS.find((s) => s.slug === p.schoolSlug);
+        <div id="programmes-results" className="divide-y divide-[var(--border-subtle)] bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]">
+          {pager.items.map((p) => {
+            const school = STATIC_SCHOOLS.find((s) => s.slug === p.schoolSlug);
             const saved = shortlist.includes(p.slug);
             const semanticScore = semanticScores?.[p.slug];
             return (
@@ -526,6 +578,22 @@ export function ProgrammesIndex({
           })}
         </div>
       )}
+
+      {filtered.length > 0 && (
+        <ListToolbar
+          lang={lang}
+          scrollTargetId="programmes-results"
+          from={pager.from}
+          to={pager.to}
+          total={pager.total}
+          page={pager.page}
+          totalPages={pager.totalPages}
+          pageSize={pager.pageSize}
+          onPageSizeChange={pager.setPageSize}
+          onPrev={pager.prev}
+          onNext={pager.next}
+        />
+      )}
     </div>
   );
 }
@@ -550,11 +618,12 @@ export function ProgrammeDetail({
   onStartApply,
 }: ProgrammeDetailProps) {
   const t = COPY[lang];
-  const school = SCHOOLS.find((s) => s.slug === programme.schoolSlug);
+  const school = STATIC_SCHOOLS.find((s) => s.slug === programme.schoolSlug);
   const [feeTab, setFeeTab] = useState<'my' | 'intl'>('my');
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-[var(--section-gap)] pb-24 sm:px-6 lg:px-8 lg:pb-16">
+    <div className="relative mx-auto max-w-[1280px] px-4 py-[var(--section-gap)] pb-24 sm:px-6 lg:px-8 lg:pb-16">
+      <HeaderFigure desktop="drawer" mobile="stack" />
       <button
         type="button"
         onClick={onBack}
