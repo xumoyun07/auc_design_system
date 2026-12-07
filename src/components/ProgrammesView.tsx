@@ -15,16 +15,12 @@ import {
   PROGRAMMES as STATIC_PROGRAMMES,
   SCHOOLS as STATIC_SCHOOLS,
   type Programme,
+  type PublicProgramme,
   type School,
   type StudyLevel,
   type StudyMode,
 } from '../data/catalog';
-import {
-  COPY,
-  formatCurrencyMYR,
-  formatCurrencyUSD,
-  type Language,
-} from '../data/i18n';
+import { COPY, type Language } from '../data/i18n';
 import { EditorialPhoto } from './EditorialPhoto';
 import { HeaderFigure } from './HeaderFigure';
 import { ListToolbar, useListPager } from './ListLimit';
@@ -37,7 +33,7 @@ interface ProgrammesIndexProps {
   onToggleShortlist: (slug: string) => void;
   onSelectProgramme: (slug: string) => void;
   onStartApply: (programmeSlug: string) => void;
-  programmes?: Programme[];
+  programmes?: PublicProgramme[];
   schools?: School[];
 }
 
@@ -167,7 +163,7 @@ export function ProgrammesIndex({
           <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
             {lang === 'ms'
               ? 'Setiap halaman memaparkan yuran RM/USD, kemasukan, tempoh, mod pengajian dan rujukan MQA. Fakta yang belum disahkan ditanda jelas sebagai "Sedang disahkan".'
-              : 'Every programme page reads as structured data: RM and USD tuition, intakes, duration, study modes, and MQA reference. Unconfirmed figures are marked explicitly as "To be confirmed".'}
+              : 'Every programme page reads as structured data: entry requirements, intakes, duration, study modes, and MQA reference. Fee details are shared with your offer and inside the applicant portal.'}
           </p>
         </div>
 
@@ -267,14 +263,6 @@ export function ProgrammesIndex({
                       <dd className="text-right text-[var(--text-primary)]">{p.level} · {p.duration}</dd>
                     </div>
                     <div className="flex justify-between gap-2">
-                      <dt className="text-[var(--text-secondary)]">Malaysian Fee / yr</dt>
-                      <dd className="text-right font-mono tabular-nums text-[var(--text-primary)]">{formatCurrencyMYR(p.feeMyrPerYear, lang)}</dd>
-                    </div>
-                    <div className="flex justify-between gap-2">
-                      <dt className="text-[var(--text-secondary)]">International Fee / yr</dt>
-                      <dd className="text-right font-mono tabular-nums text-[var(--text-primary)]">{formatCurrencyUSD(p.feeUsdPerYear, lang)}</dd>
-                    </div>
-                    <div className="flex justify-between gap-2">
                       <dt className="text-[var(--text-secondary)]">MQA Reference</dt>
                       <dd className="text-right font-mono text-[var(--text-primary)]">{p.mqaCode ?? t.tbc}</dd>
                     </div>
@@ -310,22 +298,6 @@ export function ProgrammesIndex({
                   <td className="ds-cell text-[var(--text-secondary)]">Level &amp; Duration</td>
                   {shortlistedProgrammes.slice(0, 4).map((p) => (
                     <td key={p.slug} className="ds-cell text-[var(--text-primary)]">{p.level} · {p.duration}</td>
-                  ))}
-                </tr>
-                <tr className="ds-row">
-                  <td className="ds-cell text-[var(--text-secondary)]">Malaysian Fee / yr</td>
-                  {shortlistedProgrammes.slice(0, 4).map((p) => (
-                    <td key={p.slug} className="ds-cell font-mono tabular-nums text-[var(--text-primary)]">
-                      {formatCurrencyMYR(p.feeMyrPerYear, lang)}
-                    </td>
-                  ))}
-                </tr>
-                <tr className="ds-row">
-                  <td className="ds-cell text-[var(--text-secondary)]">International Fee / yr</td>
-                  {shortlistedProgrammes.slice(0, 4).map((p) => (
-                    <td key={p.slug} className="ds-cell font-mono tabular-nums text-[var(--text-primary)]">
-                      {formatCurrencyUSD(p.feeUsdPerYear, lang)}
-                    </td>
                   ))}
                 </tr>
                 <tr className="ds-row">
@@ -477,7 +449,7 @@ export function ProgrammesIndex({
           Showing {pager.from}–{pager.to} of {filtered.length} programmes
         </span>
         <span className="hidden sm:inline">
-          Intakes: January · May · September · Deposit RM 3,000
+          Intakes: January · May · September
         </span>
       </div>
 
@@ -541,16 +513,14 @@ export function ProgrammesIndex({
                 </div>
 
                 <div className="flex items-center justify-between gap-4 sm:justify-end">
-                  <div className="font-mono text-xs tabular-nums sm:text-right">
-                    <p className="font-medium text-[var(--text-primary)]">
-                      {formatCurrencyMYR(p.feeMyrPerYear, lang)}
-                      {p.feeMyrPerYear ? ' / yr' : ''}
-                    </p>
-                    <p className="text-[var(--text-secondary)]">
-                      Intl: {formatCurrencyUSD(p.feeUsdPerYear, lang)}
-                    </p>
-                  </div>
                   <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => onStartApply(p.slug)}
+                      className="ds-control inline-flex items-center bg-[var(--accent-solid)] px-3.5 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] whitespace-nowrap"
+                    >
+                      {t.applyNow}
+                    </button>
                     <button
                       type="button"
                       onClick={() => onToggleShortlist(p.slug)}
@@ -599,7 +569,7 @@ export function ProgrammesIndex({
 }
 
 interface ProgrammeDetailProps {
-  programme: Programme;
+  programme: PublicProgramme;
   lang: Language;
   isShortlisted: boolean;
   onToggleShortlist: (slug: string) => void;
@@ -619,7 +589,6 @@ export function ProgrammeDetail({
 }: ProgrammeDetailProps) {
   const t = COPY[lang];
   const school = STATIC_SCHOOLS.find((s) => s.slug === programme.schoolSlug);
-  const [feeTab, setFeeTab] = useState<'my' | 'intl'>('my');
 
   return (
     <div className="relative mx-auto max-w-[1280px] px-4 py-[var(--section-gap)] pb-24 sm:px-6 lg:px-8 lg:pb-16">
@@ -652,50 +621,8 @@ export function ProgrammeDetail({
               {programme.title}
             </h1>
 
-            {/* Mobile/Desktop Fee Switcher Tab */}
-            <div className="mt-5 flex items-center gap-1 bg-[var(--bg-surface-alt)] p-1 w-fit border border-[var(--border-subtle)]">
-              <button
-                type="button"
-                onClick={() => setFeeTab('my')}
-                className={`ds-control px-3 text-xs font-medium transition-colors whitespace-nowrap ${
-                  feeTab === 'my'
-                    ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                Malaysian (RM)
-              </button>
-              <button
-                type="button"
-                onClick={() => setFeeTab('intl')}
-                className={`ds-control px-3 text-xs font-medium transition-colors whitespace-nowrap ${
-                  feeTab === 'intl'
-                    ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                International (USD)
-              </button>
-            </div>
-
             {/* Structured Institutional Fact Ledger (Reads as data, not prose) */}
             <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-[var(--stack-gap)] border-t border-[var(--border-subtle)] pt-5 text-sm">
-              <div>
-                <dt className="text-xs text-[var(--text-secondary)]">
-                  {feeTab === 'my' ? 'Estimated Annual Tuition (MY)' : 'Estimated Annual Tuition (Intl)'}
-                </dt>
-                <dd className="mt-0.5 font-mono text-base font-medium tabular-nums text-[var(--text-primary)]">
-                  {feeTab === 'my'
-                    ? formatCurrencyMYR(programme.feeMyrPerYear, lang)
-                    : formatCurrencyUSD(programme.feeUsdPerYear, lang)}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-xs text-[var(--text-secondary)]">Registration Deposit (Billplz)</dt>
-                <dd className="mt-0.5 font-mono text-base font-medium tabular-nums text-[var(--text-primary)]">
-                  {formatCurrencyMYR(programme.depositMyr, lang)}
-                </dd>
-              </div>
               <div>
                 <dt className="text-xs text-[var(--text-secondary)]">Duration</dt>
                 <dd className="mt-0.5 font-medium text-[var(--text-primary)]">{programme.duration}</dd>
@@ -755,10 +682,9 @@ export function ProgrammeDetail({
             priority
           />
           <div className="mt-4 border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] p-4 text-xs text-[var(--text-secondary)] leading-relaxed">
-            <strong className="font-medium text-[var(--text-primary)]">Accreditation &amp; Fee Transparency:</strong>{' '}
-            {t.billplzNotice} Any MQA reference or postgraduate fee schedule marked{' '}
-            <span className="font-mono text-[var(--accent)]">{t.tbc}</span> is verified directly by the
-            Office of the Registrar upon formal offer issuance.
+            <strong className="font-medium text-[var(--text-primary)]">Accreditation &amp; fees:</strong>{' '}
+            {t.billplzNotice} Fee amounts are shared with your offer and inside the applicant portal. MQA
+            references are verified by the Office of the Registrar upon formal offer issuance.
           </div>
         </div>
       </div>
@@ -826,9 +752,7 @@ export function ProgrammeDetail({
       <div className="fixed inset-x-0 bottom-0 z-30 flex h-16 items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 lg:hidden">
         <div className="min-w-0">
           <p className="truncate text-xs font-semibold text-[var(--text-primary)]">{programme.title}</p>
-          <p className="font-mono text-xs tabular-nums text-[var(--text-secondary)]">
-            {formatCurrencyMYR(programme.feeMyrPerYear, lang)}
-          </p>
+          <p className="text-[11px] text-[var(--text-secondary)]">{lang === 'ms' ? 'Mohon sekarang' : 'Apply now'}</p>
         </div>
         <button
           type="button"

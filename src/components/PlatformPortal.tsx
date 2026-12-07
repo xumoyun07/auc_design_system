@@ -1303,7 +1303,7 @@ export function PlatformPortal({
                         <div>
                           <dt className="text-xs text-[var(--text-secondary)]">Enrolment Deposit</dt>
                           <dd className="mt-0.5 font-medium tabular-nums text-[var(--text-primary)]">
-                            RM 3,000 ({activeApplication.depositPaidViaBillplz ? 'Paid via Billplz' : 'Unpaid'})
+                            Deposit ({activeApplication.depositPaidViaBillplz ? 'Paid via Billplz' : 'Unpaid'})
                           </dd>
                         </div>
                       </dl>
@@ -2525,7 +2525,7 @@ export function PlatformPortal({
               </button>
             </div>
             <h3 id="billplz-title" className="mt-2 font-serif text-2xl text-[var(--text-primary)]">
-              {billplzPurpose === 'deposit' ? 'Enrolment Deposit · RM 3,000' : 'Semester Tuition · RM 4,500'}
+              {billplzPurpose === 'deposit' ? 'Enrolment Deposit' : 'Semester Tuition'}
             </h3>
             <p className="mt-2 text-xs text-[var(--text-secondary)] leading-relaxed">
               You are being handed off to Billplz’s external FPX &amp; payment checkout page. AUC One never displays a card form and never touches or stores card numbers.

@@ -210,11 +210,6 @@ export default function App({
   const [cmdOpen, setCmdOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [user, setUser] = useState<AuthUser | null>(null);
-  // Explicit demo preview: renders the portal with synthetic data without a real session.
-  const [portalPreview, setPortalPreview] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return new URLSearchParams(window.location.search).get('preview') === 'portal';
-  });
   const [workspaceToken, setWorkspaceToken] = useState<string | null>(null);
   const firebaseListenerStartedRef = useRef(false);
   const firebaseUnsubRef = useRef<(() => void) | undefined>(undefined);
@@ -447,7 +442,7 @@ export default function App({
         </a>
 
         {mode === 'portal' ? (
-          user || portalPreview ? (
+          user ? (
           <div id="main-content">
             <Suspense fallback={<RouteSkeleton />}>
               <PlatformPortal
@@ -456,26 +451,12 @@ export default function App({
                 initialRole={portalRole}
                 initialScreen={portalScreen}
                 initialProgrammeSlug={applyProgSlug}
-                user={
-                  user ?? {
-                    uid: 'demo-preview',
-                    displayName: 'Demo Preview',
-                    email: 'demo@alfa.edu.my',
-                    photoURL: null,
-                  }
-                }
+                user={user}
                 workspaceToken={workspaceToken}
                 themeController={themeController}
                 onContextChange={handlePortalContextChange}
                 onSignIn={handleSignIn}
-                onSignOut={async () => {
-                  if (portalPreview) {
-                    setPortalPreview(false);
-                    navigatePublic('home');
-                    return;
-                  }
-                  await handleSignOut();
-                }}
+                onSignOut={handleSignOut}
                 onOpenWorkspaceHub={() => {
                   void ensureFirebaseSession();
                 }}
@@ -489,12 +470,6 @@ export default function App({
               resolvedTheme={themeController.resolvedTheme}
               onGoogleSignIn={handleSignIn}
               onExitToPublic={() => navigatePublic('home')}
-              onPreview={() => {
-                setPortalPreview(true);
-                setPortalRole('applicant');
-                setPortalScreen('A05');
-                window.history.replaceState({}, '', withBase('/en') + '/?view=portal&preview=portal');
-              }}
               onChooseAudience={(audience) => {
                 if (audience === 'student') {
                   setPortalRole('student');
@@ -815,6 +790,7 @@ export default function App({
                       initialTab={tab}
                       onOpenPortal={(scr) => openPortal(scr || 'S08', 'student')}
                       onNavigatePage={navigatePublic}
+                      onStartApply={(s) => openPortal('A05', 'applicant', s)}
                     />
                   )}
                   {page === 'news' && (

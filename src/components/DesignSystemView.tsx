@@ -606,7 +606,7 @@ export function DesignSystemView({
             <div className="mt-4 space-y-2.5 text-xs">
               <div className="flex items-start gap-2.5 border border-[var(--success-border)] bg-[var(--success-bg)] p-3 text-[var(--success-fg)]">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                <span><strong>Success:</strong> Billplz deposit RM 3,000 reconciled via hosted webhook.</span>
+                <span><strong>Success:</strong> Billplz deposit reconciled via hosted webhook.</span>
               </div>
               <div className="flex items-start gap-2.5 border border-[var(--warning-border)] bg-[var(--warning-bg)] p-3 text-[var(--warning-fg)]">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -968,7 +968,7 @@ export function DesignSystemView({
                       {wizardTrack} · {wizardLevel} Pathway
                     </p>
                     <p className="mt-1 text-[var(--text-secondary)]">
-                      Registration deposit: RM 3,000 via Billplz hosted checkout.{' '}
+                      Registration deposit via Billplz hosted checkout.{' '}
                       {wizardTrack === 'International' ? 'EMGS eVAL workflow enabled.' : 'PTPTN & merit scholarship eligible.'}
                     </p>
                   </div>

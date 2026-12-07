@@ -34,9 +34,25 @@ import { normalizeRoutePath, resolvePublicRoute } from './routes';
 import { pickLocale, splitLocalePath, stripLocaleFromUrl, withLocale } from './locale';
 import { buildPublicPath, resolveClientPathname } from './clientRoute';
 import { toNewsArticle, type PublicNewsRow } from './newsMap';
-import { toProgramme, toSchool, type ProgrammeRow, type SchoolRow } from './catalogMap';
+import { toProgramme, toPublicProgramme, toSchool, type ProgrammeRow, type SchoolRow } from './catalogMap';
 import { paginate } from './pagination';
 import { HOME_NEWS_PREVIEW, NEWS_TOTAL_COUNT } from '../data/homeNewsPreview';
+
+test('public programme projection removes tuition, deposit and fee fields', () => {
+  const publicProgramme = toPublicProgramme(PROGRAMMES[0]);
+  assert.equal('feeMyrPerYear' in publicProgramme, false);
+  assert.equal('feeUsdPerYear' in publicProgramme, false);
+  assert.equal('depositMyr' in publicProgramme, false);
+  assert.equal(publicProgramme.slug, PROGRAMMES[0].slug);
+});
+
+test('static public catalogue carries no numeric fee amounts', () => {
+  for (const programme of PROGRAMMES) {
+    assert.equal(programme.feeMyrPerYear, null, programme.slug + ' MYR fee must not be public');
+    assert.equal(programme.feeUsdPerYear, null, programme.slug + ' USD fee must not be public');
+    assert.equal(programme.depositMyr, 0, programme.slug + ' deposit must not be public');
+  }
+});
 import {
   auditAllContrastPairs,
   getDefaultDensityForContext,

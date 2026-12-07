@@ -1,9 +1,9 @@
 import { getPool } from '../db/client.ts';
-import { toProgramme, toSchool, type ProgrammeRow, type SchoolDetailData, type SchoolRow } from '../utils/catalogMap.ts';
-import type { Programme, School } from '../data/catalog';
+import { toProgramme, toPublicProgramme, toSchool, type ProgrammeRow, type SchoolDetailData, type SchoolRow } from '../utils/catalogMap.ts';
+import type { PublicProgramme, School } from '../data/catalog';
 
 const TTL_MS = Number(process.env.AUC_PUBLIC_CACHE_MS ?? 60_000) || 60_000;
-const programmeCache = new Map<string, { at: number; data: Programme }>();
+const programmeCache = new Map<string, { at: number; data: PublicProgramme }>();
 const schoolCache = new Map<string, { at: number; data: SchoolDetailData }>();
 
 const PROGRAMME_FIELDS =
@@ -16,7 +16,7 @@ function disabled(): boolean {
 }
 
 /** One published programme with its school slug and EN translation. */
-export async function loadProgrammeDetail(slug: string): Promise<Programme | null> {
+export async function loadProgrammeDetail(slug: string): Promise<PublicProgramme | null> {
   if (disabled() || !slug) return null;
   const hit = programmeCache.get(slug);
   if (hit && Date.now() - hit.at < TTL_MS) return hit.data;
@@ -32,7 +32,7 @@ export async function loadProgrammeDetail(slug: string): Promise<Programme | nul
     );
     const row = result.rows[0];
     if (!row) return null;
-    const data = toProgramme(row);
+    const data = toPublicProgramme(toProgramme(row));
     programmeCache.set(slug, { at: Date.now(), data });
     return data;
   } catch (error) {
@@ -72,7 +72,7 @@ export async function loadSchoolDetail(slug: string): Promise<SchoolDetailData |
 
     const data: SchoolDetailData = {
       school: toSchool(schoolRow),
-      programmes: programmesResult.rows.map(toProgramme),
+      programmes: programmesResult.rows.map((row) => toPublicProgramme(toProgramme(row))),
     };
     schoolCache.set(slug, { at: Date.now(), data });
     return data;
@@ -82,7 +82,7 @@ export async function loadSchoolDetail(slug: string): Promise<SchoolDetailData |
   }
 }
 export interface CatalogIndexData {
-  programmes: Programme[];
+  programmes: PublicProgramme[];
   schools: School[];
 }
 
@@ -121,7 +121,7 @@ export async function loadCatalogIndex(): Promise<CatalogIndexData | null> {
     ]);
     if (programmesResult.rows.length === 0 || schoolsResult.rows.length === 0) return null;
     const data: CatalogIndexData = {
-      programmes: programmesResult.rows.map(toProgramme),
+      programmes: programmesResult.rows.map((row) => toPublicProgramme(toProgramme(row))),
       schools: schoolsResult.rows.map(toSchool),
     };
     indexCache = { at: Date.now(), data };

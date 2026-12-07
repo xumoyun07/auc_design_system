@@ -15,22 +15,16 @@ import {
   INSTITUTION_PROFILE,
   PROGRAMMES,
   SCHOOLS,
-  type Programme,
+  type PublicProgramme,
   type School,
 } from '../data/catalog';
 import { MOBILE_RATIONALES } from '../data/mobileRationales';
-import {
-  COPY,
-  formatCurrencyMYR,
-  formatCurrencyUSD,
-  type Language,
-} from '../data/i18n';
+import { COPY, type Language } from '../data/i18n';
 import { EditorialPhoto } from './EditorialPhoto';
 import { HairlineFigure } from './HairlineFigure';
 import { HeaderFigure } from './HeaderFigure';
 import { InlineFigure } from './InlineFigure';
 import type { SchoolDetailData } from '../utils/catalogMap';
-import { ListToolbar, useListPager } from './ListLimit';
 
 interface SubpageNavProps {
   lang: Language;
@@ -46,7 +40,7 @@ export function SchoolsIndexView({
   onNavigatePage,
   programmes,
   schools,
-}: Pick<SubpageNavProps, 'lang' | 'onNavigatePage'> & { programmes?: Programme[]; schools?: School[] }) {
+}: Pick<SubpageNavProps, 'lang' | 'onNavigatePage'> & { programmes?: PublicProgramme[]; schools?: School[] }) {
   const schoolList = schools && schools.length > 0 ? schools : SCHOOLS;
   const programmeList = programmes && programmes.length > 0 ? programmes : PROGRAMMES;
   return (
@@ -220,14 +214,6 @@ export function SchoolDetailView({
                 </button>
               </div>
               <div className="flex items-center justify-between gap-4 sm:justify-end">
-                <div className="text-left sm:text-right">
-                  <p className="text-sm font-medium tabular-nums text-[var(--text-primary)]">
-                    {formatCurrencyMYR(prog.feeMyrPerYear, lang)}
-                  </p>
-                  <p className="text-xs tabular-nums text-[var(--text-secondary)]">
-                    {formatCurrencyUSD(prog.feeUsdPerYear, lang)}
-                  </p>
-                </div>
                 <button
                   type="button"
                   onClick={() => onStartApply(prog.slug)}
@@ -454,60 +440,45 @@ export function FeesView({
   initialTab,
   onOpenPortal,
   onNavigatePage,
-}: Pick<SubpageNavProps, 'lang' | 'onOpenPortal' | 'onNavigatePage'> & { initialTab?: string }) {
-  const [tab, setTab] = useState<'tuition' | 'payment' | 'scholarships' | 'refund'>(
-    initialTab === 'payment' || initialTab === 'scholarships' || initialTab === 'refund'
-      ? initialTab
-      : 'tuition'
+  onStartApply,
+}: Pick<SubpageNavProps, 'lang' | 'onOpenPortal' | 'onNavigatePage'> & {
+  initialTab?: string;
+  onStartApply?: (programmeSlug?: string) => void;
+}) {
+  const [tab, setTab] = useState<'payment' | 'scholarships' | 'refund'>(
+    initialTab === 'scholarships' || initialTab === 'refund' ? initialTab : 'payment'
   );
-  const [levelFilter, setLevelFilter] = useState<string>('All');
-  const levels = ['All', 'Foundation', 'Certificate', 'Diploma', "Bachelor's", "Master's", 'PhD'];
-
-  const rows = useMemo(
-    () =>
-      levelFilter === 'All'
-        ? PROGRAMMES
-        : PROGRAMMES.filter((p) => p.level === levelFilter),
-    [levelFilter]
-  );
-  const pager = useListPager(rows, [levelFilter]);
-  const [hiddenColumns, setHiddenColumns] = useState<string[]>([]);
-  const feeColumns = [
-    { id: 'programme', label: 'Programme' },
-    { id: 'level', label: 'Level' },
-    { id: 'duration', label: 'Duration' },
-    { id: 'myr', label: 'Malaysian / yr' },
-    { id: 'usd', label: 'International / yr' },
-  ];
-  const columnVisible = (id: string) => !hiddenColumns.includes(id);
-  const toggleColumn = (id: string) =>
-    setHiddenColumns((current) =>
-      current.includes(id) ? current.filter((value) => value !== id) : [...current, id]
-    );
 
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <header className="flex items-start justify-between gap-6 border-b border-[var(--border-subtle)] pb-8">
         <div>
-        <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
-          {lang === 'ms' ? 'Yuran & Pembiayaan' : 'Tuition & Financial Aid'}
-        </p>
-        <h1 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[var(--text-primary)] sm:text-5xl">
-          {lang === 'ms'
-            ? 'Jadual Yuran Telus (RM & USD)'
-            : 'Transparent Tuition Schedule (RM & USD)'}
-        </h1>
-        <p className="mt-3 max-w-3xl text-base text-[var(--text-secondary)]">
-          {COPY[lang].billplzNotice}
-        </p>
+          <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
+            {lang === 'ms' ? 'Yuran & Pembiayaan' : 'Fees & Financial Aid'}
+          </p>
+          <h1 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[var(--text-primary)] sm:text-5xl">
+            {lang === 'ms' ? 'Yuran, bayaran dan bantuan kewangan' : 'Fees, payment and financial aid'}
+          </h1>
+          <p className="mt-3 max-w-3xl text-base text-[var(--text-secondary)]">
+            {lang === 'ms'
+              ? 'Butiran yuran pengajian, deposit dan bayaran permohonan diberikan bersama tawaran anda dan di dalam portal pemohon. Halaman awam tidak menyiarkan jumlah yuran.'
+              : 'Tuition, deposit and application-fee details are provided with your offer and inside the applicant portal. Public pages do not publish fee amounts.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => (onStartApply ? onStartApply() : onNavigatePage('admissions'))}
+            className="mt-5 inline-flex min-h-[var(--control-h)] items-center gap-2 bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
+          >
+            {lang === 'ms' ? 'Mohon' : 'Apply'}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
         <InlineFigure desktop="plot" mobile="sieve" className="hidden lg:block" />
       </header>
 
       <div className="mt-6 flex flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-4">
         {[
-          { id: 'tuition', label: lang === 'ms' ? 'Jadual Yuran' : 'Tuition Ledger' },
-          { id: 'payment', label: lang === 'ms' ? 'Kaedah Billplz' : 'Billplz Payment Guide' },
+          { id: 'payment', label: lang === 'ms' ? 'Panduan Bayaran' : 'Payment Guide' },
           { id: 'scholarships', label: lang === 'ms' ? 'Biasiswa & PTPTN' : 'Scholarships & PTPTN' },
           { id: 'refund', label: lang === 'ms' ? 'Polisi Pemulangan' : 'Refund Policy' },
         ].map((item) => (
@@ -526,150 +497,32 @@ export function FeesView({
         ))}
       </div>
 
-      {tab === 'tuition' && (
-        <section className="mt-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-1.5">
-              {levels.map((lvl) => (
-                <button
-                  key={lvl}
-                  type="button"
-                  onClick={() => setLevelFilter(lvl)}
-                  className={`ds-control border px-3 text-xs font-medium ${
-                    levelFilter === lvl
-                      ? 'border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--text-inverse)]'
-                      : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {lvl}
-                </button>
-              ))}
-            </div>
-            <p className="text-xs text-[var(--text-secondary)]">
-              Standard enrolment deposit: <strong className="tabular-nums text-[var(--text-primary)]">RM 3,000</strong> · Unconfirmed fees shown explicitly as “{COPY[lang].tbc}”.
-            </p>
-          </div>
-
-          <div id="fees-table" className="mt-4 border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-            <ul className="divide-y divide-[var(--border-subtle)] md:hidden">
-              {pager.items.map((p) => (
-                <li key={p.slug} className="p-4">
-                  <button
-                    type="button"
-                    onClick={() => onNavigatePage('programme', p.slug)}
-                    className="text-left font-medium text-[var(--text-primary)]"
-                  >
-                    {p.title}
-                  </button>
-                  <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                    {p.level} · {p.duration}
-                  </p>
-                  <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                    <div>
-                      <dt className="text-[var(--text-secondary)]">Malaysian / yr</dt>
-                      <dd className="mt-0.5 tabular-nums text-[var(--text-primary)]">{formatCurrencyMYR(p.feeMyrPerYear, lang)}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-[var(--text-secondary)]">International / yr</dt>
-                      <dd className="mt-0.5 tabular-nums text-[var(--text-primary)]">{formatCurrencyUSD(p.feeUsdPerYear, lang)}</dd>
-                    </div>
-                  </dl>
-                </li>
-              ))}
-            </ul>
-            <div className="hidden overflow-x-auto md:block">
-            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-              <thead>
-                <tr className="ds-row border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] text-xs uppercase tracking-wider text-[var(--text-secondary)]">
-                  {columnVisible('programme') && <th className="ds-cell font-medium">Programme</th>}
-                  {columnVisible('level') && <th className="ds-cell font-medium">Level</th>}
-                  {columnVisible('duration') && <th className="ds-cell font-medium">Duration</th>}
-                  {columnVisible('myr') && <th className="ds-cell font-medium text-right">Malaysian / yr</th>}
-                  {columnVisible('usd') && <th className="ds-cell font-medium text-right">International / yr</th>}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--border-subtle)]">
-                {pager.items.map((p) => (
-                  <tr key={p.slug} className="ds-row hover:bg-[var(--bg-surface-alt)]">
-                    {columnVisible('programme') && (
-                      <td className="ds-cell">
-                        <button
-                          type="button"
-                          onClick={() => onNavigatePage('programme', p.slug)}
-                          className="text-left font-medium text-[var(--text-primary)] hover:text-[var(--accent)]"
-                        >
-                          {p.title}
-                        </button>
-                      </td>
-                    )}
-                    {columnVisible('level') && <td className="ds-cell text-[var(--text-secondary)]">{p.level}</td>}
-                    {columnVisible('duration') && <td className="ds-cell text-[var(--text-secondary)]">{p.duration}</td>}
-                    {columnVisible('myr') && (
-                      <td className="ds-cell text-right tabular-nums text-[var(--text-primary)]">
-                        {formatCurrencyMYR(p.feeMyrPerYear, lang)}
-                      </td>
-                    )}
-                    {columnVisible('usd') && (
-                      <td className="ds-cell text-right tabular-nums text-[var(--text-primary)]">
-                        {formatCurrencyUSD(p.feeUsdPerYear, lang)}
-                      </td>
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            </div>
-          </div>
-          <ListToolbar
-            lang={lang}
-            scrollTargetId="fees-table"
-            showColumnsOnMobile={false}
-            from={pager.from}
-            to={pager.to}
-            total={pager.total}
-            page={pager.page}
-            totalPages={pager.totalPages}
-            pageSize={pager.pageSize}
-            onPageSizeChange={pager.setPageSize}
-            onPrev={pager.prev}
-            onNext={pager.next}
-            columns={feeColumns.map((column) => ({
-              ...column,
-              visible: columnVisible(column.id),
-              onToggle: () => toggleColumn(column.id),
-            }))}
-          />
-        </section>
-      )}
-
       {tab === 'payment' && (
         <section className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 lg:col-span-8">
-            <h2 className="font-serif text-2xl font-normal text-[var(--text-primary)]">
-              Billplz Hosted Checkout — Zero Card Storage
-            </h2>
+            <h2 className="font-serif text-2xl font-normal text-[var(--text-primary)]">Billplz Hosted Checkout — Zero Card Storage</h2>
             <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
-              ALFA University College processes online fee deposits and semester invoices exclusively via Billplz hosted checkout. The public website never embeds a card input form, and card details never touch AUC One servers.
+              ALFA University College processes online deposits and semester invoices exclusively through Billplz hosted checkout. The public website never embeds a card form, and card details never touch AUC One servers.
             </p>
             <ol className="mt-5 space-y-3 text-sm text-[var(--text-primary)]">
-              <li>1. Sign in to AUC One (Applicant screen A13 or Student screen S08).</li>
-              <li>2. Review your itemised RM (Malaysian) or USD (International) invoice lines.</li>
-              <li>3. Click “Proceed to Billplz Hosted Checkout” to complete FPX or card payment on Billplz.</li>
-              <li>4. Billplz returns a verified receipt webhook, reconciling your ledger and issuing an official receipt automatically.</li>
+              <li>1. Apply, then sign in to the applicant or student portal.</li>
+              <li>2. Review the itemised invoice attached to your record.</li>
+              <li>3. Continue to the Billplz hosted checkout for FPX or card payment.</li>
+              <li>4. A verified receipt is issued and reconciled automatically.</li>
             </ol>
             <button
               type="button"
               onClick={() => onOpenPortal('S08')}
               className="mt-6 inline-flex min-h-[var(--control-h)] items-center gap-2 bg-[var(--accent-solid)] px-5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)]"
             >
-              Open Student Pay Now (S08)
+              {lang === 'ms' ? 'Buka portal pembayaran' : 'Open payment portal'}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
           <div className="border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] p-6 lg:col-span-4">
-            <h3 className="text-sm font-semibold text-[var(--text-primary)]">Dual-Currency Invoicing Rule</h3>
+            <h3 className="text-sm font-semibold text-[var(--text-primary)]">Dual-Currency Invoicing</h3>
             <p className="mt-2 text-xs text-[var(--text-secondary)] leading-relaxed">
-              Malaysian students are invoiced in Ringgit Malaysia (RM). International students are invoiced in US Dollars (USD). Both currencies are recorded against a single institutional general ledger for auditability.
+              Malaysian students are invoiced in Ringgit Malaysia; international students in US Dollars. Both currencies reconcile to a single institutional ledger, and the exact amounts appear only on your invoice and offer.
             </p>
           </div>
         </section>
@@ -678,18 +531,9 @@ export function FeesView({
       {tab === 'scholarships' && (
         <section className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
           {[
-            {
-              title: 'ALFA Merit & International Waivers',
-              detail: 'Merit tuition waivers based on SPM, STPM, UEC, or Diploma CGPA, plus regional 50%–100% partial/merit scholarship pathways for eligible Central Asian and international applicants.',
-            },
-            {
-              title: 'PTPTN, Bank Rakyat & EPF Financing',
-              detail: 'Malaysian students in MQA-accredited programmes may apply for PTPTN study loans, Bank Rakyat education financing, and eligible EPF Account 2 education withdrawals tracked in AUC One Finance (F07).',
-            },
-            {
-              title: 'Corporate & Alumni Bursaries',
-              detail: 'Partner employer sponsorship letters and sibling bursaries reconciled transparently against RM/USD receivable statements.',
-            },
+            { title: 'ALFA Merit & International Waivers', detail: 'Merit awards based on SPM, STPM, UEC or Diploma CGPA, plus partial or merit scholarship pathways for eligible international applicants.' },
+            { title: 'PTPTN, Bank Rakyat & EPF Financing', detail: 'Malaysian students in MQA-accredited programmes may apply for PTPTN study loans, Bank Rakyat education financing and eligible EPF Account 2 withdrawals.' },
+            { title: 'Corporate & Alumni Bursaries', detail: 'Partner employer sponsorship letters and sibling bursaries are reconciled transparently against the student record.' },
           ].map((card) => (
             <div key={card.title} className="border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
               <h2 className="font-serif text-xl font-normal text-[var(--text-primary)]">{card.title}</h2>
@@ -701,18 +545,15 @@ export function FeesView({
 
       {tab === 'refund' && (
         <section className="mt-8 max-w-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
-          <h2 className="font-serif text-2xl font-normal text-[var(--text-primary)]">
-            Public Student Fee Refund Policy Summary
-          </h2>
+          <h2 className="font-serif text-2xl font-normal text-[var(--text-primary)]">Public Student Fee Refund Policy Summary</h2>
           <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
-            In line with Malaysian private higher-education regulations, every refund requires a formal student or applicant request, Finance Officer verification, approval sign-off, and stored payment evidence. Exact statutory cut-off dates per intake are stated on your Offer Letter and verified inside AUC One Finance (F05).
+            Every refund requires a formal request, Finance verification, approval sign-off and stored payment evidence. Statutory cut-off dates per intake are stated in your Offer Letter and verified inside the finance portal.
           </p>
         </section>
       )}
     </div>
   );
 }
-
 /* ==================== 4. RESEARCH, CAMPUS LIFE, PILC, ABOUT ==================== */
 export function ResearchView({ lang }: { lang: Language }) {
   return (

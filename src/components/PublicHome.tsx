@@ -8,8 +8,6 @@ import {
 import { HOME_NEWS_PREVIEW, NEWS_TOTAL_COUNT } from '../data/homeNewsPreview';
 import {
   COPY,
-  formatCurrencyMYR,
-  formatCurrencyUSD,
   formatMalaysianDate,
   type Language,
 } from '../data/i18n';
@@ -150,7 +148,7 @@ export function PublicHome({
               {lang === 'ms' ? '01. Katalog Program Berasaskan Data' : '01. Data-First Programme Catalogue'}
             </p>
             <h2 className="mt-1.5 font-serif text-2xl font-normal text-[var(--text-primary)] sm:text-3xl">
-              {lang === 'ms' ? 'Bandingkan yuran, tempoh dan kemasukan tanpa fail PDF.' : 'Compare tuition, intakes, and entry routes without digging through PDFs.'}
+              {lang === 'ms' ? 'Bandingkan syarat masuk, tempoh dan kemasukan tanpa fail PDF.' : 'Compare entry requirements, duration and intakes without digging through PDFs.'}
             </h2>
           </div>
           <button
@@ -190,15 +188,14 @@ export function PublicHome({
                 </div>
 
                 <div className="flex items-center justify-between gap-4 sm:justify-end">
-                  <div className="text-left sm:text-right font-mono text-xs tabular-nums">
-                    <p className="font-medium text-[var(--text-primary)]">
-                      {formatCurrencyMYR(prog.feeMyrPerYear, lang)} / yr
-                    </p>
-                    <p className="text-[var(--text-secondary)]">
-                      {formatCurrencyUSD(prog.feeUsdPerYear, lang)} / yr (Intl)
-                    </p>
-                  </div>
                   <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => onStartApply(prog.slug)}
+                      className="ds-control inline-flex items-center bg-[var(--accent-solid)] px-4 text-xs font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-solid-hover)] whitespace-nowrap"
+                    >
+                      {t.applyNow}
+                    </button>
                     <button
                       type="button"
                       onClick={() => onToggleShortlist(prog.slug)}

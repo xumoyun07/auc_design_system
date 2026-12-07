@@ -36,13 +36,11 @@ export function PortalLogin({
   onGoogleSignIn,
   onExitToPublic,
   onChooseAudience,
-  onPreview,
 }: {
   resolvedTheme: ResolvedTheme;
   onGoogleSignIn: () => Promise<void>;
   onExitToPublic: () => void;
   onChooseAudience: (audience: Audience) => void;
-  onPreview?: () => void;
 }) {
   const [audience, setAudience] = useState<Audience | null>(null);
   const [email, setEmail] = useState('');
@@ -336,20 +334,7 @@ export function PortalLogin({
                 </p>
               </div>
 
-              {onPreview && (
-                <div className="mt-6 border-t border-[var(--border-subtle)] pt-4">
-                  <button
-                    type="button"
-                    onClick={onPreview}
-                    className="w-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-left text-xs font-medium text-[var(--text-primary)] hover:border-[var(--text-primary)]"
-                  >
-                    Preview the portal with demo data →
-                  </button>
-                  <p className="mt-1.5 text-[10.5px] leading-relaxed text-[var(--text-secondary)]">
-                    Synthetic records only. No sign-in, no real student data; production access remains Google-verified.
-                  </p>
-                </div>
-              )}
+
             </div>
           </div>
         </main>

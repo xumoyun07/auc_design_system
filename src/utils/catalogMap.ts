@@ -1,4 +1,4 @@
-import type { Programme, School, StudyLevel, StudyMode } from '../data/catalog';
+import type { Programme, PublicProgramme, School, StudyLevel, StudyMode } from '../data/catalog';
 
 export interface ProgrammeRow {
   slug: string;
@@ -84,7 +84,12 @@ export function toSchool(row: SchoolRow): School {
   };
 }
 
+export function toPublicProgramme(programme: Programme): PublicProgramme {
+  const { feeMyrPerYear: _feeMyr, feeUsdPerYear: _feeUsd, depositMyr: _deposit, ...rest } = programme;
+  return rest;
+}
+
 export interface SchoolDetailData {
   school: School;
-  programmes: Programme[];
+  programmes: PublicProgramme[];
 }
