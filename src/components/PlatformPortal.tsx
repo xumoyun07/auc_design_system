@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { ListToolbar } from './ListLimit';
+import { HeaderWedgeDecor } from './HeaderWedgeDecor';
 import type { AuthUser } from '../types/auth';
 import {
   AlertTriangle,
@@ -493,8 +494,9 @@ export function PlatformPortal({
   return (
     <div className="min-h-screen bg-[var(--bg-page)]">
       {/* TOP PLATFORM COMMAND HEADER (Compact single-row sticky on mobile, full bar on desktop) */}
-      <div className="sticky top-0 z-30 border-b border-[var(--border-strong)] bg-[var(--bg-surface)]">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
+      <div className="sticky top-0 z-30 overflow-hidden border-b border-[var(--border-strong)] bg-[var(--bg-surface)]">
+        <HeaderWedgeDecor from="xl" mobileAccents />
+        <div className="relative z-10 mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3 xl:pl-[168px] xl:pr-[168px]">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <button
               type="button"

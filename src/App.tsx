@@ -22,8 +22,7 @@ import type { CatalogIndexData } from './server/publicCatalog';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { PageFigure } from './components/PageFigure';
 import { PortalLogin } from './components/PortalLogin';
-import { NavWedgeLines } from './components/NavWedgeLines';
-import { NavMobileAccents } from './components/NavMobileAccents';
+import { HeaderWedgeDecor } from './components/HeaderWedgeDecor';
 import { PublicHome } from './components/PublicHome';
 import { ThemeDensityControls } from './components/ThemeDensityControls';
 import { useThemeAndDensity } from './utils/theme';
@@ -211,6 +210,11 @@ export default function App({
   const [cmdOpen, setCmdOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [user, setUser] = useState<AuthUser | null>(null);
+  // Explicit demo preview: renders the portal with synthetic data without a real session.
+  const [portalPreview, setPortalPreview] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('preview') === 'portal';
+  });
   const [workspaceToken, setWorkspaceToken] = useState<string | null>(null);
   const firebaseListenerStartedRef = useRef(false);
   const firebaseUnsubRef = useRef<(() => void) | undefined>(undefined);
@@ -443,7 +447,7 @@ export default function App({
         </a>
 
         {mode === 'portal' ? (
-          user ? (
+          user || portalPreview ? (
           <div id="main-content">
             <Suspense fallback={<RouteSkeleton />}>
               <PlatformPortal
@@ -452,12 +456,26 @@ export default function App({
                 initialRole={portalRole}
                 initialScreen={portalScreen}
                 initialProgrammeSlug={applyProgSlug}
-                user={user}
+                user={
+                  user ?? {
+                    uid: 'demo-preview',
+                    displayName: 'Demo Preview',
+                    email: 'demo@alfa.edu.my',
+                    photoURL: null,
+                  }
+                }
                 workspaceToken={workspaceToken}
                 themeController={themeController}
                 onContextChange={handlePortalContextChange}
                 onSignIn={handleSignIn}
-                onSignOut={handleSignOut}
+                onSignOut={async () => {
+                  if (portalPreview) {
+                    setPortalPreview(false);
+                    navigatePublic('home');
+                    return;
+                  }
+                  await handleSignOut();
+                }}
                 onOpenWorkspaceHub={() => {
                   void ensureFirebaseSession();
                 }}
@@ -471,6 +489,12 @@ export default function App({
               resolvedTheme={themeController.resolvedTheme}
               onGoogleSignIn={handleSignIn}
               onExitToPublic={() => navigatePublic('home')}
+              onPreview={() => {
+                setPortalPreview(true);
+                setPortalRole('applicant');
+                setPortalScreen('A05');
+                window.history.replaceState({}, '', withBase('/en') + '/?view=portal&preview=portal');
+              }}
               onChooseAudience={(audience) => {
                 if (audience === 'student') {
                   setPortalRole('student');
@@ -541,26 +565,7 @@ export default function App({
 
             {/* STRICT 3-ZONE TOP HEADER BAR (Brand — 5 Primary Links — Single Portal CTA) */}
             <header className="relative sticky top-0 z-30 overflow-hidden border-2 border-[var(--accent)] bg-[var(--bg-surface)]">
-              {/* Crimson end blocks: original shape, size and colour, no lines inside */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 z-0 hidden w-16 lg:block"
-                style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)', background: 'var(--accent-solid)' }}
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-16 lg:block"
-                style={{ clipPath: 'polygon(100% 100%, 100% 0, 0 100%)', background: 'var(--accent-solid)' }}
-              />
-              {/* Mobile-only compact corner accents (desktop blocks are hidden below lg) */}
-              <NavMobileAccents />
-              {/* Separate decorative lines on the white surface, flush to the diagonal cut */}
-              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-0 hidden w-[150px] overflow-hidden lg:block">
-                <NavWedgeLines side="left" />
-              </div>
-              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[150px] overflow-hidden lg:block">
-                <NavWedgeLines side="right" />
-              </div>
+              <HeaderWedgeDecor mobileAccents />
               <div className="relative z-10 mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:gap-8 lg:pl-[160px] lg:pr-[160px]">
                 {/* Zone 1: Official ALFA University College Brand Mark */}
                 <button
